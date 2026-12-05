@@ -1,7 +1,6 @@
 """Tiny static server so the self-contained player can be opened in a live browser
 preview. Serves the project dir on 0.0.0.0:8000 and redirects / to the player."""
 import http.server
-import socketserver
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -16,6 +15,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-socketserver.TCPServer.allow_reuse_address = True
-with socketserver.TCPServer(("0.0.0.0", 8000), Handler) as httpd:
+class Server(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True   # a client that resets mid-download must not wedge the preview
+
+
+with Server(("0.0.0.0", 8000), Handler) as httpd:
     httpd.serve_forever()
