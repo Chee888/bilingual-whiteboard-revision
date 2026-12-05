@@ -1,6 +1,20 @@
 # Authoring, Pacing & Audio-Visual Sync Guide
 
-How to write scripts and boards so the lesson **never sounds rushed**, **keeps the original voice pitch**, and **reveals visuals in the exact order they are spoken**.
+How to write scripts and boards so the lesson **never sounds rushed**, **keeps the original voice pitch**, **fills the board cleanly in either orientation**, and **reveals visuals & pen annotations in the exact order they are spoken**.
+
+---
+
+## 0. Ask Orientation First, Then Choose Mode
+
+**Before building any project, call `ask_user` first** to confirm:
+1. **Orientation**: `landscape` (**横版 16:9 PPT 全屏 · 1280×720**) vs `portrait` (**直版 9:16 手机全屏 · 540×960**). Never silently assume portrait. Write the choice into `project.json` → `"orientation"`.
+2. **Mode**: Quick (3–5 min) vs Full, plus the source notes/syllabus and voice audition choice.
+
+### One Topic / One Section per Board (applies to BOTH orientations)
+- **Never cram 2 independent topics/sections onto one board** to save slides. 6 syllabus items → at least 6 boards; multi-step exam calculations (`Format A` Step 1 + Step 2, `TCO` + `CPA`, `COQ` 4 categories) → split into `(1/2)`, `(2/2)` boards.
+- **Landscape height budget**: `.canvas` is **470px tall** (1200px wide). A single-line `def-bar` + single-line `takeaway` + 6-row `calc-table` + 2-line table header fits comfortably at ~100% fill. Two 2-line banners + 12 table rows **overflows** in landscape → split by step instead.
+- **Portrait height budget**: `.canvas` is **674px tall** (500px wide). Two 1-line rule cards + ~12 table rows + 2-line takeaway fits at 100% fill; concept boards should use 3–4 rich 3-layer cards (see `references/ui-design-system.md`).
+- The `.fill-col` wrapper grows blocks to fill spare height but **never shrinks rows below natural content height**. Overflow is never solved by shrinking fonts — split the board.
 
 ---
 
@@ -71,6 +85,13 @@ The #1 sync rule: **the student must never hear about block C while block B is s
 - Default `off=-0.25` seconds: block begins its 0.35 s pop just as the anchor phrase starts.
 - The title underline (`bs.scene(...)`) draws automatically at scene start (`off=-0.35`).
 - Leave at least **~1.5–2.5 s per animated block** in Quick mode (e.g., 4–6 blocks over 22–32 s) so each pop + yellow highlight is visible long enough to register.
+
+### Pen Annotation Anchoring Law (`bs.hl` / `bs.ul` / `bs.circle`)
+Nested annotations carry their own `data-anchor` and are scanned in DOM order by `validate_all()` too:
+1. **Parent anchor ≤ first child anchor**: a block's `phrase` must appear in `tts` at or before every `bs.hl` / `bs.ul` / `bs.circle` phrase nested inside it. If a block pops late while its inner highlight anchors early, the build fails with `AV ORDER VIOLATION`.
+2. **Same-phrase nesting**: if you annotate a term inside the very phrase that opens the block (e.g. `bs.hl(sid, "Interactive Control Systems", ...)` inside a block anchored to `"Interactive Control Systems"`), give the **block** `off=-0.25` and the **annotation** `off=+0.12` so the text pops first and the pen highlights it ~0.12 s later.
+3. **Inside a table row**: anchor the row to its first spoken words (`"Life-Cycle Cost Gap"`), then anchor the circled number to the exact spoken number later in the sentence (`"成本缺口是六万"` → `60,000`, `off=-0.20`). Left-to-right cell order in the DOM must match the order you speak the numbers. Never speak the rightmost revised column first and then anchor the leftmost initial column afterwards unless you reverse the DOM order.
+4. **Bottom `.takeaway` anchor**: must come from a phrase **at or after the LAST card/table anchor** in `tts`. Do NOT anchor a bottom takeaway to an earlier term (e.g. `"Value Engineering"` mentioned mid-table) if later rows/cells are anchored after it — anchor it to the closing clause (e.g. `"close the gap"`).
 
 ---
 

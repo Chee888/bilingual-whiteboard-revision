@@ -4,27 +4,26 @@
   "course_sub": "Corporate Law · Week 2",
   "voice_tag": "Voice 1",
   "mode": "full",
-  "output": "Corporate_Law_Week2_Whiteboard.html",
+  "orientation": "landscape",
   "groups": [
     { "id": "INC", "hot": false },
     { "id": "EFF", "hot": false },
     { "id": "VEIL", "hot": true }
   ],
   "overlay": {
-    "tag": "FULL BOARD WALKTHROUGH · 31 BOARDS",
-    "title": "Incorporation,<br>Separate Legal Entity<br>&amp; Lifting the Veil",
+    "tag": "LANDSCAPE 16:9 · PPT FULLSCREEN · 31 BOARDS",
+    "title": "Incorporation, Separate<br>Legal Entity &amp; Lifting the Veil",
     "features": [
+      "✓ 横版 16:9 PPT 全屏（按 F）· 1.0x 原声不变调",
       "✓ Companies Act 2016: ss.18, 20, 21, 131–133, 192, 539, 540",
-      "✓ 12 leading cases · Salomon → Daimler, facts → issue → held → principle",
-      "✓ English key term first · 中文紧跟 · 1.0x 原声不变调",
-      "✓ 讲到哪一块亮哪一块 · 弹出顺序 = 朗读顺序"
+      "✓ 12 leading cases · Salomon → Daimler · facts → issue → held → principle",
+      "✓ 红笔圈关键数字 · 波浪划线 · 荧光笔刷重点 · 讲到哪亮到哪"
     ],
     "hint": "点击开始（1.0x 原声配音＋Lo-Fi BGM，请开声音）"
   },
   "end_card": {
     "tag": "WEEK 2 REVISION DONE",
     "title": "合上讲义，复述这条主线",
-    "sub": "Separate Legal Entity (s.20) → Six Effects → Lifting the Veil: 5 statutory + 4 judicial gateways",
-    "hint": "点击重看 · 或点下方章节针对性复习"
+    "sub": "Separate Legal Entity (s.20) → Six Effects → Lifting the Veil: 5 statutory + 4 judicial gateways"
   }
 }

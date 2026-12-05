@@ -1,15 +1,16 @@
-"""Headless Chromium QA for the 9:16 whiteboard player.
+"""Headless Chromium QA for Portrait (540x960) & Landscape (1280x720) whiteboard players.
 
 Usage:
-    python3 qa_player.py PATH_TO.html [--shots DIR]
+    python3 qa_player.py PATH_TO.html [--shots DIR] [--allow-underfilled]
 
-Checks:
-  1. Zero uncaught JS errors.
-  2. Every scene at end-0.05s: canvas bottom <= 786px (above #subbox), right <= 534px,
-     no clipped board titles, no table child protruding past table border,
-     dark table headers have readable light text (luminance check).
-  3. Audio: voice & bgm decode without error, |voice.duration - TOTAL| < 0.2s (when real audio embedded),
-     preservesPitch === true, default rate === 1, seek accuracy < 0.1s, live BGM drift < 0.08s.
+Checks per board (at end - 0.05s):
+  1. OVERFLOW: nothing in .canvas exceeds canvas right/bottom or collides with #subbox; titles don't clip.
+  2. UNDERFILLED: content must span >= 82% of .canvas height top-to-bottom (unless scene.allow_partial).
+  3. TEXT_SPILL: text inside stretched cards/rows must not spill past the card's bottom/right edge.
+  4. SMALL_FONT: .en >= 16px (landscape) / 11.8px (portrait); .zh >= 14.5px / 11.4px.
+  5. TIGHT_GAP: sibling cards in .fill-col / grids / lists keep >= 13px (landscape) / 10px (portrait) air.
+  6. DARK_HEADER: text on #1E2430 table headers must have luminance >= 140.
+  7. AUDIO/SYNC: zero JS errors, voice ≈ bgm ≈ TOTAL, preservesPitch=true, rate=1, seek <0.1s, drift <0.08s.
 """
 import argparse, glob, json, os, sys
 from playwright.sync_api import sync_playwright
@@ -22,41 +23,112 @@ def find_chrome():
     return cands[-1] if cands else None
 
 
-LAYOUT_JS = """() => {
+LAYOUT_JS = """(allowPartial) => {
   const sr = document.getElementById('stage').getBoundingClientRect();
-  const scale = sr.width / 540 || 1;
-  const out = [];
-  let maxB = 0;
+  const scale = sr.width / STAGE_W || 1;
+  const isLand = ORIENT === 'landscape';
+  const minEn = isLand ? 16.0 : 11.8;
+  const minZh = isLand ? 14.5 : 11.4;
+  const minGap = isLand ? 13.0 : 10.0;
   const canvas = document.querySelector('.scene.active .canvas');
+  const sub = document.getElementById('subbox');
   const cr = canvas.getBoundingClientRect();
+  const subR = sub.getBoundingClientRect();
+  const subOn = !sub.classList.contains('off');
+  const cTop = (cr.top - sr.top) / scale;
+  const cBot = (cr.bottom - sr.top) / scale;
+  const cRight = cr.right;
+  const subTop = subR.top - (subOn ? 4 : -9999);
+  const issues = { overflow: [], overlap: [], text_spill: [], small_font: [], tight_gap: [], dark_header: [] };
+  let maxB = 0;
+
   for (const el of canvas.querySelectorAll('*')) {
+    if (el.tagName.toLowerCase() === 'svg' || el.closest('svg')) continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.height === 0) continue;
-    if (el.tagName.toLowerCase() === 'svg' || el.closest('svg')) continue;
     const b = (r.bottom - sr.top) / scale;
-    const rt = (r.right - sr.left) / scale;
     if (b > maxB) maxB = b;
-    const tbl = el.closest('.bi-table, .calc-table');
-    let tblClip = false;
-    if (tbl && el !== tbl && (el.classList.contains('en') || el.classList.contains('zh') || el.classList.contains('li-line') || el.classList.contains('td'))) {
-      const tr = tbl.getBoundingClientRect();
-      tblClip = r.right > tr.right + 1.5;
+    if (r.bottom > cr.bottom + 2.5 || r.bottom > subTop + 1 || r.right > cRight + 2.5) {
+      if (issues.overflow.length < 5) {
+        issues.overflow.push({ cls: String(el.className).slice(0, 40), text: el.textContent.trim().slice(0, 40),
+          bottomInCanvas: +((r.bottom - cr.bottom) / scale).toFixed(1), rightOver: +((r.right - cRight) / scale).toFixed(1) });
+      }
     }
-    if (b > 786 || rt > 535 || tblClip) {
-      out.push({ cls: el.className, text: el.textContent.trim().slice(0, 44), bottom: Math.round(b), right: Math.round(rt), tblClip });
+    if (el.classList.contains('en') || el.classList.contains('li-line')) {
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < minEn - 0.05 && issues.small_font.length < 4) {
+        issues.small_font.push({ cls: el.className, fs, min: minEn, text: el.textContent.trim().slice(0, 36) });
+      }
+    }
+    if (el.classList.contains('zh') || el.classList.contains('zi')) {
+      const fs = parseFloat(getComputedStyle(el).fontSize);
+      if (fs < minZh - 0.05 && issues.small_font.length < 4) {
+        issues.small_font.push({ cls: el.className, fs, min: minZh, text: el.textContent.trim().slice(0, 36) });
+      }
+    }
+    // Text spilling out of its card/row container
+    const card = el.closest('.qcard, .panel, .rule-cell, .takeaway, .def-bar, .warn-bar, .formula-bar, .model-card, .cap-card, .vs-box, .bsc2-cell, .tr, .bi-tr, .flow3 > div');
+    if (card && el !== card && (el.classList.contains('en') || el.classList.contains('zh') || el.classList.contains('li-line') || el.classList.contains('cap-kpi') || el.classList.contains('model-case'))) {
+      const pr = card.getBoundingClientRect();
+      const isRow = card.classList.contains('tr') || card.classList.contains('bi-tr');
+      if (r.bottom > pr.bottom + (isRow ? 1.5 : -1) || r.right > pr.right + 1.5) {
+        if (issues.text_spill.length < 4) {
+          issues.text_spill.push({ card: String(card.className).slice(0, 32), overBottomPx: +((r.bottom - pr.bottom) / scale).toFixed(1), text: el.textContent.trim().slice(0, 40) });
+        }
+      }
     }
   }
+
+  // Sibling overlap check on EVERY stacked/flex/table container (never allow squished overlapping rows)
+  for (const grp of canvas.querySelectorAll('.fill-col, .qlist, .model-list, .kpi-list, .calc-table, .bi-table, .strat-col')) {
+    const kids = [...grp.children].filter(k => k.getBoundingClientRect().height > 0);
+    for (let i = 1; i < kids.length; i++) {
+      const a = kids[i - 1].getBoundingClientRect(), b = kids[i].getBoundingClientRect();
+      const hOv = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      if (hOv > 8 && b.top < a.bottom - 2.5 && issues.overlap.length < 5) {
+        issues.overlap.push({ parent: String(grp.className || grp.tagName).slice(0, 30),
+          overlapPx: +((a.bottom - b.top) / scale).toFixed(1),
+          next: kids[i].textContent.trim().slice(0, 36) });
+      }
+    }
+  }
+
+  // Sibling breathing-room check
+  for (const grp of canvas.querySelectorAll('.fill-col, .qlist, .model-list, .kpi-list, .cap-grid, .rule-grid, .strat-grid, .vs-row, .flow3')) {
+    const kids = [...grp.children].filter(k => {
+      const r = k.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && !k.classList.contains('vs-arrow');
+    });
+    for (let i = 1; i < kids.length; i++) {
+      const a = kids[i - 1].getBoundingClientRect(), b = kids[i].getBoundingClientRect();
+      const vOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      const hOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      let gap = null;
+      if (hOverlap > 4) gap = (b.top - a.bottom) / scale;
+      else if (vOverlap > 4) gap = (b.left - a.right) / scale;
+      if (gap !== null && gap < minGap - 0.6 && issues.tight_gap.length < 4) {
+        issues.tight_gap.push({ parent: String(grp.className).slice(0, 30), gap: +gap.toFixed(1), min: minGap });
+      }
+    }
+  }
+
   const he = document.querySelector('.scene.active .head-en');
   const hz = document.querySelector('.scene.active .head-zh');
   const headClip = (he.scrollWidth > he.clientWidth + 2) || (hz.scrollWidth > hz.clientWidth + 2);
-  // Dark table header contrast: text inside .bi-th / .tr.th must be light
-  const darkText = [];
-  for (const el of document.querySelectorAll('.scene.active .bi-th .en, .scene.active .tr.th .en, .scene.active .bi-th .li-line')) {
+
+  for (const el of document.querySelectorAll('.scene.active .bi-th .en, .scene.active .tr.th .en, .scene.active .tr.th .li-line, .scene.active .bi-th .li-line')) {
     const c = getComputedStyle(el).color.match(/[\\d.]+/g).map(Number);
     const lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-    if (lum < 140) darkText.push({ text: el.textContent.trim().slice(0, 40), color: getComputedStyle(el).color });
+    if (lum < 140 && issues.dark_header.length < 4) {
+      issues.dark_header.push({ text: el.textContent.trim().slice(0, 40), color: getComputedStyle(el).color });
+    }
   }
-  return { maxB: Math.round(maxB), out: out.slice(0, 6), headClip, darkText };
+
+  const fillRatio = (maxB - cTop) / Math.max(1, cBot - cTop);
+  const underfilled = (!allowPartial) && fillRatio < 0.82;
+  const nonEmpty = Object.values(issues).some(arr => arr.length > 0);
+  return { maxB: Math.round(maxB), canvasBot: Math.round(cBot), fill: +(fillRatio * 100).toFixed(1),
+           underfilled, headClip, issues, failed: underfilled || headClip || nonEmpty };
 }"""
 
 
@@ -64,22 +136,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("html")
     ap.add_argument("--shots", default=None)
+    ap.add_argument("--allow-underfilled", action="store_true", help="Do not fail on fill < 82% (not recommended)")
     args = ap.parse_args()
     html_path = os.path.abspath(args.html)
     shots = args.shots or os.path.join(os.path.dirname(html_path), "qa_shots")
     os.makedirs(shots, exist_ok=True)
 
     exe = find_chrome()
-    errs, overflows, bottoms = [], [], {}
+    errs, failures, summary = [], [], {}
     with sync_playwright() as p:
         kw = {"executable_path": exe} if exe else {}
         b = p.chromium.launch(**kw, args=["--autoplay-policy=no-user-gesture-required"])
-        pg = b.new_page(viewport={"width": 600, "height": 1000})
+        pg = b.new_page(viewport={"width": 1440, "height": 1080})
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto("file://" + html_path)
         pg.wait_for_function("typeof SCENES !== 'undefined' && document.getElementById('voice').readyState >= 1", timeout=30000)
         meta = pg.evaluate("""() => ({
-            total: TOTAL, n: SCENES.length,
+            total: TOTAL, n: SCENES.length, orient: ORIENT, stageW: STAGE_W, stageH: STAGE_H,
             voiceDur: document.getElementById('voice').duration,
             bgmDur: document.getElementById('bgm').duration,
             vErr: document.getElementById('voice').error?.code || null,
@@ -93,13 +166,14 @@ def main():
 
         pg.evaluate("document.getElementById('overlay').classList.add('hidden')")
         for i in range(meta["n"]):
-            sid = pg.evaluate(f"window.__seek(SCENES[{i}].end - 0.05); SCENES[{i}].id")
+            allow_partial = pg.evaluate(f"window.__seek(SCENES[{i}].end - 0.05); SCENES[{i}].allow_partial === true")
+            sid = pg.evaluate(f"SCENES[{i}].id")
             pg.wait_for_timeout(40)
-            res = pg.evaluate(LAYOUT_JS)
-            bottoms[sid] = res["maxB"]
-            if res["out"] or res["headClip"] or res["darkText"]:
-                overflows.append({"scene": sid, **res})
-            pg.screenshot(path=os.path.join(shots, f"{i:02d}_{sid}.png"))
+            res = pg.evaluate(LAYOUT_JS, allow_partial or args.allow_underfilled)
+            summary[sid] = f"bottom={res['maxB']}/{res['canvasBot']} fill={res['fill']}%"
+            if res["failed"]:
+                failures.append({"scene": sid, **res})
+            pg.locator("#viewport").screenshot(path=os.path.join(shots, f"{i:02d}_{sid}.png"))
 
         if real_audio:
             for frac in [0.5, 0.98]:
@@ -126,11 +200,14 @@ def main():
         b.close()
 
     print("JS/AUDIO ERRORS:", errs)
-    print("CANVAS BOTTOMS (limit 786):", bottoms)
-    print("OVERFLOWS / CONTRAST:", json.dumps(overflows, ensure_ascii=False, indent=2))
-    if errs or overflows:
+    print("BOARD FILL SUMMARY (target fill 85%–100%, bottom <= canvasBot):")
+    for k, v in summary.items():
+        print(f"  {k:8s} {v}")
+    if failures:
+        print("LAYOUT FAILURES:", json.dumps(failures, ensure_ascii=False, indent=2))
+    if errs or failures:
         sys.exit(1)
-    print("QA PASSED ✅")
+    print("QA PASSED ✅ (all boards filled top-to-bottom, readable type, spaced cards, original 1.0x voice)")
 
 
 if __name__ == "__main__":

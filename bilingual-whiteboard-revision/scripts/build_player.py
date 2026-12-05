@@ -31,6 +31,10 @@ def main():
     base = os.path.abspath(args.project)
 
     meta = json.load(open(os.path.join(base, "project.json"), encoding="utf-8"))
+    orient = meta.get("orientation")
+    if orient not in ("landscape", "portrait"):
+        raise ValueError("project.json MUST set \"orientation\": \"landscape\" (16:9 PPT 1280x720) or \"portrait\" (9:16 540x960). "
+                         "Per SKILL.md Step 0, always ask the user which orientation they want BEFORE building.")
     scenes = json.load(open(os.path.join(base, "scenes.json"), encoding="utf-8"))
     tl_list = json.load(open(os.path.join(base, "timeline.json"), encoding="utf-8"))
     TL = {x["id"]: x for x in tl_list}
@@ -51,6 +55,7 @@ def main():
             "id": sid, "pill": sc["pill"], "group": sc["group"],
             "hot": bool(sc.get("hot", False)),
             "head_en": sc["head_en"], "head_zh": sc.get("head_zh", ""),
+            "allow_partial": bool(sc.get("allow_partial", False)),
             "start": tl["start"], "voice_start": tl["voice_start"], "dur": tl["dur"], "end": tl["end"],
         })
         c_list = []
@@ -93,7 +98,7 @@ def main():
     ov = meta.get("overlay", {})
     features = ov.get("features", [
         "✓ English key terms first · 中文重点紧跟在后",
-        "✓ 讲到哪一块亮哪一块 · 画面顺序与旁白完全一致",
+        "✓ 一页一主题 · 从上到下贯通填满 · 讲到哪亮哪",
         "✓ 1.0x 原声不变调 · 可切 1.1x / 1.25x / 1.5x 快刷",
     ])
     feats_html = "".join(f"<div>{html.escape(f)}</div>" for f in features)
@@ -114,6 +119,8 @@ def main():
     tpl = open(os.path.join(SKILL_DIR, "assets", "player_template.html"), encoding="utf-8").read()
     repl = {
         "{{TITLE}}": html.escape(meta.get("title", "Whiteboard Revision")),
+        "{{ORIENT}}": orient,
+        "{{ORIENT_JSON}}": json.dumps(orient),
         "{{COURSE_CODE}}": html.escape(meta.get("course_code", "COURSE")),
         "{{COURSE_SUB}}": html.escape(meta.get("course_sub", "Revision")),
         "{{VOICE_TAG}}": html.escape(meta.get("voice_tag", "")),
@@ -145,9 +152,9 @@ def main():
         if unknown:
             raise ValueError(f"Unreplaced template tokens: {unknown}")
 
-    out = args.out or meta.get("output") or os.path.join(base, "whiteboard_revision.html")
+    out = args.out or meta.get("output") or os.path.join(base, f"whiteboard_{orient}.html")
     open(out, "w", encoding="utf-8").write(tpl)
-    print(f"Wrote {out} ({os.path.getsize(out) / 1048576:.2f} MB) | mode={mode} | audio_embedded={real_audio} | total={mmss(total)} ({total:.2f}s)")
+    print(f"Wrote {out} ({os.path.getsize(out) / 1048576:.2f} MB) | mode={mode}/{orient} | audio_embedded={real_audio} | total={mmss(total)} ({total:.2f}s)")
 
 
 if __name__ == "__main__":

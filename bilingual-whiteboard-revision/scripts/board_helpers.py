@@ -46,7 +46,16 @@ def ii(en: str, zh: str) -> str:
 
 
 class BoardScript:
-    def __init__(self, scenes_path: str, timeline_path: str = None):
+    def __init__(self, scenes_path: str, timeline_path: str = None, orientation: str = None):
+        if orientation is None:
+            pj = os.path.join(os.path.dirname(os.path.abspath(scenes_path)), "project.json")
+            if os.path.exists(pj):
+                orientation = json.load(open(pj, encoding="utf-8")).get("orientation")
+        self.orientation = orientation or "portrait"
+        if self.orientation not in ("portrait", "landscape"):
+            raise ValueError(f"Invalid orientation {self.orientation!r}: use 'portrait' or 'landscape'.")
+        self.stage_w = 1280 if self.orientation == "landscape" else 540
+        self.head_w = self.stage_w - (80 if self.orientation == "landscape" else 40)
         self.scenes = json.load(open(scenes_path, encoding="utf-8"))
         self.S = {sc["id"]: sc for sc in self.scenes}
         self.TL = {}
@@ -60,9 +69,8 @@ class BoardScript:
         tts = sc["tts"]
         idx = tts.find(phrase)
         if idx < 0:
-            # Case-insensitive fallback: authored anchors sometimes differ from the
-            # narration only in letter case (sentence-initial capitals). Matching
-            # casefolded keeps reveal timing correct instead of hard-failing the build.
+            # Case-insensitive fallback: anchors may differ from narration only in
+            # letter case (sentence-initial capitals); match casefolded, not 500.
             idx = tts.lower().find(phrase.lower())
         if idx < 0:
             raise ValueError(f"[{sid}] anchor phrase not found verbatim in tts: {phrase!r}")
@@ -126,24 +134,67 @@ class BoardScript:
                 f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
                 f'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
+    def hl(self, sid: str, phrase: str, text: str, off: float = -0.15, dur: float = 0.45,
+           color: str = "yellow", timing: str = "frac") -> str:
+        """Animated HIGHLIGHTER PEN swipe across key words inside a block.
+        color: 'yellow' (default) | 'pink' | 'sky'. Anchor `phrase` MUST appear at/after the parent block's anchor."""
+        attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
+        anc = _html.escape(phrase, quote=True)
+        ccls = f" {color}" if color in ("pink", "sky") else ""
+        return (f'<span class="hl-pen anim{ccls}" {attr} data-anchor="{anc}" data-kind="hl" '
+                f'data-dur="{dur}" data-ink="yellow">{text}</span>')
+
+    def ul(self, sid: str, phrase: str, text: str, off: float = -0.15, dur: float = 0.40,
+           color: str = "#D6353B", w: float = 2.5, timing: str = "frac") -> str:
+        """Hand-drawn wavy marker UNDERLINE under an inline key term or trap condition."""
+        attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
+        ink = "blue" if color.upper() == "#1D5BD6" else ("black" if color.upper() == "#1E2430" else "red")
+        anc = _html.escape(phrase, quote=True)
+        d = "M2,5 C18,1 36,7 52,3.5 C68,1 84,6 98,3"
+        return (f'<span class="ul-wrap">{text}'
+                f'<svg class="ul-svg" viewBox="0 0 100 8" preserveAspectRatio="none">'
+                f'<path class="anim drawpath" d="{d}" pathLength="1" {attr} data-anchor="{anc}" '
+                f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
+                f'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round"/></svg></span>')
+
+    def circle(self, sid: str, phrase: str, text: str, off: float = -0.10, dur: float = 0.60,
+               color: str = "#D6353B", w: float = 2.6, timing: str = "frac") -> str:
+        """Hand-drawn 1.15-turn RED-PEN CIRCLE around a decisive number or key conclusion.
+        Use for key figures (800,000 · Gap = 0 · SPI 0.08 · 80–90%) and final recommendations."""
+        attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
+        ink = "blue" if color.upper() == "#1D5BD6" else "red"
+        anc = _html.escape(phrase, quote=True)
+        d = ("M50,3 C20,1 3,9 4,20 C5,33 27,38 54,37 C83,36 97,29 96,18 "
+             "C95,6 73,2 43,4 C24,5 11,10 7,17")
+        return (f'<span class="circ-wrap"><span class="circ-txt">{text}</span>'
+                f'<svg class="circ-svg" viewBox="0 0 100 40" preserveAspectRatio="none">'
+                f'<path class="anim drawpath" d="{d}" pathLength="1" {attr} data-anchor="{anc}" '
+                f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
+                f'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>')
+
     def svg_path(self, d: str, viewbox: str, cls: str, sid: str, phrase: str, off: float = -0.2,
                  dur: float = 0.5, color: str = "#D6353B", w: float = 3.0, style: str = "") -> str:
         st = f' style="{style}"' if style else ""
         return f'<svg class="{cls}" viewBox="{viewbox}"{st}>{self.path(d, sid, phrase, off, dur, color, w)}</svg>'
 
-    def scene(self, sid: str, body_html: str, underline_color: str = None) -> str:
+    def scene(self, sid: str, body_html: str, underline_color: str = None, fill: bool = True) -> str:
+        """Emit one board. With fill=True (default), wraps blocks in .fill-col so cards/grids/tables
+        stretch evenly from the top banner all the way down to the bottom takeaway (no dead space)."""
         sc = self.S[sid]
         col = underline_color or ("#D6353B" if sc.get("hot") else "#1D5BD6")
         head_en = _html.escape(sc["head_en"])
         head_zh = _html.escape(sc.get("head_zh", ""))
-        # Hand-drawn double-stroke underline under EN title; phrase defaults to first 12 chars of tts if no anchor given
         first_anchor = sc.get("head_anchor") or sc["tts"][:8]
         if first_anchor not in sc["tts"]:
             first_anchor = sc["tts"][:4]
+        W = self.head_w
+        ul_d = f"M2,3 C{W*0.26:.0f},1 {W*0.67:.0f},5 {W-2:.0f},2 M{W*0.08:.0f},5 C{W*0.38:.0f},4 {W*0.73:.0f},6 {W*0.95:.0f},4"
         ul = self.svg_path(
-            "M2,3 C130,1 330,5 494,2 M40,5 C190,4 360,6 470,4",
-            "0 0 496 7", "head-ul", sid, first_anchor, off=-0.35, dur=0.45, color=col, w=2.6
+            ul_d, f"0 0 {W} 7", "head-ul", sid, first_anchor,
+            off=-0.35, dur=0.45, color=col, w=3.0 if self.orientation == "landscape" else 2.6
         )
+        if fill and 'class="fill-col"' not in body_html[:80]:
+            body_html = f'<div class="fill-col">{body_html}</div>'
         return (f'<section class="scene" id="scene-{_html.escape(sid)}">'
                 f'<div class="scene-head"><div class="head-en">{head_en}</div>{ul}'
                 f'<div class="head-zh">{head_zh}</div></div>'

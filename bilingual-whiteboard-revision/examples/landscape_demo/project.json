@@ -1,0 +1,30 @@
+{
+  "title": "Control & Governance · 16:9 PPT Fullscreen",
+  "course_code": "SFMC 2224",
+  "course_sub": "Quick Demo",
+  "voice_tag": "Voice 2",
+  "mode": "quick",
+  "quick_max_sec": 300,
+  "groups": [
+    {
+      "id": "GOV",
+      "hot": false
+    }
+  ],
+  "overlay": {
+    "tag": "LANDSCAPE 16:9 · PPT FULLSCREEN",
+    "title": "Control & Governance<br>16:9 Slide Demo",
+    "features": [
+      "✓ 横版 16:9 PPT 全屏（按 F）· 1.0x 原声不赶稿",
+      "✓ 红笔圈关键数字 · 波浪划线 · 荧光笔刷重点",
+      "✓ 一页一主题 · 上到下撑满 · 弹出顺序 = 朗读顺序"
+    ],
+    "hint": "点击开始（示例音频：Voice 2 原声）"
+  },
+  "end_card": {
+    "tag": "QUICK DEMO DONE",
+    "title": "合上讲义，复述 3 个英文关键词",
+    "sub": "Interactive Control · AMOEBA Hourly Efficiency · Ferreira & Otley 12 Questions"
+  },
+  "orientation": "landscape"
+}

@@ -6,7 +6,7 @@ import http.server
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("", "/"):
-            self.path = "/whiteboard_revision.html"
+            self.path = "/whiteboard_landscape.html"
         return super().do_GET()
 
     def end_headers(self):
