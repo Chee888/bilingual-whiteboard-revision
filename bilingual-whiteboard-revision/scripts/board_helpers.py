@@ -126,7 +126,12 @@ class BoardScript:
 
     def path(self, d: str, sid: str, phrase: str, off: float = -0.2, dur: float = 0.5,
              color: str = "#D6353B", w: float = 3.0, timing: str = "frac") -> str:
-        """Inner <path> with pathLength=1. ALWAYS embed inside an <svg> via svg_path()."""
+        """Inner <path> for the pen animation. ALWAYS embed inside an <svg> via svg_path().
+
+        NOTE: do NOT emit pathLength="1" — with stroke-dasharray:1 Chromium leaves a
+        visible gap at the normalization boundary, so circles/underlines look dashed.
+        The player dashes by real getTotalLength() and clears dashing on completion.
+        """
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         ink = "blue" if color.upper() == "#1D5BD6" else ("black" if color.upper() == "#1E2430" else "red")
         anc = _html.escape(phrase, quote=True)
