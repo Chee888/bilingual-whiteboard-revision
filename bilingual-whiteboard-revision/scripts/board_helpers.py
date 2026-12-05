@@ -60,6 +60,11 @@ class BoardScript:
         tts = sc["tts"]
         idx = tts.find(phrase)
         if idx < 0:
+            # Case-insensitive fallback: authored anchors sometimes differ from the
+            # narration only in letter case (sentence-initial capitals). Matching
+            # casefolded keeps reveal timing correct instead of hard-failing the build.
+            idx = tts.lower().find(phrase.lower())
+        if idx < 0:
             raise ValueError(f"[{sid}] anchor phrase not found verbatim in tts: {phrase!r}")
         parts = sc.get("parts") or [tts]
         tl = self.TL.get(sid)
