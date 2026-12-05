@@ -1,0 +1,43 @@
+/* SFMC 2053 Week 2 — board sizing overrides.
+   These 31 boards carry 4-8 blocks each, which leaves the template's dense-cell
+   typography looking small in a 540px-wide 9:16 frame. Scale type up ~10-12% and
+   open the vertical rhythm. Measured tallest board before this file: v8 at 663px
+   bottom against the 786px limit, so there is room for the bump. */
+
+.canvas .rule-cell { padding: 7px 10px; }
+.canvas .rule-cell .en, .canvas .mini-panel .en { font-size: 12.4px; }
+.canvas .rule-cell .zh, .canvas .mini-panel .zh { font-size: 11.7px; }
+.canvas .rule-grid { gap: 8px; margin-bottom: 9px; }
+
+.canvas .def-bar { padding: 8px 11px; margin-bottom: 9px; }
+.canvas .def-bar .en { font-size: 12.8px; }
+.canvas .def-bar .zh { font-size: 11.9px; }
+
+.canvas .pair-bar { font-size: 13.8px; padding: 8px 11px; margin-bottom: 9px; }
+
+.canvas .panel { padding: 10px 12px; margin-bottom: 9px; }
+
+.canvas .warn-bar { padding: 9px 11px; margin-bottom: 9px; }
+.canvas .warn-bar .en { font-size: 12.5px; }
+.canvas .warn-bar .zh { font-size: 11.7px; }
+
+.canvas .takeaway { font-size: 13.6px; padding: 11px 12px; margin-top: 12px; }
+.canvas .takeaway .en { font-size: 13.2px; }
+.canvas .takeaway .zh { font-size: 12.6px; }
+
+.canvas .sop-step { padding: 7px 0; gap: 11px; }
+.canvas .sop-step .en { font-size: 13px; }
+.canvas .sop-step .zh { font-size: 12.2px; }
+.canvas .step-n { width: 25px; height: 25px; font-size: 13px; }
+
+.canvas .bi-th { padding: 6px 8px; }
+.canvas .bi-th .en { font-size: 11.8px; }
+.canvas .bi-th .zh { font-size: 10.8px; }
+.canvas .bi-tr { padding: 6px 8px; }
+.canvas .bi-tr .en { font-size: 11.6px; }
+.canvas .bi-tr .zh { font-size: 11.1px; }
+.canvas .bi-tr .c1 .en { font-size: 12.2px; }
+
+.canvas .final-stamp { padding: 14px; margin-top: 14px; }
+.canvas .final-stamp .en { font-size: 14px; }
+.canvas .final-stamp .zh { font-size: 13px; }

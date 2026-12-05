@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "i1",
+    "chip": "1",
+    "pill": "1 · Incorporation",
+    "group": "INC",
+    "head_en": "What Is Incorporation?",
+    "head_zh": "什么是注册设立？Week 2 改变了什么",
+    "tts": "Incorporation 注册设立 is the legal process that brings a company into existence as a body corporate 法人团体. This week covers incorporation and its legal consequences; Week 3 covers types and formation; Week 4 the constitution. Three points to carry: a registered company is a legal person 法律上的人; its legal identity is distinct from its members; and the consequences begin on incorporation.",
+    "parts": [
+      "Incorporation 注册设立 is the legal process that brings a company into existence as a body corporate 法人团体. This week covers incorporation and its legal consequences; Week 3 covers types and formation; Week 4 the constitution. Three points to carry: a registered company is a legal person 法律上的人; its legal identity is distinct from its members; and the consequences begin on incorporation."
+    ],
+    "cues": [
+      [
+        "is the legal process that brings a company into existence",
+        "Incorporation = legal process → body corporate",
+        "注册设立：产生法人团体的程序"
+      ],
+      [
+        "This week covers incorporation",
+        "Week 2 effects · Week 3 formation · Week 4 constitution",
+        "二周后果 · 三周设立 · 四周章程"
+      ],
+      [
+        "a registered company is a legal person",
+        "A registered company is a legal person, distinct from members",
+        "公司是法律上的人，与股东分开"
+      ]
+    ],
+    "_anchors": [
+      "is the legal process that brings a company into existence",
+      "This week covers incorporation",
+      "a registered company is a legal person",
+      "its legal identity is distinct from its members",
+      "the consequences begin on incorporation"
+    ]
+  },
+  {
+    "id": "i2",
+    "chip": "2",
+    "pill": "2 · ss.18/20/21",
+    "group": "INC",
+    "head_en": "Before & After · ss.18, 20, 21",
+    "head_zh": "设立前后 · 第18、20、21条",
+    "tts": "BEFORE 之前, individuals carry on a business, and a business name alone creates no separate company. AFTER 之后, a company exists as a legal person. Section 18(1): on the incorporation date stated in the notice of registration under Section 15, the company comes into existence with its registered name and number. Section 20: it is a body corporate 法人团体, with legal personality separate from its members, continuing until it is removed from the register. Section 21 gives it legal capacity 法律能力 to own property, enter into transactions, and sue or be sued.",
+    "parts": [
+      "BEFORE 之前, individuals carry on a business, and a business name alone creates no separate company. AFTER 之后, a company exists as a legal person. Section 18(1): on the incorporation date stated in the notice of registration under Section 15, the company comes into existence with its registered name and number. Section 20: it is a body corporate 法人团体, with legal personality separate from its members, continuing until it is removed from the register. Section 21 gives it legal capacity 法律能力 to own property, enter into transactions, and sue or be sued."
+    ],
+    "cues": [
+      [
+        "BEFORE 之前",
+        "Before: individuals trading under a business name",
+        "设立前：个人以商号经营生意"
+      ],
+      [
+        "AFTER 之后",
+        "After: a company exists as a legal person",
+        "设立后：公司成为法律上的人"
+      ],
+      [
+        "Section 18(1)",
+        "s.18(1) existence · s.20 body corporate · s.21 capacity",
+        "第18条存在 · 第20条法人 · 第21条能力"
+      ]
+    ],
+    "_anchors": [
+      "BEFORE 之前",
+      "AFTER 之后",
+      "Section 18(1)",
+      "Section 20",
+      "Section 21 gives it legal capacity"
+    ]
+  },
+  {
+    "id": "i3",
+    "chip": "3",
+    "pill": "3 · Two concepts",
+    "group": "INC",
+    "head_en": "Incorporation ≠ Separate Entity",
+    "head_zh": "设立程序 ≠ 独立法人格：改变了什么",
+    "tts": "Incorporation 注册设立 is the process and legal event; separate legal entity 独立法人格 is the status acquired after it. The company is not its shareholders: even where one person holds nearly all the shares, the company remains a distinct legal person, and a shareholder owns shares, not the company's individual assets. Nor is the company its directors; a director acts for it but is not identical to it. The legal consequence 法律后果: a contract or debt of the company is the company's own, and personal liability requires an additional legal basis.",
+    "parts": [
+      "Incorporation 注册设立 is the process and legal event; separate legal entity 独立法人格 is the status acquired after it. The company is not its shareholders: even where one person holds nearly all the shares, the company remains a distinct legal person, and a shareholder owns shares, not the company's individual assets. Nor is the company its directors; a director acts for it but is not identical to it. The legal consequence 法律后果: a contract or debt of the company is the company's own, and personal liability requires an additional legal basis."
+    ],
+    "cues": [
+      [
+        "is the process and legal event",
+        "Incorporation = process / legal event",
+        "注册设立：程序与法律事件"
+      ],
+      [
+        "separate legal entity 独立法人格 is the status",
+        "Separate legal entity = status acquired after",
+        "独立法人格：设立后取得的地位"
+      ],
+      [
+        "The company is not its shareholders",
+        "Company ≠ shareholders · Company ≠ directors",
+        "公司不等于股东，也不等于董事"
+      ],
+      [
+        "The legal consequence 法律后果",
+        "Company's own contract and debt; personal liability needs a basis",
+        "公司自己的合同与债务"
+      ]
+    ],
+    "_anchors": [
+      "is the process and legal event",
+      "separate legal entity 独立法人格 is the status",
+      "The company is not its shareholders",
+      "Nor is the company its directors",
+      "The legal consequence 法律后果"
+    ]
+  },
+  {
+    "id": "i4",
+    "chip": "4",
+    "pill": "4 · Salomon facts",
+    "group": "INC",
+    "head_en": "Salomon v Salomon (1897) · Facts",
+    "head_zh": "所罗门案：事实与争点",
+    "tts": "Salomon v Salomon and Company Limited, 1897. Facts 事实: Mr Salomon, a sole boot manufacturer, incorporated a company and sold his business to it for 20,000 shares 两万股 plus ten thousand pounds of debentures issued in his own favour. He held 20,001 of the 20,007 shares; his wife and five children held the other six as nominees. He was also one of the company's creditors. The company became insolvent and was compulsorily wound up, and his claim was rejected because Salomon and the company were said to be the same person. Issue 争点: was he personally liable for its debts, and could he claim from his own company?",
+    "parts": [
+      "Salomon v Salomon and Company Limited, 1897. Facts 事实: Mr Salomon, a sole boot manufacturer, incorporated a company and sold his business to it for 20,000 shares 两万股 plus ten thousand pounds of debentures issued in his own favour. He held 20,001 of the 20,007 shares; his wife and five children held the other six as nominees. He was also one of the company's creditors. The company became insolvent and was compulsorily wound up, and his claim was rejected because Salomon and the company were said to be the same person. Issue 争点: was he personally liable for its debts, and could he claim from his own company?"
+    ],
+    "cues": [
+      [
+        "Facts 事实: Mr Salomon, a sole boot manufacturer",
+        "Sole trader in boots → incorporated Salomon & Co Ltd",
+        "独资制靴商 → 设立所罗门公司"
+      ],
+      [
+        "20,000 shares 两万股",
+        "Sold the business for 20,000 shares + £10,000 debentures",
+        "两万股加一万英镑债券为对价"
+      ],
+      [
+        "He held 20,001 of the 20,007 shares",
+        "Held 20,001 of 20,007; family held 6 as nominees",
+        "持两万零一股，家人代名持六股"
+      ],
+      [
+        "Issue 争点",
+        "Issue: personally liable? Can he claim as creditor?",
+        "争点：是否个人负责？能否索债？"
+      ]
+    ],
+    "_anchors": [
+      "Facts 事实: Mr Salomon, a sole boot manufacturer",
+      "20,000 shares 两万股",
+      "He held 20,001 of the 20,007 shares",
+      "The company became insolvent",
+      "Issue 争点"
+    ]
+  },
+  {
+    "id": "i5",
+    "chip": "5",
+    "pill": "5 · Held + Sunrise",
+    "group": "INC",
+    "head_en": "Salomon Held · Sunrise [1996]",
+    "head_zh": "上议院判决、两点影响与大马确认",
+    "tts": "The trial court and the Court of Appeal refused to accept the company's separate status; the House of Lords reversed 推翻 them. Held 判决: the company was validly incorporated and legally distinct from Mr Salomon despite his dominant shareholding and control; it was not automatically his agent, and its debts were its own. Implication 影响: on incorporation a company becomes a separate legal entity, so creditors may claim only from the company. In Malaysia, Sunrise Sdn Bhd v First Profile (M) Sdn Bhd, 1996, 3 M L J 533: the Federal Court affirmed separate personality and held the veil need not be lifted merely to identify a group structure.",
+    "parts": [
+      "The trial court and the Court of Appeal refused to accept the company's separate status; the House of Lords reversed 推翻 them. Held 判决: the company was validly incorporated and legally distinct from Mr Salomon despite his dominant shareholding and control; it was not automatically his agent, and its debts were its own. Implication 影响: on incorporation a company becomes a separate legal entity, so creditors may claim only from the company. In Malaysia, Sunrise Sdn Bhd v First Profile (M) Sdn Bhd, 1996, 3 M L J 533: the Federal Court affirmed separate personality and held the veil need not be lifted merely to identify a group structure."
+    ],
+    "cues": [
+      [
+        "the House of Lords reversed 推翻 them",
+        "Trial court & Court of Appeal → House of Lords reversed",
+        "初审与上诉法院 → 上议院推翻"
+      ],
+      [
+        "Held 判决",
+        "Validly incorporated · distinct despite control",
+        "有效设立，尽管受控仍属分开"
+      ],
+      [
+        "Implication 影响",
+        "Separate legal entity confirmed · creditors claim from company",
+        "独立法人格获确认，债权人只能向公司索偿"
+      ],
+      [
+        "Sunrise Sdn Bhd v First Profile",
+        "Sunrise v First Profile [1996] 3 MLJ 533 · Federal Court",
+        "联邦法院 [1996] 3 MLJ 533"
+      ]
+    ],
+    "_anchors": [
+      "the House of Lords reversed 推翻 them",
+      "Held 判决",
+      "Implication 影响",
+      "creditors may claim only from the company",
+      "Sunrise Sdn Bhd v First Profile"
+    ]
+  },
+  {
+    "id": "i6",
+    "chip": "6",
+    "pill": "6 · Veil + apply",
+    "group": "INC",
+    "head_en": "The Veil · Apply to Aisha",
+    "head_zh": "公司面纱 · 应用题：Aisha 与 ABC Sdn Bhd",
+    "tts": "The veil of incorporation 公司面纱 separates the company from the people behind it. Courts respect the veil, but it is not absolute; in exceptional cases it may be lifted through statutory or judicial exceptions. Apply 应用: Aisha owns one hundred percent of ABC Sdn Bhd. The company signs a supply contract and fails to pay the supplier. Who entered into the contract? Can the supplier automatically treat Aisha as the contracting party? The contract belongs to the company because of separate legal entity, so the supplier cannot pursue Aisha without an additional legal basis.",
+    "parts": [
+      "The veil of incorporation 公司面纱 separates the company from the people behind it. Courts respect the veil, but it is not absolute; in exceptional cases it may be lifted through statutory or judicial exceptions. Apply 应用: Aisha owns one hundred percent of ABC Sdn Bhd. The company signs a supply contract and fails to pay the supplier. Who entered into the contract? Can the supplier automatically treat Aisha as the contracting party? The contract belongs to the company because of separate legal entity, so the supplier cannot pursue Aisha without an additional legal basis."
+    ],
+    "cues": [
+      [
+        "The veil of incorporation 公司面纱",
+        "The veil separates company from the people behind it",
+        "面纱把公司与背后的人分开"
+      ],
+      [
+        "but it is not absolute",
+        "Not absolute → statutory + judicial exceptions",
+        "面纱非绝对 → 法定与司法例外"
+      ],
+      [
+        "Apply 应用: Aisha owns one hundred percent",
+        "100% shareholder · company signs contract · fails to pay",
+        "全资股东 · 公司签约 · 未付款"
+      ],
+      [
+        "The contract belongs to the company",
+        "Answer: separate legal entity → the company's own debt",
+        "答案：独立法人格 → 公司债务"
+      ]
+    ],
+    "_anchors": [
+      "The veil of incorporation 公司面纱",
+      "but it is not absolute",
+      "Apply 应用: Aisha owns one hundred percent",
+      "Who entered into the contract",
+      "The contract belongs to the company"
+    ]
+  },
+  {
+    "id": "e1",
+    "chip": "7",
+    "pill": "7 · Six effects",
+    "group": "EFF",
+    "head_en": "Six Effects of Incorporation",
+    "head_zh": "注册设立的六项法律后果",
+    "tts": "Effects of incorporation 注册设立的六项法律后果, each with a section and a case. One, body corporate 法人团体. Two, sue and be sued 起诉与被起诉. Three, own and dispose of property 拥有与处置财产. Four, contractual capacity 订约能力. Five, liability of members 股东责任. Six, perpetual succession 永久延续.",
+    "parts": [
+      "Effects of incorporation 注册设立的六项法律后果, each with a section and a case. One, body corporate 法人团体. Two, sue and be sued 起诉与被起诉. Three, own and dispose of property 拥有与处置财产. Four, contractual capacity 订约能力. Five, liability of members 股东责任. Six, perpetual succession 永久延续."
+    ],
+    "cues": [
+      [
+        "Effects of incorporation 注册设立的六项法律后果",
+        "Six effects · each with a section and a case",
+        "六项后果，各配法条与案例"
+      ],
+      [
+        "body corporate 法人团体",
+        "1 body corporate · 2 sue & be sued · 3 property",
+        "一 法人 · 二 起诉 · 三 财产"
+      ],
+      [
+        "contractual capacity 订约能力",
+        "4 contracts · 5 members' liability · 6 perpetual succession",
+        "四 订约 · 五 股东责任 · 六 永久延续"
+      ]
+    ],
+    "_anchors": [
+      "Effects of incorporation 注册设立的六项法律后果",
+      "body corporate 法人团体",
+      "sue and be sued 起诉与被起诉",
+      "own and dispose of property",
+      "contractual capacity 订约能力",
+      "liability of members 股东责任",
+      "perpetual succession 永久延续"
+    ]
+  },
+  {
+    "id": "e2",
+    "chip": "8",
+    "pill": "8 · Body corporate",
+    "group": "EFF",
+    "head_en": "Effect 1 · Body Corporate",
+    "head_zh": "效果一：法人团体（第20(a)条）",
+    "tts": "Effect one, body corporate. Section 20(a): a company incorporated under this Act is a body corporate and has legal personality separate from that of its members 与股东分开的人格. On incorporation it becomes a legal person, distinct from its members, directors, officers and employees, with its own rights and obligations. It is a body corporate, not merely a business name. Case 案例: Salomon v Salomon, 1897.",
+    "parts": [
+      "Effect one, body corporate. Section 20(a): a company incorporated under this Act is a body corporate and has legal personality separate from that of its members 与股东分开的人格. On incorporation it becomes a legal person, distinct from its members, directors, officers and employees, with its own rights and obligations. It is a body corporate, not merely a business name. Case 案例: Salomon v Salomon, 1897."
+    ],
+    "cues": [
+      [
+        "Section 20(a)",
+        "s.20(a): body corporate · personality separate from members",
+        "第20(a)条：人格与股东分开"
+      ],
+      [
+        "it becomes a legal person",
+        "Distinct from members, directors, officers, employees",
+        "与股东、董事、职员、雇员分开"
+      ],
+      [
+        "a body corporate, not merely a business name",
+        "A body corporate, not merely a business name",
+        "是法人团体，不只是商号"
+      ]
+    ],
+    "_anchors": [
+      "Effect one, body corporate",
+      "Section 20(a)",
+      "it becomes a legal person",
+      "a body corporate, not merely a business name",
+      "Salomon v Salomon, 1897"
+    ]
+  },
+  {
+    "id": "e3",
+    "chip": "9",
+    "pill": "9 · Sue & be sued",
+    "group": "EFF",
+    "head_en": "Effect 2 · Sue & Be Sued",
+    "head_zh": "效果二：可起诉与被起诉（第21(1)(a)条）",
+    "tts": "Effect two, sue and be sued. Section 21(1): a company has full capacity to carry on any business or activity, including paragraph (a), to sue and be sued. It may bring proceedings in its own name 用自己名义, and may itself be sued. The rule 规则: where a wrong is done to the company, the company is ordinarily the proper plaintiff 适格原告, and a shareholder cannot simply substitute themselves. Case 案例: Foss v Harbottle, 1843.",
+    "parts": [
+      "Effect two, sue and be sued. Section 21(1): a company has full capacity to carry on any business or activity, including paragraph (a), to sue and be sued. It may bring proceedings in its own name 用自己名义, and may itself be sued. The rule 规则: where a wrong is done to the company, the company is ordinarily the proper plaintiff 适格原告, and a shareholder cannot simply substitute themselves. Case 案例: Foss v Harbottle, 1843."
+    ],
+    "cues": [
+      [
+        "Section 21(1)",
+        "s.21(1)(a): to sue and be sued",
+        "第21(1)(a)条：起诉与被起诉"
+      ],
+      [
+        "bring proceedings in its own name",
+        "Proceedings in its own name · may itself be sued",
+        "以自己名义诉讼，也可被起诉"
+      ],
+      [
+        "the company is ordinarily the proper plaintiff",
+        "Company = proper plaintiff; shareholder cannot substitute",
+        "公司为适格原告"
+      ]
+    ],
+    "_anchors": [
+      "Effect two, sue and be sued",
+      "Section 21(1)",
+      "bring proceedings in its own name",
+      "the company is ordinarily the proper plaintiff",
+      "Foss v Harbottle, 1843"
+    ]
+  },
+  {
+    "id": "e4",
+    "chip": "10",
+    "pill": "10 · Foss v Harbottle",
+    "group": "EFF",
+    "head_en": "Foss v Harbottle (1843)",
+    "head_zh": "福斯诉哈博特尔案：适格原告规则",
+    "tts": "Facts 事实: two shareholders in the Victoria Park company sued its directors and others, alleging the company's property had been misapplied, although that property belonged to the company. Issue 争点: could individual shareholders sue for a wrong committed against the company? Held 判决: the company and its members were separate legal persons, the company itself was the proper party to bring the action, and the shareholders could not claim in their own names. Principle 原则: the company is the proper plaintiff for wrongs done to it, subject to recognised exceptions and statutory remedies.",
+    "parts": [
+      "Facts 事实: two shareholders in the Victoria Park company sued its directors and others, alleging the company's property had been misapplied, although that property belonged to the company. Issue 争点: could individual shareholders sue for a wrong committed against the company? Held 判决: the company and its members were separate legal persons, the company itself was the proper party to bring the action, and the shareholders could not claim in their own names. Principle 原则: the company is the proper plaintiff for wrongs done to it, subject to recognised exceptions and statutory remedies."
+    ],
+    "cues": [
+      [
+        "Facts 事实",
+        "Two shareholders sued directors over misapplied company property",
+        "两名股东就财产被挪用起诉董事"
+      ],
+      [
+        "Issue 争点",
+        "Issue: can individual shareholders sue for a wrong to the company?",
+        "争点：股东能否就公司损害起诉？"
+      ],
+      [
+        "Held 判决",
+        "Held: the company is the proper party to bring the action",
+        "判决：公司才是适格一方"
+      ],
+      [
+        "Principle 原则",
+        "Proper plaintiff rule · subject to exceptions",
+        "适格原告规则，受例外限制"
+      ]
+    ],
+    "_anchors": [
+      "Facts 事实",
+      "Issue 争点",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "e5",
+    "chip": "11",
+    "pill": "11 · Property",
+    "group": "EFF",
+    "head_en": "Effect 3 · Own Property",
+    "head_zh": "效果三：公司拥有财产（第21(1)(b)条）",
+    "tts": "Effect three, ownership of company property. Section 21(1), paragraph (b): to acquire, own, hold, develop or dispose of any property 取得与处置财产. Property acquired in the company's name belongs to the company, not to its members. A person who owns all the shares does not thereby own the company's land, machinery or inventory, and mere share ownership gives no automatic insurable interest 可保利益 in company property. Case 案例: Macaura v Northern Assurance, 1925.",
+    "parts": [
+      "Effect three, ownership of company property. Section 21(1), paragraph (b): to acquire, own, hold, develop or dispose of any property 取得与处置财产. Property acquired in the company's name belongs to the company, not to its members. A person who owns all the shares does not thereby own the company's land, machinery or inventory, and mere share ownership gives no automatic insurable interest 可保利益 in company property. Case 案例: Macaura v Northern Assurance, 1925."
+    ],
+    "cues": [
+      [
+        "Section 21(1), paragraph (b)",
+        "s.21(1)(b): acquire, own, hold, develop, dispose of property",
+        "第21(1)(b)条：取得与处置财产"
+      ],
+      [
+        "Property acquired in the company's name belongs to the company",
+        "Property in the company's name belongs to the company",
+        "以公司名义的财产属于公司"
+      ],
+      [
+        "mere share ownership gives no automatic insurable interest",
+        "Share ownership ≠ insurable interest in the assets",
+        "持股不等于对资产有可保利益"
+      ]
+    ],
+    "_anchors": [
+      "Effect three, ownership of company property",
+      "Section 21(1), paragraph (b)",
+      "Property acquired in the company's name belongs to the company",
+      "mere share ownership gives no automatic insurable interest",
+      "Macaura v Northern Assurance, 1925"
+    ]
+  },
+  {
+    "id": "e6",
+    "chip": "12",
+    "pill": "12 · Macaura",
+    "group": "EFF",
+    "head_en": "Macaura v Northern Assurance",
+    "head_zh": "麦考拉案：对公司木材无可保利益",
+    "tts": "Facts 事实: Mr Macaura sold the timber on his Irish estate to Irish Canadian Sawmills Limited, while he and his nominees held all its shares. The timber was destroyed by fire, but the policy was in his personal name, not the company's, and the insurer refused to pay. Issue 争点: did he personally have an insurable interest in timber owned by the company? Held 判决: the House of Lords held he no longer owned the timber after selling it, and share ownership gave no insurable interest, so he could not recover. Principle 原则: company assets belong to the company; holding shares is not holding each asset.",
+    "parts": [
+      "Facts 事实: Mr Macaura sold the timber on his Irish estate to Irish Canadian Sawmills Limited, while he and his nominees held all its shares. The timber was destroyed by fire, but the policy was in his personal name, not the company's, and the insurer refused to pay. Issue 争点: did he personally have an insurable interest in timber owned by the company? Held 判决: the House of Lords held he no longer owned the timber after selling it, and share ownership gave no insurable interest, so he could not recover. Principle 原则: company assets belong to the company; holding shares is not holding each asset."
+    ],
+    "cues": [
+      [
+        "Facts 事实",
+        "Sold timber to his own company · insured it personally",
+        "把木材卖给公司，却以个人名义投保"
+      ],
+      [
+        "Issue 争点",
+        "Issue: insurable interest in company-owned timber?",
+        "争点：对公司木材有可保利益吗？"
+      ],
+      [
+        "Held 判决",
+        "Held: no insurable interest → the claim failed",
+        "判决：无可保利益，索赔失败"
+      ],
+      [
+        "Principle 原则",
+        "Company assets belong to the company, not the shareholder",
+        "公司资产属于公司"
+      ]
+    ],
+    "_anchors": [
+      "Facts 事实",
+      "The timber was destroyed by fire",
+      "Issue 争点",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "e7",
+    "chip": "13",
+    "pill": "13 · Contracts",
+    "group": "EFF",
+    "head_en": "Effect 4 · Contract Capacity",
+    "head_zh": "效果四：订约能力（第21(1)(c)条）",
+    "tts": "Effect four, contractual capacity. Section 21(1), paragraph (c): to do any act which it may do, or to enter into transactions 进行交易. A company can contract in its own name with suppliers, customers and employees. Where the legal requirements are met, it can also contract with its own controlling shareholder or director. Case 案例: Lee v Lee's Air Farming, 1961.",
+    "parts": [
+      "Effect four, contractual capacity. Section 21(1), paragraph (c): to do any act which it may do, or to enter into transactions 进行交易. A company can contract in its own name with suppliers, customers and employees. Where the legal requirements are met, it can also contract with its own controlling shareholder or director. Case 案例: Lee v Lee's Air Farming, 1961."
+    ],
+    "cues": [
+      [
+        "Section 21(1), paragraph (c)",
+        "s.21(1)(c): do any act · enter into transactions",
+        "第21(1)(c)条：为行为、进行交易"
+      ],
+      [
+        "A company can contract in its own name",
+        "Contracts in its own name: suppliers, customers, employees",
+        "用自己名义与供应商、客户、雇员订约"
+      ],
+      [
+        "contract with its own controlling shareholder or director",
+        "Can contract even with its own controlling shareholder",
+        "可与自己的控股股东订约"
+      ]
+    ],
+    "_anchors": [
+      "Effect four, contractual capacity",
+      "Section 21(1), paragraph (c)",
+      "A company can contract in its own name",
+      "contract with its own controlling shareholder or director",
+      "Lee v Lee's Air Farming, 1961"
+    ]
+  },
+  {
+    "id": "e8",
+    "chip": "14",
+    "pill": "14 · Lee",
+    "group": "EFF",
+    "head_en": "Lee v Lee's Air Farming",
+    "head_zh": "李氏空中耕作案：公司可与董事订雇佣合同",
+    "tts": "Facts 事实: Mr Lee formed Lee's Air Farming Limited and held 2,999 of its 3,000 shares, the last being held by his solicitor as nominee. He was managing director and separately employed as chief pilot, and the company insured him as an employee. He died in an aircraft accident at work, and his widow claimed compensation. Issue 争点: could Lee be an employee of a company he substantially owned and controlled? Held 判决: the Privy Council held the company's personality was separate from his, so it could validly employ him. Principle 原则: a company can contract with its controlling shareholder or director.",
+    "parts": [
+      "Facts 事实: Mr Lee formed Lee's Air Farming Limited and held 2,999 of its 3,000 shares, the last being held by his solicitor as nominee. He was managing director and separately employed as chief pilot, and the company insured him as an employee. He died in an aircraft accident at work, and his widow claimed compensation. Issue 争点: could Lee be an employee of a company he substantially owned and controlled? Held 判决: the Privy Council held the company's personality was separate from his, so it could validly employ him. Principle 原则: a company can contract with its controlling shareholder or director."
+    ],
+    "cues": [
+      [
+        "Facts 事实: Mr Lee formed Lee's Air Farming Limited",
+        "Lee: 2,999 of 3,000 shares · managing director · chief pilot",
+        "李先生持两千九百九十九股，兼任首席飞行员"
+      ],
+      [
+        "He died in an aircraft accident at work",
+        "Died in an aircraft accident · the widow claimed compensation",
+        "飞机意外身亡，遗孀申请赔偿"
+      ],
+      [
+        "the Privy Council held",
+        "Privy Council: separate personality → valid employment contract",
+        "枢密院：人格分开，雇佣合同有效"
+      ],
+      [
+        "Principle 原则",
+        "A company can contract with its controlling shareholder",
+        "公司可与控股股东订约"
+      ]
+    ],
+    "_anchors": [
+      "Facts 事实: Mr Lee formed Lee's Air Farming Limited",
+      "He died in an aircraft accident at work",
+      "Issue 争点",
+      "the Privy Council held",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "e9",
+    "chip": "15",
+    "pill": "15 · s.192",
+    "group": "EFF",
+    "head_en": "Effect 5 · Members' Liability",
+    "head_zh": "效果五：股东责任（第192条）",
+    "tts": "Effect five, liability of members. Section 192(1): a member shall not be liable for an obligation of a company by reason only of being a member 不因仅为股东而负责. Section 192(2)(a): for a company limited by shares, liability is limited to any amount unpaid on the shares held. So the company is responsible for its own debts, shareholders are not automatically personally liable, and a director is not liable solely by holding office. But separate bases may arise: an express guarantee 明示担保, a breach of duty, or a statutory provision. These are the entry points to lifting the veil.",
+    "parts": [
+      "Effect five, liability of members. Section 192(1): a member shall not be liable for an obligation of a company by reason only of being a member 不因仅为股东而负责. Section 192(2)(a): for a company limited by shares, liability is limited to any amount unpaid on the shares held. So the company is responsible for its own debts, shareholders are not automatically personally liable, and a director is not liable solely by holding office. But separate bases may arise: an express guarantee 明示担保, a breach of duty, or a statutory provision. These are the entry points to lifting the veil."
+    ],
+    "cues": [
+      [
+        "Section 192(1)",
+        "s.192(1): no liability by reason only of being a member",
+        "第192(1)条：不因仅为股东而负责"
+      ],
+      [
+        "Section 192(2)(a)",
+        "s.192(2)(a): limited to the unpaid amount on shares",
+        "第192(2)(a)条：以未缴金额为限"
+      ],
+      [
+        "But separate bases may arise",
+        "Guarantee · breach of duty · statutory provision",
+        "担保 · 违反义务 · 法定条文"
+      ]
+    ],
+    "_anchors": [
+      "Effect five, liability of members",
+      "Section 192(1)",
+      "Section 192(2)(a)",
+      "the company is responsible for its own debts",
+      "But separate bases may arise"
+    ]
+  },
+  {
+    "id": "e10",
+    "chip": "16",
+    "pill": "16 · Yee Yut Ee",
+    "group": "EFF",
+    "head_en": "Re Yee Yut Ee [1978]",
+    "head_zh": "余育义案：董事不因职位负个人责任",
+    "tts": "Re Application by Yee Yut Ee, 1978, 2 M L J 142. Facts 事实: Mr Yee was a director of a company that retrenched employees. The Industrial Court awarded retrenchment benefits; when the company failed to comply, an order required Mr Yee personally to pay, and he challenged it. Issue 争点: could a director be personally liable for the company's obligation merely because of his position? Held 判决: no. The director and the company were distinct legal persons, so personal liability required a separate legal basis, and directorship alone was insufficient. Principle 原则: company debts are not automatically the debts of the directors, though wrongdoing, guarantees or statutory obligations are not excluded.",
+    "parts": [
+      "Re Application by Yee Yut Ee, 1978, 2 M L J 142. Facts 事实: Mr Yee was a director of a company that retrenched employees. The Industrial Court awarded retrenchment benefits; when the company failed to comply, an order required Mr Yee personally to pay, and he challenged it. Issue 争点: could a director be personally liable for the company's obligation merely because of his position? Held 判决: no. The director and the company were distinct legal persons, so personal liability required a separate legal basis, and directorship alone was insufficient. Principle 原则: company debts are not automatically the debts of the directors, though wrongdoing, guarantees or statutory obligations are not excluded."
+    ],
+    "cues": [
+      [
+        "Re Application by Yee Yut Ee",
+        "Re Yee Yut Ee [1978] 2 MLJ 142",
+        "一九七八年第二册第一百四十二页"
+      ],
+      [
+        "Facts 事实",
+        "A director ordered to pay retrenchment benefits personally",
+        "董事被命令个人支付裁员福利"
+      ],
+      [
+        "Held 判决",
+        "Held: directorship alone insufficient · a separate basis needed",
+        "判决：仅任董事不足，需另有依据"
+      ],
+      [
+        "Principle 原则",
+        "Company debts ≠ directors' debts automatically",
+        "公司债务不自动是董事债务"
+      ]
+    ],
+    "_anchors": [
+      "Re Application by Yee Yut Ee",
+      "Facts 事实",
+      "Issue 争点",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "e11",
+    "chip": "17",
+    "pill": "17 · Perpetual",
+    "group": "EFF",
+    "head_en": "Effect 6 · Perpetual Succession",
+    "head_zh": "效果六：永久延续 + Re Noel Tedman",
+    "tts": "Effect six, perpetual succession 永久延续. Section 20(b): a body corporate shall continue in existence until it is removed from the register. Its existence does not end because a shareholder or director dies, resigns or is replaced. Case 案例: Re Noel Tedman Holdings, 1967. Facts 事实: a husband and wife were the only shareholders and directors; both died in an accident, leaving an infant child. The company had no living director able to act, but it continued to exist. Held 判决: the court allowed the personal representatives to appoint new directors so the shares could be transferred. Principle 原则: the death of members or directors does not terminate the company.",
+    "parts": [
+      "Effect six, perpetual succession 永久延续. Section 20(b): a body corporate shall continue in existence until it is removed from the register. Its existence does not end because a shareholder or director dies, resigns or is replaced. Case 案例: Re Noel Tedman Holdings, 1967. Facts 事实: a husband and wife were the only shareholders and directors; both died in an accident, leaving an infant child. The company had no living director able to act, but it continued to exist. Held 判决: the court allowed the personal representatives to appoint new directors so the shares could be transferred. Principle 原则: the death of members or directors does not terminate the company."
+    ],
+    "cues": [
+      [
+        "Section 20(b)",
+        "s.20(b): continues until removed from the register",
+        "第20(b)条：持续到从登记册移除"
+      ],
+      [
+        "Its existence does not end because a shareholder",
+        "Death, resignation or replacement does not end it",
+        "死亡、辞职、替换都不会终止公司"
+      ],
+      [
+        "Re Noel Tedman Holdings, 1967",
+        "The only two shareholder-directors both died in an accident",
+        "仅有的夫妻股东兼董事双双去世"
+      ],
+      [
+        "Principle 原则",
+        "Personal representatives could appoint new directors",
+        "个人代表可委任新董事"
+      ]
+    ],
+    "_anchors": [
+      "Effect six, perpetual succession 永久延续",
+      "Section 20(b)",
+      "Its existence does not end because a shareholder",
+      "Re Noel Tedman Holdings, 1967",
+      "both died in an accident",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "v1",
+    "chip": "18",
+    "pill": "18 · Concept",
+    "group": "VEIL",
+    "head_en": "Lifting the Corporate Veil",
+    "head_zh": "揭开公司面纱：概念与两条路径",
+    "tts": "Lifting the corporate veil 揭开公司面纱, also piercing the veil. In exceptional circumstances the court may ignore separate legal entity and make the company's members personally liable for debts incurred in the company's name. That is lifting the veil of incorporation. Direction 方向: separate legal entity is the rule, lifting the veil is the exception. Two routes 两条路径: statutory exceptions 法定例外 written into statute, and judicial exceptions 司法例外 developed by case law.",
+    "parts": [
+      "Lifting the corporate veil 揭开公司面纱, also piercing the veil. In exceptional circumstances the court may ignore separate legal entity and make the company's members personally liable for debts incurred in the company's name. That is lifting the veil of incorporation. Direction 方向: separate legal entity is the rule, lifting the veil is the exception. Two routes 两条路径: statutory exceptions 法定例外 written into statute, and judicial exceptions 司法例外 developed by case law."
+    ],
+    "cues": [
+      [
+        "In exceptional circumstances the court may ignore separate legal entity",
+        "Exceptional cases → the court ignores separate legal entity",
+        "例外情况：法院忽略独立法人格"
+      ],
+      [
+        "That is lifting the veil of incorporation",
+        "Rule = separate entity · Exception = lifting the veil",
+        "原则是独立法人格，例外是揭开面纱"
+      ],
+      [
+        "statutory exceptions 法定例外",
+        "Route 1 statutory · Route 2 judicial case law",
+        "路径一法定 · 路径二司法判例"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "In exceptional circumstances the court may ignore separate legal entity",
+      "That is lifting the veil of incorporation",
+      "separate legal entity is the rule",
+      "statutory exceptions 法定例外",
+      "judicial exceptions 司法例外"
+    ]
+  },
+  {
+    "id": "v2",
+    "chip": "19",
+    "pill": "19 · Statutory map",
+    "group": "VEIL",
+    "head_en": "Statutory Exceptions · 5 Routes",
+    "head_zh": "法定例外：五条通道",
+    "tts": "Statutory exceptions 法定例外: in situations provided by statute, the individuals behind a company may be held personally liable despite separate legal personality. Five routes 五条. One, distribution of dividends out of the company's profits 从利润分派股息. Two, fraudulent trading 欺诈性交易. Three, liability for debts 债务责任. Four, default in E P F contributions 拖欠公积金. Five, default in S O C S O contributions 拖欠社会保险. Note 注意: these are statutory liability mechanisms, not judicial veil lifting.",
+    "parts": [
+      "Statutory exceptions 法定例外: in situations provided by statute, the individuals behind a company may be held personally liable despite separate legal personality. Five routes 五条. One, distribution of dividends out of the company's profits 从利润分派股息. Two, fraudulent trading 欺诈性交易. Three, liability for debts 债务责任. Four, default in E P F contributions 拖欠公积金. Five, default in S O C S O contributions 拖欠社会保险. Note 注意: these are statutory liability mechanisms, not judicial veil lifting."
+    ],
+    "cues": [
+      [
+        "Statutory exceptions 法定例外",
+        "Statute can impose personal liability despite separate personality",
+        "法条可在独立人格下课以个人责任"
+      ],
+      [
+        "distribution of dividends out of the company's profits",
+        "1 dividends · 2 fraudulent trading · 3 debts",
+        "一 股息 · 二 欺诈交易 · 三 债务"
+      ],
+      [
+        "default in E P F contributions",
+        "4 EPF · 5 SOCSO · statutory, not judicial lifting",
+        "四 公积金 · 五 社会保险"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Statutory exceptions 法定例外",
+      "distribution of dividends out of the company's profits",
+      "fraudulent trading 欺诈性交易",
+      "liability for debts 债务责任",
+      "default in E P F contributions",
+      "default in S O C S O contributions",
+      "these are statutory liability mechanisms"
+    ]
+  },
+  {
+    "id": "v3",
+    "chip": "20",
+    "pill": "20 · Dividends",
+    "group": "VEIL",
+    "head_en": "Unlawful Dividends ss.131–133",
+    "head_zh": "非法股息与分派：第131至133条",
+    "tts": "Route one, unlawful dividends and distributions, Companies Act 2016, Sections 131 to 133. Under Section 131(1), distributions may be made only out of available profits and where the company is solvent. Section 132 requires the directors' authorisation and their assessment of solvency. Section 133(2): a director or manager who wilfully pays an unlawful dividend, knowing it is not from profits, may be liable to the company for the improper excess. Example 例子: available profits one hundred thousand ringgit, but dividends of one hundred and fifty thousand are paid, so the excess fifty thousand is unlawful. Important 重要: Section 133 governs recovery, not liability for all company debts.",
+    "parts": [
+      "Route one, unlawful dividends and distributions, Companies Act 2016, Sections 131 to 133. Under Section 131(1), distributions may be made only out of available profits and where the company is solvent. Section 132 requires the directors' authorisation and their assessment of solvency. Section 133(2): a director or manager who wilfully pays an unlawful dividend, knowing it is not from profits, may be liable to the company for the improper excess. Example 例子: available profits one hundred thousand ringgit, but dividends of one hundred and fifty thousand are paid, so the excess fifty thousand is unlawful. Important 重要: Section 133 governs recovery, not liability for all company debts."
+    ],
+    "cues": [
+      [
+        "Under Section 131(1)",
+        "s.131(1): only out of available profits, and only if solvent",
+        "第131(1)条：仅可用利润且具偿债力"
+      ],
+      [
+        "Section 133(2)",
+        "s.132 authorisation · s.133(2) wilful unlawful dividend",
+        "第132条授权 · 第133(2)条故意非法股息"
+      ],
+      [
+        "the excess fifty thousand",
+        "RM100,000 profits − RM150,000 paid = RM50,000 unlawful",
+        "利润十万，付十五万，超额五万"
+      ],
+      [
+        "Section 133 governs recovery",
+        "s.133 = recovery, not liability for all debts",
+        "第133条管追回，非全部债务"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Under Section 131(1)",
+      "Section 132 requires",
+      "Section 133(2)",
+      "available profits one hundred thousand ringgit",
+      "dividends of one hundred and fifty thousand are paid",
+      "the excess fifty thousand",
+      "Section 133 governs recovery"
+    ]
+  },
+  {
+    "id": "v4",
+    "chip": "21",
+    "pill": "21 · s.540(1)",
+    "group": "VEIL",
+    "head_en": "Fraudulent Trading · s.540(1)",
+    "head_zh": "欺诈性交易：第540(1)条 + Lai Fee 案",
+    "tts": "Route two, fraudulent trading, Section 540(1). Where a company carries on business with intent to defraud creditors, or for a fraudulent purpose, the court may declare a person who knowingly participated personally liable for all or some of the company's debts. Illustration 说明: knowingly continuing fraudulent sales while deliberately deceiving suppliers about payment. Evidence of fraudulent intent and knowing participation is required; business failure alone is not fraudulent trading. Malaysian case 大马案例: Lai Fee v Wong Yu Vee, 2023, 3 M L J 503, where the Federal Court inferred fraudulent intent from the circumstances and held the directors personally liable.",
+    "parts": [
+      "Route two, fraudulent trading, Section 540(1). Where a company carries on business with intent to defraud creditors, or for a fraudulent purpose, the court may declare a person who knowingly participated personally liable for all or some of the company's debts. Illustration 说明: knowingly continuing fraudulent sales while deliberately deceiving suppliers about payment. Evidence of fraudulent intent and knowing participation is required; business failure alone is not fraudulent trading. Malaysian case 大马案例: Lai Fee v Wong Yu Vee, 2023, 3 M L J 503, where the Federal Court inferred fraudulent intent from the circumstances and held the directors personally liable."
+    ],
+    "cues": [
+      [
+        "Route two, fraudulent trading, Section 540(1)",
+        "s.540(1): business carried on with intent to defraud creditors",
+        "第540(1)条：意图欺诈债权人经营"
+      ],
+      [
+        "Illustration 说明",
+        "Knowingly continues fraudulent sales · deceives suppliers",
+        "明知持续欺诈销售并欺骗供应商"
+      ],
+      [
+        "business failure alone is not fraudulent trading",
+        "Business failure alone ≠ fraudulent trading",
+        "单纯生意失败不等于欺诈交易"
+      ],
+      [
+        "Lai Fee v Wong Yu Vee",
+        "Lai Fee [2023] 3 MLJ 503: intent inferred · directors liable",
+        "Lai Fee 案：意图可推断，董事负责"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Route two, fraudulent trading, Section 540(1)",
+      "Illustration 说明",
+      "Evidence of fraudulent intent and knowing participation is required",
+      "business failure alone is not fraudulent trading",
+      "Lai Fee v Wong Yu Vee"
+    ]
+  },
+  {
+    "id": "v5",
+    "chip": "22",
+    "pill": "22 · s.539(3)",
+    "group": "VEIL",
+    "head_en": "Debts · ss.539(3) & 540(2)",
+    "head_zh": "无偿付预期而举债：第539(3)与540(2)条",
+    "tts": "Route three, contracting debts without reasonable expectation of payment. Section 539(3): an officer who knowingly contracts a debt, without reasonable or probable grounds to expect that the company can pay it, taking its existing liabilities into account, commits an offence. For example, contracting a debt while the company is being wound up. Section 540(2): following a conviction under Section 539(3), the court may declare that person personally responsible for the whole or part of that debt. Two steps 两步: conviction first, then declaration. Key distinction 关键区别: Section 539(3) is no reasonable expectation of repayment; fraudulent trading is an intention to defraud. Mere insolvency is not enough.",
+    "parts": [
+      "Route three, contracting debts without reasonable expectation of payment. Section 539(3): an officer who knowingly contracts a debt, without reasonable or probable grounds to expect that the company can pay it, taking its existing liabilities into account, commits an offence. For example, contracting a debt while the company is being wound up. Section 540(2): following a conviction under Section 539(3), the court may declare that person personally responsible for the whole or part of that debt. Two steps 两步: conviction first, then declaration. Key distinction 关键区别: Section 539(3) is no reasonable expectation of repayment; fraudulent trading is an intention to defraud.",
+      " Mere insolvency is not enough."
+    ],
+    "cues": [
+      [
+        "Section 539(3)",
+        "s.539(3): an officer knowingly contracts a debt = an offence",
+        "第539(3)条：明知举债即属犯罪"
+      ],
+      [
+        "Section 540(2)",
+        "s.540(2): after conviction → personally responsible",
+        "第540(2)条：定罪后宣告个人责任"
+      ],
+      [
+        "Key distinction 关键区别",
+        "No expectation of repayment ≠ an intention to defraud",
+        "无偿付预期 ≠ 欺诈意图"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Route three, contracting debts without reasonable expectation of payment",
+      "Section 539(3)",
+      "contracting a debt while the company is being wound up",
+      "Section 540(2)",
+      "Two steps 两步",
+      "Key distinction 关键区别",
+      "Mere insolvency is not enough"
+    ]
+  },
+  {
+    "id": "v6",
+    "chip": "23",
+    "pill": "23 · EPF/SOCSO",
+    "group": "VEIL",
+    "head_en": "EPF s.46 & SOCSO s.108A",
+    "head_zh": "拖欠公积金与社会保险：连带责任",
+    "tts": "Route four, default in E P F contributions. Employees Provident Fund Act 1991, Section 46: directors, including those in office while the contributions were payable, can be jointly and severally liable with the company for unpaid contributions. E P F may claim from the company or from a liable director personally. Route five, default in S O C S O contributions: Section 108A of the Employees Social Security Act 1969 makes the company and covered directors jointly and severally liable for unpaid contributions and interest. Jointly and severally 连带责任: each may be required to pay the full sum, but the same debt cannot be recovered twice. Malaysian case 大马案例: Lembaga K W S P v Edwin Cassian, Federal Court 2021, holding that Section 46 itself imposes joint and several liability.",
+    "parts": [
+      "Route four, default in E P F contributions. Employees Provident Fund Act 1991, Section 46: directors, including those in office while the contributions were payable, can be jointly and severally liable with the company for unpaid contributions. E P F may claim from the company or from a liable director personally. Route five, default in S O C S O contributions: Section 108A of the Employees Social Security Act 1969 makes the company and covered directors jointly and severally liable for unpaid contributions and interest. Jointly and severally 连带责任: each may be required to pay the full sum, but the same debt cannot be recovered twice.",
+      " Malaysian case 大马案例: Lembaga K W S P v Edwin Cassian, Federal Court 2021, holding that Section 46 itself imposes joint and several liability."
+    ],
+    "cues": [
+      [
+        "Section 46",
+        "EPF Act 1991 s.46: directors jointly and severally liable",
+        "公积金法令第46条：董事连带责任"
+      ],
+      [
+        "Section 108A",
+        "SOCSO Act 1969 s.108A: unpaid contributions plus interest",
+        "社会保险法令第108A条：欠款加利息"
+      ],
+      [
+        "Jointly and severally 连带责任",
+        "Each may pay the full sum · the same debt not recovered twice",
+        "每方可被追全额，不重复追讨"
+      ],
+      [
+        "Lembaga K W S P v Edwin Cassian",
+        "Lembaga KWSP (FC 2021): s.46 itself imposes joint liability",
+        "联邦法院：第46条本身即课连带责任"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Route four, default in E P F contributions",
+      "Section 46",
+      "Route five",
+      "Section 108A",
+      "Jointly and severally 连带责任",
+      "Lembaga K W S P v Edwin Cassian"
+    ]
+  },
+  {
+    "id": "v7",
+    "chip": "24",
+    "pill": "24 · Judicial map",
+    "group": "VEIL",
+    "head_en": "Judicial Exceptions · 4 Heads",
+    "head_zh": "司法例外：四种情形 + Lim Kar Bee + Bugle Press",
+    "tts": "Judicial exceptions 司法例外: the court will lift the veil where there has been serious misconduct. Four heads 四类. One, fraud or improper purpose 欺诈或不当目的. Two, avoidance of contractual obligations and sham companies 规避合同义务与空壳公司. Three, group of companies 集团公司. Four, public policy or enemy character 公共政策或敌方性质. Head one in principle: where a company is used as a device to perpetrate fraud or achieve an illegal purpose, the court may look beyond its separate legal personality. Malaysian authority 权威: Lim Kar Bee v Duofortis Properties, 1992, where the Supreme Court held that courts have a discretion to lift the veil to discover an illegal or improper purpose. English case: Re Bugle Press, 1961, where a new company was formed as a device to force minority shareholder T to sell, and the compulsory acquisition was refused.",
+    "parts": [
+      "Judicial exceptions 司法例外: the court will lift the veil where there has been serious misconduct. Four heads 四类. One, fraud or improper purpose 欺诈或不当目的. Two, avoidance of contractual obligations and sham companies 规避合同义务与空壳公司. Three, group of companies 集团公司. Four, public policy or enemy character 公共政策或敌方性质. Head one in principle: where a company is used as a device to perpetrate fraud or achieve an illegal purpose, the court may look beyond its separate legal personality. Malaysian authority 权威: Lim Kar Bee v Duofortis Properties, 1992, where the Supreme Court held that courts have a discretion to lift the veil to discover an illegal or improper purpose.",
+      " English case: Re Bugle Press, 1961, where a new company was formed as a device to force minority shareholder T to sell, and the compulsory acquisition was refused."
+    ],
+    "cues": [
+      [
+        "Judicial exceptions 司法例外",
+        "4 heads: fraud · evasion · group · public policy",
+        "四类：欺诈、规避、集团、公共政策"
+      ],
+      [
+        "a device to perpetrate fraud",
+        "Company used as a device → the court looks beyond",
+        "公司被用作工具 → 法院越过人格"
+      ],
+      [
+        "Lim Kar Bee v Duofortis Properties",
+        "Lim Kar Bee (1992): discretion to lift the veil",
+        "Lim Kar Bee 案：有揭开面纱的酌情权"
+      ],
+      [
+        "Re Bugle Press",
+        "Re Bugle Press: new company a device → acquisition refused",
+        "号角出版社案：新公司是工具，收购被拒"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Judicial exceptions 司法例外",
+      "fraud or improper purpose 欺诈或不当目的",
+      "avoidance of contractual obligations and sham companies",
+      "group of companies 集团公司",
+      "public policy or enemy character",
+      "a device to perpetrate fraud",
+      "Lim Kar Bee v Duofortis Properties",
+      "Re Bugle Press"
+    ]
+  },
+  {
+    "id": "v8",
+    "chip": "25",
+    "pill": "25 · Jones v Lipman",
+    "group": "VEIL",
+    "head_en": "Avoiding Obligations · Jones",
+    "head_zh": "规避合同义务：三步模式 + Jones v Lipman",
+    "tts": "Head two, avoidance of contractual obligations and sham companies. A court may look beyond separate legal personality where the company is used as a device to evade an existing contractual obligation. Pattern 模式三步: an existing obligation binds the individual; a company is interposed to distance him from it; and the court intervenes so the corporate form cannot frustrate enforcement. Jones v Lipman, 1962. Facts 事实: Mr Lipman agreed to sell his house to Mr Jones, then incorporated a company and transferred the house to it. Jones sought specific performance against both, and the company argued it was not a party to the original contract. Held 判决: the company was a device to avoid the sale agreement, and specific performance was ordered against both. Principle 原则: a company cannot be used as a sham to evade an existing contractual obligation.",
+    "parts": [
+      "Head two, avoidance of contractual obligations and sham companies. A court may look beyond separate legal personality where the company is used as a device to evade an existing contractual obligation. Pattern 模式三步: an existing obligation binds the individual; a company is interposed to distance him from it; and the court intervenes so the corporate form cannot frustrate enforcement. Jones v Lipman, 1962. Facts 事实: Mr Lipman agreed to sell his house to Mr Jones, then incorporated a company and transferred the house to it. Jones sought specific performance against both, and the company argued it was not a party to the original contract.",
+      " Held 判决: the company was a device to avoid the sale agreement, and specific performance was ordered against both. Principle 原则: a company cannot be used as a sham to evade an existing contractual obligation."
+    ],
+    "cues": [
+      [
+        "Head two, avoidance of contractual obligations",
+        "Company used as a device to evade an existing obligation",
+        "公司被用作规避既有义务的工具"
+      ],
+      [
+        "Pattern 模式三步",
+        "3 steps: obligation → company interposed → court intervenes",
+        "三步：义务 → 插入公司 → 法院介入"
+      ],
+      [
+        "Mr Lipman agreed to sell his house",
+        "Agreed to sell → formed a company → transferred the house",
+        "同意卖房 → 设公司 → 转让房屋"
+      ],
+      [
+        "Principle 原则",
+        "A company cannot be a sham to evade an obligation",
+        "公司不得作为空壳规避义务"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Head two, avoidance of contractual obligations",
+      "Pattern 模式三步",
+      "a company is interposed",
+      "Jones v Lipman, 1962",
+      "Mr Lipman agreed to sell his house",
+      "the company argued it was not a party",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "v9",
+    "chip": "26",
+    "pill": "26 · Gilford v Horne",
+    "group": "VEIL",
+    "head_en": "Gilford Motor v Horne [1933]",
+    "head_zh": "吉尔福德汽车诉霍恩案：禁止招揽",
+    "tts": "Gilford Motor Company Limited v Horne, 1933, on non solicitation 禁止招揽. Facts 事实: Mr Horne's employment contract prohibited him from soliciting his former employer's customers. After leaving Gilford Motor he established J M Horne and Company Limited, which was used to approach those customers despite the restriction, and Gilford Motor sought an injunction. Held 判决: the court treated the company as a cloak used to circumvent the contractual restriction and granted the injunction. Principle 原则: corporate personality cannot be used to circumvent a binding restrictive covenant.",
+    "parts": [
+      "Gilford Motor Company Limited v Horne, 1933, on non solicitation 禁止招揽. Facts 事实: Mr Horne's employment contract prohibited him from soliciting his former employer's customers. After leaving Gilford Motor he established J M Horne and Company Limited, which was used to approach those customers despite the restriction, and Gilford Motor sought an injunction. Held 判决: the court treated the company as a cloak used to circumvent the contractual restriction and granted the injunction. Principle 原则: corporate personality cannot be used to circumvent a binding restrictive covenant."
+    ],
+    "cues": [
+      [
+        "Mr Horne's employment contract prohibited him",
+        "The contract barred soliciting the former employer's customers",
+        "合同禁止招揽前雇主客户"
+      ],
+      [
+        "he established J M Horne and Company Limited",
+        "Formed J.M. Horne & Co Ltd to approach them anyway",
+        "另设公司照样接触客户"
+      ],
+      [
+        "Principle 原则",
+        "The company was a cloak; the injunction was granted",
+        "公司只是外衣，法院发出禁令"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "on non solicitation 禁止招揽",
+      "Mr Horne's employment contract prohibited him",
+      "he established J M Horne and Company Limited",
+      "Gilford Motor sought an injunction",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "v10",
+    "chip": "27",
+    "pill": "27 · Group rule",
+    "group": "VEIL",
+    "head_en": "Group of Companies · The Rule",
+    "head_zh": "集团公司：一般规则与 People's Insurance",
+    "tts": "Head three, group of companies. General rule 一般规则: companies in the same group remain separate legal persons. A parent and its subsidiary are distinct legal entities, even where the parent owns all the shares. Malaysian authority 权威: People's Insurance (M) Sdn Bhd v People's Insurance Co Ltd, 1986, 1 M L J 68, where the court affirmed that the holding company and the subsidiary were separate, and the subsidiary's board resolution did not bind the parent. Teaching point 要点: common ownership or management alone does not merge two companies; D H N and Hotel Jaya Puri are the exceptions.",
+    "parts": [
+      "Head three, group of companies. General rule 一般规则: companies in the same group remain separate legal persons. A parent and its subsidiary are distinct legal entities, even where the parent owns all the shares. Malaysian authority 权威: People's Insurance (M) Sdn Bhd v People's Insurance Co Ltd, 1986, 1 M L J 68, where the court affirmed that the holding company and the subsidiary were separate, and the subsidiary's board resolution did not bind the parent. Teaching point 要点: common ownership or management alone does not merge two companies; D H N and Hotel Jaya Puri are the exceptions."
+    ],
+    "cues": [
+      [
+        "companies in the same group remain separate legal persons",
+        "Group companies remain separate legal persons",
+        "集团内公司仍是分开主体"
+      ],
+      [
+        "People's Insurance (M) Sdn Bhd",
+        "People's Insurance [1986] 1 MLJ 68",
+        "一九八六年第一册第六十八页"
+      ],
+      [
+        "Teaching point 要点",
+        "Common ownership or management alone does not merge two companies",
+        "共同持股或管理本身不合并两间公司"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Head three, group of companies",
+      "companies in the same group remain separate legal persons",
+      "A parent and its subsidiary are distinct legal entities",
+      "People's Insurance (M) Sdn Bhd",
+      "the subsidiary's board resolution did not bind the parent",
+      "Teaching point 要点"
+    ]
+  },
+  {
+    "id": "v11",
+    "chip": "28",
+    "pill": "28 · DHN",
+    "group": "VEIL",
+    "head_en": "DHN v Tower Hamlets [1976]",
+    "head_zh": "DHN 案：单一经济实体例外",
+    "tts": "D H N Food Distributors Limited v Tower Hamlets, 1976. Facts 事实: D H N ran a grocery business on land owned by its wholly owned subsidiary Bronze Investments Limited, while another subsidiary, D H N Food Transport, owned the vehicles. The local authority compulsorily acquired the land, forcing D H N to close. The problem 问题: Bronze was compensated for the land, but D H N was refused compensation for business disturbance because it did not legally own the land. Held 判决: the Court of Appeal treated the three companies as a single economic entity, given common ownership and control and one integrated business, so D H N was entitled to compensation. Principle 原则: a court may treat group companies as a single economic entity where the circumstances justify it. Note 注意: this broad approach was later restricted, in Woolfson and Adams v Cape Industries.",
+    "parts": [
+      "D H N Food Distributors Limited v Tower Hamlets, 1976. Facts 事实: D H N ran a grocery business on land owned by its wholly owned subsidiary Bronze Investments Limited, while another subsidiary, D H N Food Transport, owned the vehicles. The local authority compulsorily acquired the land, forcing D H N to close. The problem 问题: Bronze was compensated for the land, but D H N was refused compensation for business disturbance because it did not legally own the land. Held 判决: the Court of Appeal treated the three companies as a single economic entity, given common ownership and control and one integrated business, so D H N was entitled to compensation.",
+      " Principle 原则: a court may treat group companies as a single economic entity where the circumstances justify it. Note 注意: this broad approach was later restricted, in Woolfson and Adams v Cape Industries."
+    ],
+    "cues": [
+      [
+        "D H N ran a grocery business",
+        "DHN traded on land owned by its subsidiary Bronze",
+        "DHN 在子公司 Bronze 的土地上营业"
+      ],
+      [
+        "The local authority compulsorily acquired the land",
+        "Compulsory acquisition forced DHN to close",
+        "强制征收迫使 DHN 停业"
+      ],
+      [
+        "Held 判决",
+        "Court of Appeal: three companies = a single economic entity",
+        "上诉法院：三公司为单一经济实体"
+      ],
+      [
+        "this broad approach was later restricted",
+        "Later restricted: Woolfson · Adams v Cape Industries",
+        "后被限缩：Woolfson、Adams 案"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "D H N ran a grocery business",
+      "another subsidiary, D H N Food Transport",
+      "The local authority compulsorily acquired the land",
+      "The problem 问题",
+      "Held 判决",
+      "Principle 原则",
+      "this broad approach was later restricted"
+    ]
+  },
+  {
+    "id": "v12",
+    "chip": "29",
+    "pill": "29 · Jaya Puri",
+    "group": "VEIL",
+    "head_en": "Hotel Jaya Puri Bhd [1980]",
+    "head_zh": "马来西亚集团例外：Hotel Jaya Puri 案",
+    "tts": "Hotel Jaya Puri Bhd v National Union of Hotel, Bar and Restaurant Workers, 1980, 1 M L J 109. Facts 事实: the hotel owned a restaurant subsidiary operating on its premises. When the restaurant closed because of losses, its employees lost their jobs. The Industrial Court ordered the hotel to pay compensation, and the hotel challenged the award. Held 判决: the hotel and the Jaya Puri Chinese Garden restaurant, a wholly owned subsidiary with the same managing director, were functionally one, and were treated as a single entity, so their separate legal personalities were ignored. Significance 意义: a court may examine the commercial reality of a corporate group rather than rely only on separate legal identities; not every parent and subsidiary is automatically one entity.",
+    "parts": [
+      "Hotel Jaya Puri Bhd v National Union of Hotel, Bar and Restaurant Workers, 1980, 1 M L J 109. Facts 事实: the hotel owned a restaurant subsidiary operating on its premises. When the restaurant closed because of losses, its employees lost their jobs. The Industrial Court ordered the hotel to pay compensation, and the hotel challenged the award. Held 判决: the hotel and the Jaya Puri Chinese Garden restaurant, a wholly owned subsidiary with the same managing director, were functionally one, and were treated as a single entity, so their separate legal personalities were ignored.",
+      " Significance 意义: a court may examine the commercial reality of a corporate group rather than rely only on separate legal identities; not every parent and subsidiary is automatically one entity."
+    ],
+    "cues": [
+      [
+        "the hotel owned a restaurant subsidiary",
+        "The restaurant subsidiary closed at a loss · staff lost jobs",
+        "餐厅子公司亏损关闭，员工失业"
+      ],
+      [
+        "Held 判决",
+        "Same managing director → functionally one → a single entity",
+        "同一董事总经理 → 功能一体"
+      ],
+      [
+        "Significance 意义",
+        "The court may examine the commercial reality of the group",
+        "法院可审视集团的商业实态"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "the hotel owned a restaurant subsidiary",
+      "When the restaurant closed because of losses",
+      "The Industrial Court ordered the hotel to pay compensation",
+      "Held 判决",
+      "were functionally one",
+      "Significance 意义"
+    ]
+  },
+  {
+    "id": "v13",
+    "chip": "30",
+    "pill": "30 · Daimler",
+    "group": "VEIL",
+    "head_en": "Enemy Character · Daimler",
+    "head_zh": "第四类：公共政策与敌方性质",
+    "tts": "Head four, public policy or enemy character. The court may lift the veil if public policy demands it. A company assumes an enemy character if the persons in control of its affairs are residents of an enemy country; during wartime a court may examine who actually controls a company, despite its incorporation in that country. Daimler Company Limited v Continental Tyre and Rubber Company Great Britain Limited, 1916, 2 A C 307. Facts 事实: Continental Tyre was registered in England but controlled by German shareholders and directors. During the First World War it sued Daimler, a British company, for the price of tyres supplied, and Daimler argued that paying it would be unlawful because Germany was the enemy. Held 判决: the lawsuit was not properly authorised and could not proceed. Principle 原则: the veil may be lifted to determine enemy character during wartime, even for a company incorporated in Britain.",
+    "parts": [
+      "Head four, public policy or enemy character. The court may lift the veil if public policy demands it. A company assumes an enemy character if the persons in control of its affairs are residents of an enemy country; during wartime a court may examine who actually controls a company, despite its incorporation in that country. Daimler Company Limited v Continental Tyre and Rubber Company Great Britain Limited, 1916, 2 A C 307. Facts 事实: Continental Tyre was registered in England but controlled by German shareholders and directors.",
+      " During the First World War it sued Daimler, a British company, for the price of tyres supplied, and Daimler argued that paying it would be unlawful because Germany was the enemy. Held 判决: the lawsuit was not properly authorised and could not proceed. Principle 原则: the veil may be lifted to determine enemy character during wartime, even for a company incorporated in Britain."
+    ],
+    "cues": [
+      [
+        "A company assumes an enemy character",
+        "Enemy character if the controllers reside in an enemy country",
+        "控制人居住敌国即具敌方性质"
+      ],
+      [
+        "Daimler Company Limited",
+        "Daimler v Continental Tyre [1916] 2 AC 307",
+        "一九一六年第二册第三百零七页"
+      ],
+      [
+        "Continental Tyre was registered in England",
+        "Registered in England but controlled by Germans",
+        "英国注册，却由德国人控制"
+      ],
+      [
+        "Principle 原则",
+        "The veil may be lifted to test enemy character in wartime",
+        "战时可揭开面纱审查敌方性质"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Head four, public policy or enemy character",
+      "A company assumes an enemy character",
+      "during wartime a court may examine who actually controls",
+      "Daimler Company Limited",
+      "Continental Tyre was registered in England",
+      "Held 判决",
+      "Principle 原则"
+    ]
+  },
+  {
+    "id": "v14",
+    "chip": "31",
+    "pill": "31 · Exam skeleton",
+    "group": "VEIL",
+    "head_en": "Exam Answer Skeleton",
+    "head_zh": "答题骨架：三步写完一条 veil 题",
+    "tts": "Exam skeleton 答题骨架三步. Step one, state the principle 陈述原则: separate legal entity, Section 20, Salomon v Salomon, 1897. Step two, apply the statute 适用法条: Sections 131 to 133 unlawful dividends; Section 540(1) fraudulent trading; Sections 539(3) plus 540(2) contracting debts; E P F Act Section 46; S O C S O Act Section 108A. Step three, cite the case 引用案例: fraud or improper purpose, Lim Kar Bee and Re Bugle Press; avoidance of obligations and sham companies, Jones v Lipman and Gilford v Horne; group of companies, People's Insurance is the rule, D H N and Hotel Jaya Puri are the exceptions; public policy or enemy character, Daimler. Write facts, issue, held, principle. Remember: the company is the rule, the veil is the exception.",
+    "parts": [
+      "Exam skeleton 答题骨架三步. Step one, state the principle 陈述原则: separate legal entity, Section 20, Salomon v Salomon, 1897. Step two, apply the statute 适用法条: Sections 131 to 133 unlawful dividends; Section 540(1) fraudulent trading; Sections 539(3) plus 540(2) contracting debts; E P F Act Section 46; S O C S O Act Section 108A. Step three, cite the case 引用案例: fraud or improper purpose, Lim Kar Bee and Re Bugle Press; avoidance of obligations and sham companies, Jones v Lipman and Gilford v Horne; group of companies, People's Insurance is the rule, D H N and Hotel Jaya Puri are the exceptions; public policy or enemy character, Daimler. Write facts, issue, held, principle.",
+      " Remember: the company is the rule, the veil is the exception."
+    ],
+    "cues": [
+      [
+        "Exam skeleton 答题骨架三步",
+        "3 steps: state the principle → apply the statute → cite the case",
+        "三步：陈述原则 → 适用法条 → 引用案例"
+      ],
+      [
+        "Step two",
+        "Statutory 5: ss.131-133 · s.540(1) · ss.539(3)+540(2) · EPF s.46 · SOCSO s.108A",
+        "法定五条通道"
+      ],
+      [
+        "Step three",
+        "Judicial 4: fraud · evasion · group · enemy character",
+        "司法四类情形"
+      ],
+      [
+        "the company is the rule, the veil is the exception",
+        "The company is the rule · the veil is the exception",
+        "公司是原则，面纱是例外"
+      ]
+    ],
+    "hot": true,
+    "_anchors": [
+      "Exam skeleton 答题骨架三步",
+      "Step one",
+      "Step two",
+      "Step three",
+      "Write facts, issue, held, principle",
+      "the company is the rule, the veil is the exception"
+    ]
+  }
+]

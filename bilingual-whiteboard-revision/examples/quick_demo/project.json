@@ -1,0 +1,24 @@
+{
+  "title": "Control & Governance · 3-Board Quick Review",
+  "course_code": "SFMC 2224",
+  "course_sub": "Quick Demo",
+  "voice_tag": "Voice 2",
+  "mode": "quick",
+  "quick_max_sec": 300,
+  "groups": [{ "id": "GOV", "hot": false }],
+  "overlay": {
+    "tag": "QUICK MODE · 3 BOARDS",
+    "title": "Control & Governance<br>80-Second Quick Demo",
+    "features": [
+      "✓ 每幕 ≤ 35 秒 · 1.0x 原声不赶稿",
+      "✓ 弹出顺序 = 朗读顺序（构建时自动校验）",
+      "✓ 英文术语加粗在前 · 中文浅灰紧跟"
+    ],
+    "hint": "点击开始（示例音频：Voice 2 原声）"
+  },
+  "end_card": {
+    "tag": "QUICK DEMO DONE",
+    "title": "合上讲义，复述 3 个英文关键词",
+    "sub": "Interactive Control · AMOEBA Hourly Efficiency · Ferreira & Otley 12 Questions"
+  }
+}

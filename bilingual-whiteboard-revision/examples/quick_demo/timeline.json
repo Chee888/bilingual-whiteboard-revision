@@ -1,0 +1,41 @@
+[
+  {
+    "id": "s0",
+    "start": 0.0,
+    "voice_start": 0.35,
+    "dur": 11.1911,
+    "part_durs": [
+      11.1911
+    ],
+    "part_gap": 0.22,
+    "weight": 49.1,
+    "estimated": false,
+    "end": 11.8911
+  },
+  {
+    "id": "s1",
+    "start": 11.8911,
+    "voice_start": 12.2411,
+    "dur": 32.5431,
+    "part_durs": [
+      32.5431
+    ],
+    "part_gap": 0.22,
+    "weight": 152.9,
+    "estimated": false,
+    "end": 45.1342
+  },
+  {
+    "id": "s2",
+    "start": 45.1342,
+    "voice_start": 45.4842,
+    "dur": 31.9463,
+    "part_durs": [
+      31.9463
+    ],
+    "part_gap": 0.22,
+    "weight": 159.2,
+    "estimated": false,
+    "end": 77.7805
+  }
+]
