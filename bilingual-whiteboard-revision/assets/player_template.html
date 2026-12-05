@@ -516,8 +516,8 @@ function render(t) {
     if (it.track && local >= -0.1) activeTrack = it.el;
     if (local <= 0) {
       if (it.kind === 'draw') {
-        it.el.style.strokeDasharray = '1';
-        it.el.style.strokeDashoffset = '1';
+        it.el.style.strokeDasharray = String(it.pathLen || 1);
+        it.el.style.strokeDashoffset = String(it.pathLen || 1);
         it.el.style.opacity = '0';
       } else if (it.kind === 'hl') {
         it.el.style.opacity = '1';
@@ -531,8 +531,15 @@ function render(t) {
     const e = easeOut(p);
     if (it.kind === 'draw') {
       it.el.style.opacity = '1';
-      it.el.style.strokeDasharray = '1';
-      it.el.style.strokeDashoffset = String(1 - e);
+      if (p >= 1) {
+        // finished: drop dashing entirely so the stroke stays one continuous brush line
+        it.el.style.strokeDasharray = 'none';
+        it.el.style.strokeDashoffset = '0';
+      } else {
+        const L = it.pathLen || 1;
+        it.el.style.strokeDasharray = String(L);
+        it.el.style.strokeDashoffset = String(L * (1 - e));
+      }
       if (p < 1 && typeof it.el.getPointAtLength === 'function') {
         const pt = it.el.getPointAtLength(e * it.pathLen);
         const ctm = it.el.getScreenCTM();

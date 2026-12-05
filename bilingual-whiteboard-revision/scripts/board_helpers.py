@@ -130,7 +130,7 @@ class BoardScript:
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         ink = "blue" if color.upper() == "#1D5BD6" else ("black" if color.upper() == "#1E2430" else "red")
         anc = _html.escape(phrase, quote=True)
-        return (f'<path class="anim drawpath" d="{d}" pathLength="1" {attr} data-anchor="{anc}" '
+        return (f'<path class="anim drawpath" d="{d}" {attr} data-anchor="{anc}" '
                 f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
                 f'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
@@ -153,7 +153,7 @@ class BoardScript:
         d = "M2,5 C18,1 36,7 52,3.5 C68,1 84,6 98,3"
         return (f'<span class="ul-wrap">{text}'
                 f'<svg class="ul-svg" viewBox="0 0 100 8" preserveAspectRatio="none">'
-                f'<path class="anim drawpath" d="{d}" pathLength="1" {attr} data-anchor="{anc}" '
+                f'<path class="anim drawpath" d="{d}" {attr} data-anchor="{anc}" '
                 f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
                 f'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round"/></svg></span>')
 
@@ -168,7 +168,7 @@ class BoardScript:
              "C95,6 73,2 43,4 C24,5 11,10 7,17")
         return (f'<span class="circ-wrap"><span class="circ-txt">{text}</span>'
                 f'<svg class="circ-svg" viewBox="0 0 100 40" preserveAspectRatio="none">'
-                f'<path class="anim drawpath" d="{d}" pathLength="1" {attr} data-anchor="{anc}" '
+                f'<path class="anim drawpath" d="{d}" {attr} data-anchor="{anc}" '
                 f'data-kind="draw" data-dur="{dur}" data-ink="{ink}" stroke="{color}" stroke-width="{w}" '
                 f'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>')
 
