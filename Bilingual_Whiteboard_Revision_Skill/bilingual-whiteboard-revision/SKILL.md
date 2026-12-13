@@ -9,7 +9,7 @@ Turn lecture notes into a **whiteboard revision animation** where blocks appear 
 
 ## Read These References Before Building
 1. **`references/visual-teaching-methodology.md`** — **Mandatory teaching design spec**: concept simplification, English-first academic screens, concept-to-visual selection, speech-aligned subtitles, active-recall checkpoints, and source fidelity.
-2. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline spec (yellow highlighter disabled), and player chrome. Do not invent a different visual style.
+2. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline spec and synchronized font-level emphasis (no marker backgrounds), and player chrome. Do not invent a different visual style.
 3. **`references/authoring-and-sync.md`** — **Mandatory pacing & sync spec**: QUICK-mode weight budgets (`4.73 units/s`), one-topic-per-board & orientation height budgets, AV-order + nested-annotation anchoring laws, bilingual phrasing, TTS chunking & filter-safe wording, and native-sample-rate / `preservesPitch` rules.
 
 ---
@@ -69,7 +69,7 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
    - Keep sparse cards from looking hollow by adding an **English case/evidence line (`.en-sub`)** and **KPI/tag pills (`.tag-row`)** for the SAME topic.
 3. **Teacher pen annotations on every board (`bs.hl` / `bs.ul` / `bs.circle`)**:
    - Circle **decisive numbers & conclusions** (`800,000`, `Gap = 0 ✓`, `SPI 0.08`, `80–90%`, `(15,000)`) with `bs.circle(...)` — the red marker pen physically draws a continuous closed loop when spoken.
-   - Do not use animated yellow/pink/sky highlighter swipes or yellow background highlights. Use clean typography, spacing, labels and restrained data-identity colors. Red circles/underlines may remain selective when they clarify a key number or condition.
+   - Do not use yellow/pink/sky marker swipes or any highlight background. `bs.hl` remains enabled for font-level emphasis only. Use clean typography, spacing, labels and restrained data-identity colours. Red circles/underlines may remain selective when they clarify a key number or condition.
    - Circles and underlines must be **continuous, unbroken strokes**: one SVG subpath per mark, closed loop for circles, rounded joins/caps, and a solid stroke once the drawing finishes. Never use a segmented/dotted path or multiple disconnected `M` subpaths for one annotation. Inspect animation at start/mid/end and after seek/replay for gaps or clipping.
    - Underline **trap conditions & qualifiers** (`Lower = Better`, `design stage`, `after delivery`) with `bs.ul(...)` — hand-drawn wavy stroke.
    - Use `bs.hl` for **font-level emphasis only** on important terms: bold, restrained text colour and selective underline. It appears when its narration anchor is spoken. Never use a background band, marker swipe or paragraph wash. Keep emphasis selective and bold both the English term and its Chinese gloss. Nested anchors must follow parent block anchor in spoken order (see §3 of `authoring-and-sync.md`).
@@ -77,7 +77,7 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
 
 4. **Traceable question-to-answer data colors**:
    - Assign each distinct input or scenario a consistent `.datum-blue`, `.datum-purple`, `.datum-green`, `.datum-red`, or `.datum-orange` identity. Repeat that same color wherever the same input occurs in question, formula, intermediate working and answer; carry the mapping across split pages. Label each input so colors are not the only cue. Do not confuse a derived result with an input; use a neutral bold result or a labeled new color, retaining source colors on the terms used to calculate it. Never suggest a complete result belongs to only one input when it combines several.
-   - On dark headers use white text with an underline, preserving identification via labels; ensure readability, and split crowded content rather than reduce font size. Manually verify bilingual labels, readable spacing and consistent data colors; there must be no yellow highlight backgrounds or animated highlighter.
+   - On dark headers use white text with an underline, preserving identification via labels; ensure readability, and split crowded content rather than reduce font size. Manually verify bilingual labels, readable spacing and consistent data colors; there must be no marker backgrounds or yellow highlight fills; `bs.hl` remains a timed text-only emphasis.
 
 4. **Original voice, no pitch/speed distortion**:
    - Read every TTS WAV's real sample rate (often **24,000 Hz**). **Never** treat 24 kHz samples as 44.1 kHz.
