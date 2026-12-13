@@ -65,7 +65,7 @@ def _merge_protected_terms(words: list[dict], terms: Iterable[str]) -> list[dict
             if len(candidate) != len(term):
                 continue
             normalized = tuple(
-                re.sub(r"^[^\\w]+|[^\\w]+$", "", str(x.get("word", "")).strip()).casefold()
+                re.sub(r"^\W+|\W+$", "", str(x.get("word", "")).strip()).casefold()
                 for x in candidate
             )
             if normalized == term:
