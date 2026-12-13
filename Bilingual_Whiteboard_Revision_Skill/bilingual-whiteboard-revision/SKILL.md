@@ -36,11 +36,24 @@ Record the answer in `project.json` (`"orientation": "landscape"` or `"portrait"
 
 ---
 
+## Intelligent Visual Component Selection (v2)
+
+Before authoring each board, identify the concept relationship and select the simplest matching visual. Use the reusable helpers in `scripts/board_helpers.py` where suitable:
+
+- `visual_mind_map(...)` for a topic with major branches.
+- `visual_flow(...)` for ordered processes and procedures.
+- `visual_decision(...)` for conditional rules and YES/NO outcomes.
+- `visual_compare(...)` for matched side-by-side distinctions.
+- `visual_bars(...)` for percentage/proportion comparisons (only use source-supported or clearly labeled illustrative values).
+- `visual_scenario(...)` for a concrete business situation with actors/objects and an outcome.
+
+Each helper returns an animated, speech-anchored HTML component and must be placed in the same order as its anchor phrase in narration. Use one dominant visual per board by default. Do not force every visual type into every lesson. The mapping and data shapes are documented in `references/visual-teaching-methodology.md` §13.
+
 ## Optional generated graphic pictures
 
 When a concept benefits from a visual, the skill can generate a relevant illustration using the available image-generation tool (or use a user-provided image). Examples: a supply chain, factory, customer journey, or visual analogy. Integrate graphics into the same whiteboard aesthetic, use them only where they help comprehension, and do not invent syllabus facts. If the user requests a specific graphic or is unsure about its appearance, ask about consequential ambiguities and follow the image tool’s option-selection rules. Otherwise generate only the visual needed for the lesson.
 
-- For precise numbers, formulae, labels, arrows, charts, and data relationships, use editable HTML/SVG rather than relying on text or quantitative details in AI-generated pictures. Preserve question-to-answer data colors.
+- For precise numbers, formulae, labels, arrows, charts, and data relationships, use editable HTML/SVG and the semantic visual helpers rather than relying on text or quantitative details in AI-generated pictures. Preserve question-to-answer data colors.
 - Embed visual assets locally as data URIs so the delivered single HTML works offline; provide meaningful `alt` text, keep file size reasonable, and do not obstruct text, subtitles, pen animations or controls. Place the image in narrated reveal order and retain one topic per board.
 - Images must not squeeze content or reduce required font sizes; split the board if necessary. Run layout/audio QA and visually inspect each image and its placement. Use images selectively, never as a substitute for highlighting every card’s key terms.
 
