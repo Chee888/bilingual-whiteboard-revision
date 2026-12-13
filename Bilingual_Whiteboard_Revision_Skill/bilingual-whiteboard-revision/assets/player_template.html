@@ -874,7 +874,7 @@ bgmBtn.addEventListener('click', () => {
 });
 ccBtn.addEventListener('click', () => {
   ccOn = !ccOn;
-  subbox.classList.toggle('off', !ccOn);
+  subbox.classList.toggle('off', !ccOn || stage.classList.contains('quiz-hold'));
   ccBtn.classList.toggle('on', ccOn);
   ccBtn.classList.toggle('off', !ccOn);
 });
