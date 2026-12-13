@@ -297,7 +297,7 @@ b, strong { font-weight: 700; }
 .quiz-option.correct { border-color:var(--green); background:#EAF8F0; }
 .quiz-option.incorrect { border-color:var(--red); background:#FFF0F0; }
 .quiz-option:disabled { cursor:default; opacity:1; }
-.quiz-feedback { display:none; border-radius:9px; padding:9px 11px; font-size:var(--fs-sm-en); line-height:1.35; background:#F1F5F9; color:var(--ink); }
+.quiz-feedback { display:none; border-radius:9px; padding:9px 11px; font-size:var(--fs-sm-en); line-height:1.35; background:#F1F5F9; color:var(--ink); max-height:76px; overflow:auto; }
 .quiz-card.answered .quiz-feedback { display:block; }
 .quiz-feedback.correct { background:#EAF8F0; border-left:4px solid var(--green); }
 .quiz-feedback.incorrect { background:#FFF0F0; border-left:4px solid var(--red); }
@@ -950,7 +950,12 @@ document.addEventListener('click', event => {
   });
   const feedback = card.querySelector('.quiz-feedback');
   if (feedback) {
-    feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') + (card.dataset.explanation || '');
+    const chosenText = option.querySelector('span:last-child')?.textContent || '';
+    const correctOption = card.querySelector('.quiz-option[data-answer="' + card.dataset.correct + '"]');
+    const correctText = correctOption?.querySelector('span:last-child')?.textContent || '';
+    feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') +
+      'Your answer: ' + chosenText + '. Correct answer: ' + correctText + '. ' +
+      (card.dataset.explanation || '');
     feedback.classList.add(correct ? 'correct' : 'incorrect');
   }
   card.classList.add('answered');
