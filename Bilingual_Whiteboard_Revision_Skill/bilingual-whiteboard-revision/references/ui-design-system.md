@@ -249,3 +249,9 @@ The player includes a small set of concept-led HTML components. Use them as teac
 - Percentage bars must show exact values as text as well as bar length. Clearly mark invented values as **Illustrative**.
 - Business scenarios should show only the actors and objects needed to explain the concept. Use meaningful icons sparingly; use a relevant illustration when the physical setting materially improves understanding.
 - Diagrams remain editable HTML. Do not rasterize precise labels, formulas, arrows, or numeric values into generated images.
+
+
+### Verbatim spoken caption format (v2)
+For new lessons, use one timestamped caption field:
+`{"start": 8.25, "end": 10.60, "text": "The factory electricity supports production."}`
+The `text` value is the exact spoken phrase, including any English technical terms embedded in Mandarin narration. It is displayed as one large primary subtitle line (wrapping to at most two lines). Do not add a translated duplicate beneath it. Existing `en`/`zh` projects remain backward-compatible.
