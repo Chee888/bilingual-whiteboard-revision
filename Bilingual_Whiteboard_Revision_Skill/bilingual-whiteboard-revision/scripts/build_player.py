@@ -62,9 +62,8 @@ def main():
         c_list = []
         previous_end = -1.0
         for cue in sc.get("cues", []):
-            # Preferred format for forced-aligned captions:
-            # {"start": 12.34, "end": 14.10, "en": "...", "zh": "..."}
-            # or {"start": 12.34, "en": "...", "zh": "..."}.
+            # Preferred v2 format: {"start": 12.34, "end": 14.10, "text": "verbatim spoken phrase"}.
+            # Legacy timestamped en/zh pairs and [anchor_phrase, en, zh] cues remain supported.
             # Timestamp values are seconds relative to the scene timeline.
             if isinstance(cue, dict) and "start" in cue:
                 start = float(cue["start"])
