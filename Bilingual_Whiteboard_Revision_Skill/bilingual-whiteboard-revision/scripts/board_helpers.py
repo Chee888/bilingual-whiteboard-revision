@@ -45,6 +45,91 @@ def ii(en: str, zh: str) -> str:
     return f'<div class="li-line">{en} <span class="zi">{zh}</span></div>'
 
 
+def _visual_text(value) -> str:
+    """Escape plain text used by semantic visual helpers."""
+    return _html.escape(str(value), quote=False)
+
+
+def visual_mind_map(bs, sid: str, anchor: str, center: str, branches: list,
+                    off: float = -0.1, cls: str = "") -> str:
+    """Create an anchored concept map. branches: [{title, detail?}]."""
+    nodes = []
+    for item in branches:
+        title = _visual_text(item.get("title", ""))
+        detail = item.get("detail")
+        sub = f'<div class="vm-detail">{_visual_text(detail)}</div>' if detail else ""
+        nodes.append(f'<div class="vm-node"><div class="vm-title">{title}</div>{sub}</div>')
+    body = (f'<div class="vm-center">{_visual_text(center)}</div>'
+            f'<div class="vm-branches">{"".join(nodes)}</div>')
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-map {cls}".strip(), track=True)
+
+
+def visual_flow(bs, sid: str, anchor: str, steps: list,
+                off: float = -0.1, cls: str = "") -> str:
+    """Create a process flow. steps: [{title, detail?}]."""
+    cells = []
+    for i, item in enumerate(steps):
+        detail = f'<div class="vf-detail">{_visual_text(item.get("detail"))}</div>' if item.get("detail") else ""
+        cells.append(f'<div class="vf-step"><span class="vf-num">{i + 1}</span>'
+                     f'<div class="vf-title">{_visual_text(item.get("title", ""))}</div>{detail}</div>')
+    body = '<div class="vf-track">' + '<span class="vf-arrow" aria-hidden="true">→</span>'.join(cells) + '</div>'
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-flow {cls}".strip(), track=True)
+
+
+def visual_decision(bs, sid: str, anchor: str, question: str,
+                    yes: str, no: str, off: float = -0.1, cls: str = "") -> str:
+    """Create a clear YES/NO decision split."""
+    body = (f'<div class="vd-question">{_visual_text(question)}</div>'
+            f'<div class="vd-branches">'
+            f'<div class="vd-branch yes"><span class="vd-label">YES</span><div>{_visual_text(yes)}</div></div>'
+            f'<div class="vd-branch no"><span class="vd-label">NO</span><div>{_visual_text(no)}</div></div>'
+            f'</div>')
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-decision {cls}".strip(), track=True)
+
+
+def visual_compare(bs, sid: str, anchor: str, left_title: str, right_title: str,
+                   rows: list, off: float = -0.1, cls: str = "") -> str:
+    """Create a matched two-column comparison. rows: [{left, right}]."""
+    left = [f'<div class="vc-row">{_visual_text(row.get("left", ""))}</div>' for row in rows]
+    right = [f'<div class="vc-row">{_visual_text(row.get("right", ""))}</div>' for row in rows]
+    body = (f'<div class="vc-grid"><div class="vc-col left"><div class="vc-head">{_visual_text(left_title)}</div>'
+            f'{"".join(left)}</div><div class="vc-col right"><div class="vc-head">{_visual_text(right_title)}</div>'
+            f'{"".join(right)}</div></div>')
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-compare {cls}".strip(), track=True)
+
+
+def visual_bars(bs, sid: str, anchor: str, title: str, items: list,
+                off: float = -0.1, cls: str = "") -> str:
+    """Create proportional bars. items: [{label, value, color?}], values must be 0..100."""
+    rows = []
+    for item in items:
+        value = float(item["value"])
+        if not 0 <= value <= 100:
+            raise ValueError(f"visual_bars value must be between 0 and 100: {value}")
+        color = item.get("color", "blue")
+        if color not in ("blue", "red", "green", "orange", "purple"):
+            raise ValueError(f"Unsupported visual_bars color: {color}")
+        rows.append(f'<div class="vb-row"><div class="vb-meta"><span>{_visual_text(item.get("label", ""))}</span>'
+                    f'<b>{value:g}%</b></div><div class="vb-track"><div class="vb-fill {color}" style="width:{value:g}%"></div></div></div>')
+    body = f'<div class="vb-title">{_visual_text(title)}</div><div class="vb-list">{"".join(rows)}</div>'
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-bars {cls}".strip(), track=True)
+
+
+def visual_scenario(bs, sid: str, anchor: str, setting: str, actors: list,
+                    outcome: str, off: float = -0.1, cls: str = "") -> str:
+    """Create a compact business situation: setting, visible actors/objects, and outcome."""
+    actor_html = "".join(
+        f'<div class="vs-actor"><span class="vs-icon">{_visual_text(a.get("icon", "•"))}</span>'
+        f'<div><b>{_visual_text(a.get("name", ""))}</b>'
+        f'<div class="vs-detail">{_visual_text(a.get("role", ""))}</div></div></div>'
+        for a in actors
+    )
+    body = (f'<div class="vs-setting">{_visual_text(setting)}</div>'
+            f'<div class="vs-actors">{actor_html}</div>'
+            f'<div class="vs-outcome"><b>What happens?</b> {_visual_text(outcome)}</div>')
+    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-scenario {cls}".strip(), track=True)
+
+
 class BoardScript:
     def __init__(self, scenes_path: str, timeline_path: str = None, orientation: str = None):
         if orientation is None:
