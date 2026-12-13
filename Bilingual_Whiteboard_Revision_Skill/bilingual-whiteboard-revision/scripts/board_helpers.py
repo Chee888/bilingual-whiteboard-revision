@@ -82,9 +82,9 @@ def visual_decision(bs, sid: str, anchor: str, question: str,
                     yes_anchor: str = None, no_anchor: str = None) -> str:
     """Create a YES/NO split with independently timed outcomes when anchors are supplied."""
     q = bs.el("div", _visual_text(question), sid, anchor, off=0, cls="vd-question", track=False)
-    y = bs.el("div", f'<span class="vd-label">YES</span><div>{_visual_text(yes)}</div>',
+    y = bs.el("div", f'<span class="vd-label">YES（是）</span><div>{_visual_text(yes)}</div>',
               sid, yes_anchor or anchor, off=0, cls="vd-branch yes", track=False)
-    n = bs.el("div", f'<span class="vd-label">NO</span><div>{_visual_text(no)}</div>',
+    n = bs.el("div", f'<span class="vd-label">NO（否）</span><div>{_visual_text(no)}</div>',
               sid, no_anchor or anchor, off=0, cls="vd-branch no", track=False)
     body = q + f'<div class="vd-branches">{y}{n}</div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-decision {cls}".strip(), track=True)
@@ -126,7 +126,7 @@ def visual_scenario(bs, sid: str, anchor: str, setting: str, actors: list,
         body = (f'<span class="vs-icon">{_visual_text(actor.get("icon", "•"))}</span>'
                 f'<div><b>{_visual_text(actor.get("name", ""))}</b><div class="vs-detail">{_visual_text(actor.get("role", ""))}</div></div>')
         actor_html.append(_visual_child(bs, sid, actor, anchor, "div", body, "vs-actor"))
-    result = bs.el("div", f'<b>What happens?</b> {_visual_text(outcome)}', sid,
+    result = bs.el("div", f'<b>What happens?（结果）</b> {_visual_text(outcome)}', sid,
                    outcome_anchor or anchor, off=0, cls="vs-outcome", track=False)
     body = setting_html + f'<div class="vs-actors">{"".join(actor_html)}</div>' + result
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-scenario {cls}".strip(), track=True)
@@ -163,7 +163,7 @@ def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
         f' role="group" aria-label="Section knowledge check"'
     )
     body = (
-        f'<div class="quiz-kicker">QUICK CHECK · TEST YOUR UNDERSTANDING</div>'
+        f'<div class="quiz-kicker">QUICK CHECK（快速测验） · TEST YOUR UNDERSTANDING（检查理解）</div>'
         f'<div class="quiz-question">{_visual_text(question)}</div>'
         f'<div class="quiz-options">{"".join(option_html)}</div>'
         f'<div class="quiz-feedback" aria-live="polite"></div>'
