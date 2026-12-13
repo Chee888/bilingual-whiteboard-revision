@@ -92,7 +92,7 @@ The #1 sync rule: **the student must never hear about block C while block B is s
 ### Timing offsets
 - Default `off=-0.25` seconds: block begins its 0.35 s pop just as the anchor phrase starts.
 - The title underline (`bs.scene(...)`) draws automatically at scene start (`off=-0.35`).
-- Leave at least **~1.5–2.5 s per animated block** in Quick mode (e.g., 4–6 blocks over 22–32 s) so each pop + yellow highlight is visible long enough to register.
+- Leave enough time for each animated block to appear and be understood. Use clean pop/reveal motion; do not add yellow highlight effects.
 
 ### Pen Annotation Anchoring Law (`bs.hl` / `bs.ul` / `bs.circle`)
 Nested annotations carry their own `data-anchor` and are scanned in DOM order by `validate_all()` too:
@@ -189,3 +189,29 @@ WhisperX is optional and is not needed for estimated-layout builds, semantic vis
 - Use stable answer IDs, not answer letters. The runtime shuffles the four option elements and reassigns A–D for each fresh attempt; the correct answer is still identified by ID.
 - The learner selects one answer, receives immediate correctness feedback and an explanation, then chooses Retry or Continue. The section audio pauses at its boundary until Continue; the last quiz opens the lesson end card.
 - `build_player.py` checks every scene marked with `quiz` has a matching rendered quiz card. Browser QA checks four options, feedback, retry and Continue visibility.
+
+
+## 10. User-required bilingual labels, subtitle centering and worked-question sequence
+
+### Bilingual labels everywhere
+Every visible academic label must include both languages: all mind-map nodes and branches, flowchart/process steps, YES/NO decision branches, comparison headings and cells, chart categories, diagram annotations, formula names and calculation labels. English must remain intact for exams. Put short Chinese meanings in parentheses on the same line; for longer meanings, put Chinese on the next line immediately below the English. This is mandatory for every visual, not optional glossing of selected terms.
+
+### Centered subtitles
+All subtitle text must be horizontally centered in the safe area for both portrait and landscape. Apply `text-align:center` to the caption text/lines as well as centering the subtitle container. Keep captions synchronized to exact speech and within the dedicated safe zone. Add browser QA assertions for computed text alignment in both orientations.
+
+### Explain before calculating
+Use this teaching order:
+1. Describe the situation in plain Mandarin and identify the problem being solved.
+2. Explain the core concept and what each important English term means.
+3. Show a simple source-supported visual/graphic that makes the relationship concrete.
+4. Display the complete original question exactly as provided, without shortening, paraphrasing or omitting any wording, figures, assumptions, subparts or requirements.
+5. Solve it step by step. Reveal only the current step and its figures; explain where each number comes from, what it represents, why it is used, and what the operation produces.
+6. State what the final answer means in the context of the question.
+
+Never jump straight into a formula or unexplained “10%”/other rate. Explain what the rate refers to and how it is applied using only information supported by the supplied material. Do not invent additional facts or examples. If the source does not explain a required detail, flag it for review rather than guessing.
+
+### One-at-a-time reveal
+Animate each calculation step/row/figure separately in narration order. Do not expose the complete working table at the start. Reveal the formula, substitution, intermediate result and final result in a deliberate sequence. The learner should be able to follow where every number came from. Keep question-to-working inputs visually traceable with restrained colors and labels.
+
+### No yellow highlighting or source-page UI
+Do not use yellow highlighter swipes, yellow live-highlight backgrounds, or blanket term highlighting. Keep the existing clean whiteboard identity and use selective red circles/underlines only where useful. Never show PDF page numbers, citations, file names, “PDF content”, source references or source footers in the video or narration.
