@@ -90,16 +90,22 @@ def visual_decision(bs, sid: str, anchor: str, question: str,
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-decision {cls}".strip(), track=True)
 def visual_compare(bs, sid: str, anchor: str, left_title: str, right_title: str,
                    rows: list, off: float = -0.1, cls: str = "") -> str:
-    """Create matched rows; each row may include its own narration 'anchor'."""
-    lh = bs.el("div", _visual_text(left_title), sid, anchor, off=0, cls="vc-head", track=False)
-    rh = bs.el("div", _visual_text(right_title), sid, anchor, off=0, cls="vc-head", track=False)
-    left, right = [], []
+    """Create matched row-major pairs so each comparison row reveals together in speech order."""
+    cells = [
+        bs.el("div", _visual_text(left_title), sid, anchor, off=0,
+              cls="vc-head left", track=False),
+        bs.el("div", _visual_text(right_title), sid, anchor, off=0,
+              cls="vc-head right", track=False),
+    ]
     for row in rows:
         phrase = str(row.get("anchor") or anchor)
-        left.append(bs.el("div", _visual_text(row.get("left", "")), sid, phrase, off=0, cls="vc-row", track=False))
-        right.append(bs.el("div", _visual_text(row.get("right", "")), sid, phrase, off=0, cls="vc-row", track=False))
-    body = f'<div class="vc-grid"><div class="vc-col left">{lh}{"".join(left)}</div><div class="vc-col right">{rh}{"".join(right)}</div></div>'
-    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-compare {cls}".strip(), track=True)
+        cells.append(bs.el("div", _visual_text(row.get("left", "")), sid, phrase,
+                           off=0, cls="vc-row left", track=False))
+        cells.append(bs.el("div", _visual_text(row.get("right", "")), sid, phrase,
+                           off=0, cls="vc-row right", track=False))
+    body = f'<div class="vc-grid">{"".join(cells)}</div>'
+    return bs.el("div", body, sid, anchor, off=off,
+                 cls=f"visual-compare {cls}".strip(), track=True)
 def visual_bars(bs, sid: str, anchor: str, title: str, items: list,
                 off: float = -0.1, cls: str = "") -> str:
     """Create proportional bars; each item may include its own narration 'anchor'."""
