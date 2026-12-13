@@ -1,0 +1,86 @@
+[
+  {
+    "id": "s0",
+    "chip": "Map",
+    "pill": "1 · Mind map",
+    "group": "COST",
+    "head_en": "Manufacturing Costs",
+    "head_zh": "制造成本的整体结构",
+    "head_anchor": "Manufacturing costs",
+    "tts": "Manufacturing costs include three main categories: Direct Materials, Direct Labour, and Manufacturing Overhead.",
+    "parts": [
+      "Manufacturing costs include three main categories: Direct Materials, Direct Labour, and Manufacturing Overhead."
+    ],
+    "cues": []
+  },
+  {
+    "id": "s1",
+    "chip": "Scenario",
+    "pill": "2 · Business situation",
+    "group": "COST",
+    "head_en": "See the Business Situation",
+    "head_zh": "先理解实际生产情境",
+    "head_anchor": "A bakery",
+    "tts": "A bakery produces bread. Flour is used in each loaf, bakers make the bread, and factory electricity powers the production area.",
+    "parts": [
+      "A bakery produces bread. Flour is used in each loaf, bakers make the bread, and factory electricity powers the production area."
+    ],
+    "cues": []
+  },
+  {
+    "id": "s2",
+    "chip": "Process",
+    "pill": "3 · Process flow",
+    "group": "COST",
+    "head_en": "Classify Production Costs",
+    "head_zh": "成本分类的步骤",
+    "head_anchor": "First, identify",
+    "tts": "First, identify the production costs. Next, decide whether each cost can be traced directly to a product. Finally, classify direct and indirect costs.",
+    "parts": [
+      "First, identify the production costs. Next, decide whether each cost can be traced directly to a product. Finally, classify direct and indirect costs."
+    ],
+    "cues": []
+  },
+  {
+    "id": "s3",
+    "chip": "Decision",
+    "pill": "4 · Decision tree",
+    "group": "COST",
+    "head_en": "Direct or Indirect?",
+    "head_zh": "判断成本是否可以直接追踪",
+    "head_anchor": "Can the cost",
+    "tts": "Can the cost be traced directly and economically to one product? If yes, classify it as a direct cost. If no, classify it as an indirect cost.",
+    "parts": [
+      "Can the cost be traced directly and economically to one product? If yes, classify it as a direct cost. If no, classify it as an indirect cost."
+    ],
+    "cues": []
+  },
+  {
+    "id": "s4",
+    "chip": "Compare",
+    "pill": "5 · Comparison",
+    "group": "COST",
+    "head_en": "Direct vs Indirect Costs",
+    "head_zh": "直接成本与间接成本的区别",
+    "head_anchor": "Direct materials",
+    "tts": "Direct materials can be traced to a product, while factory electricity supports production but is shared across products.",
+    "parts": [
+      "Direct materials can be traced to a product, while factory electricity supports production but is shared across products."
+    ],
+    "cues": []
+  },
+  {
+    "id": "s5",
+    "chip": "Bars",
+    "pill": "6 · Proportion",
+    "group": "COST",
+    "head_en": "Illustrative Cost Composition",
+    "head_zh": "示例成本比例（非真实行业数据）",
+    "head_anchor": "Assume these",
+    "tts": "Assume these illustrative figures: Direct Materials are 40 percent, Direct Labour is 30 percent, and Manufacturing Overhead is 30 percent of total manufacturing cost.",
+    "parts": [
+      "Assume these illustrative figures: Direct Materials are 40 percent, Direct Labour is 30 percent, and Manufacturing Overhead is 30 percent of total manufacturing cost."
+    ],
+    "cues": []
+  }
+]
