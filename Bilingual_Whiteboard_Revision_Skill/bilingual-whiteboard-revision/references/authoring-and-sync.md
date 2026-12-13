@@ -176,3 +176,12 @@ For new real-audio lessons, do not hand-estimate cue times from character counts
 8. Re-run alignment whenever narration or audio is regenerated. Then run `build_player.py` and the normal browser QA.
 
 WhisperX is optional and is not needed for estimated-layout builds, semantic visual tests, or the HTML player itself.
+
+## 10. Interactive quiz authoring and player flow
+
+- Import `visual_quiz` from `board_helpers` and append it to the relevant `bs.scene(...)` body after the teaching visual.
+- Put quiz content in the corresponding scene JSON under `quiz`; this marks the scene as a playback checkpoint. The `anchor` passed to `visual_quiz` must appear verbatim near the end of that scene's TTS.
+- Schema: `{"question":"...","options":[{"id":"a","text":"..."},{"id":"b","text":"..."},{"id":"c","text":"..."},{"id":"d","text":"..."}],"correct":"b","explanation":"..."}` plus `anchor` as the final narration phrase to reveal the card.
+- Use stable answer IDs, not answer letters. The runtime shuffles the four option elements and reassigns A–D for each fresh attempt; the correct answer is still identified by ID.
+- The learner selects one answer, receives immediate correctness feedback and an explanation, then chooses Retry or Continue. The section audio pauses at its boundary until Continue; the last quiz opens the lesson end card.
+- `build_player.py` checks every scene marked with `quiz` has a matching rendered quiz card. Browser QA checks four options, feedback, retry and Continue visibility.
