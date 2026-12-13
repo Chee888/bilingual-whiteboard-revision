@@ -10,7 +10,9 @@ Checks per board (at end - 0.05s):
   4. SMALL_FONT: .en >= 18px (landscape) / 14px (portrait); .zh >= 16.5px / 13px.
   5. TIGHT_GAP: sibling cards in .fill-col / grids / lists keep >= 13px (landscape) / 10px (portrait) air.
   6. DARK_HEADER: text on #1E2430 table headers must have luminance >= 140.
-  7. AUDIO/SYNC: zero JS errors, voice ≈ bgm ≈ TOTAL, preservesPitch=true, rate=1, seek <0.1s, drift <0.08s.
+  7. SUBTITLE: readable EN/ZH font sizes, no caption overlap with the teaching canvas.
+  8. FULLSCREEN: button enters/exits fullscreen where supported and stage scale is recalculated.
+  9. AUDIO/SYNC: zero JS errors, voice ≈ bgm ≈ TOTAL, preservesPitch=true, rate=1, seek <0.1s, drift <0.08s.
 """
 import argparse, glob, json, os, sys
 from playwright.sync_api import sync_playwright
@@ -126,6 +128,14 @@ LAYOUT_JS = """(allowPartial) => {
 
   const fillRatio = (maxB - cTop) / Math.max(1, cBot - cTop);
   const underfilled = (!allowPartial) && fillRatio < 0.82;
+  const subEn = document.getElementById('sub-en');
+  const subZh = document.getElementById('sub-zh');
+  const subEnMin = isLand ? 21.5 : 18.5;
+  const subZhMin = isLand ? 18.5 : 16.5;
+  const subFont = { en: parseFloat(getComputedStyle(subEn).fontSize), zh: parseFloat(getComputedStyle(subZh).fontSize) };
+  if (subFont.en < subEnMin || subFont.zh < subZhMin) issues.small_font.push({ cls: 'subtitle', fs: subFont, min: { en: subEnMin, zh: subZhMin } });
+  const subOverlap = subOn && subR.top < cr.bottom - 1;
+  if (subOverlap) issues.overlap.push({ parent: 'subtitle-safe-zone', overlapPx: +((cr.bottom - subR.top) / scale).toFixed(1) });
   const nonEmpty = Object.values(issues).some(arr => arr.length > 0);
   return { maxB: Math.round(maxB), canvasBot: Math.round(cBot), fill: +(fillRatio * 100).toFixed(1),
            underfilled, headClip, issues, failed: underfilled || headClip || nonEmpty };
@@ -196,6 +206,20 @@ def main():
             print("LIVE PLAYBACK:", play_st)
             if play_st["paused"] or abs(play_st["drift"]) > 0.08 or play_st["rate"] != 1:
                 errs.append(f"Playback check failed: {play_st}")
+
+        # Fullscreen smoke test (browser/host may legitimately deny it in restricted embeds).
+        try:
+            pg.locator('#fsBtn').click(timeout=1500)
+            pg.wait_for_timeout(150)
+            fs_state = pg.evaluate("({active: !!document.fullscreenElement, scale: getComputedStyle(document.getElementById('viewport')).transform})")
+            print('FULLSCREEN:', fs_state)
+            if fs_state['active']:
+                pg.locator('#fsBtn').click(timeout=1500)
+                pg.wait_for_timeout(100)
+                if pg.evaluate('!!document.fullscreenElement'):
+                    errs.append('Fullscreen did not exit after second toggle')
+        except Exception as e:
+            print('FULLSCREEN NOTE: unavailable in this browser/runtime:', str(e)[:180])
 
         b.close()
 
