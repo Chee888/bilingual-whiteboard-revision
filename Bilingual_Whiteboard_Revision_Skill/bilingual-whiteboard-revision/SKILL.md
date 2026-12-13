@@ -74,9 +74,10 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
    - Author DOM top-to-bottom, left-to-right first, then narrate that exact order.
    - Every `.anim` block/annotation uses a **verbatim anchor phrase** from `tts`. `build_player.py` runs `BoardScript.validate_all()` and **fails the build** on out-of-order anchors; never bypass this check.
    - Bottom `.takeaway` anchors to a closing phrase **at/after the last table/card anchor**. Dimension-by-dimension comparisons use `.bi-table` row reveals, not whole-column dumps.
-6. **English first, Chinese second**:
-   - On screen: `bi(en, zh)` stacks bold English above muted grey Chinese; `ii(en, zh)` puts grey Chinese inline after English in calculation cells.
-   - In narration: speak every key term **English first, then Chinese** (Malaysian lecture style). FULL mode speaks through everything shown; QUICK mode uses one crisp Chinese line per block.
+6. **English-first exam screen**:
+   - On screen, all titles, definitions, labels, formulas, explanations and quiz options are primarily **English**.
+   - Add Chinese only as a short parenthetical gloss after selected key terms, e.g. `Manufacturing Overhead（制造间接费用）`. Do not duplicate every English sentence as a full Chinese paragraph.
+   - Narration may explain naturally in Mandarin while retaining and pronouncing exact English academic terms. FULL mode explains all important content; QUICK mode gives concise concept-first explanations.
 7. **Self-contained & high-contrast UI**:
    - Inline all CSS/JS/SVG/base64 MP3s; zero CDN fonts/scripts/images (preview runs without network).
    - Dark `#1E2430` table headers use `#FFFFFF` EN / `#CBD5E1` ZH; numbers right-aligned with `tabular-nums`, negatives as `(60,000)`.
