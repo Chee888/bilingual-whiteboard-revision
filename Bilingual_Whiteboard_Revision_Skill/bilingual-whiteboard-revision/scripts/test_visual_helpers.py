@@ -123,6 +123,17 @@ class VisualHelperTests(unittest.TestCase):
         self.assertIn("quiz-continue", quiz)
         self.assertIn("Factory electricity", quiz)
 
+
+    def test_quiz_controls_are_bilingual(self):
+        quiz = visual_quiz(
+            self.bs, "s1", "A bakery produces bread", "Question（问题）",
+            [{"id": x, "text": "Option（选项）"} for x in ("a", "b", "c", "d")],
+            "a", "Explanation（解释）",
+        )
+        self.assertIn("Try again（再试一次）", quiz)
+        self.assertIn("Continue（继续）", quiz)
+
+
     def test_quiz_rejects_invalid_option_sets(self):
         with self.assertRaises(ValueError):
             visual_quiz(self.bs, "s1", "A bakery produces bread", "Q?",
