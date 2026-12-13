@@ -291,7 +291,7 @@ b, strong { font-weight: 700; }
 .quiz-card { background:#FFF; border:2px solid var(--ink); border-radius:14px; padding:var(--pad-card); display:flex; flex-direction:column; gap:var(--gap); }
 .quiz-question { font-size:calc(var(--fs-en) + 2px); font-weight:850; line-height:1.3; color:var(--ink); }
 .quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.quiz-option { display:flex; align-items:flex-start; gap:9px; text-align:left; border:1.5px solid #CBD5E1; border-radius:10px; padding:9px 11px; background:#F8FAFC; color:var(--ink); font:600 var(--fs-sm-en)/1.3 inherit; cursor:pointer; min-width:0; }
+.quiz-option { display:flex; align-items:flex-start; gap:9px; text-align:left; border:1.5px solid #CBD5E1; border-radius:10px; padding:9px 11px; background:#F8FAFC; color:var(--ink); font:600 var(--fs-sm-en)/1.3 system-ui, sans-serif; cursor:pointer; min-width:0; }
 .quiz-option:focus-visible, .quiz-retry:focus-visible { outline:3px solid #1D5BD6; outline-offset:2px; }
 .quiz-letter { flex:none; font-weight:900; color:var(--blue); }
 .quiz-option.correct { border-color:var(--green); background:#EAF8F0; }
@@ -301,7 +301,7 @@ b, strong { font-weight: 700; }
 .quiz-card.answered .quiz-feedback { display:block; }
 .quiz-feedback.correct { background:#EAF8F0; border-left:4px solid var(--green); }
 .quiz-feedback.incorrect { background:#FFF0F0; border-left:4px solid var(--red); }
-.quiz-retry { display:none; align-self:flex-start; border:1.5px solid var(--ink); border-radius:8px; padding:6px 11px; background:#FFF; color:var(--ink); font:800 var(--fs-sm-en)/1.2 inherit; cursor:pointer; }
+.quiz-retry { display:none; align-self:flex-start; border:1.5px solid var(--ink); border-radius:8px; padding:6px 11px; background:#FFF; color:var(--ink); font:800 var(--fs-sm-en)/1.2 system-ui, sans-serif; cursor:pointer; }
 .quiz-card.answered .quiz-retry { display:inline-flex; }
 
 /* ================= 5. Subtitles, Chapter Chips & Transport ================= */
