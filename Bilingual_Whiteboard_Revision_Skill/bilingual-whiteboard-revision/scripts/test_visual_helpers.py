@@ -94,7 +94,7 @@ class VisualHelperTests(unittest.TestCase):
                 {"title": "Classify", "anchor": "Can the cost be traced directly?"},
             ],
         )
-        self.assertIn('class="vf-step anim"', block)
+        self.assertIn('class="anim vf-step"', block)
         self.assertIn('<span class="vf-arrow"', block)
         self.assertLess(block.index('data-anchor="First, identify the costs"'),
                         block.index('data-anchor="Can the cost be traced directly?"'))
