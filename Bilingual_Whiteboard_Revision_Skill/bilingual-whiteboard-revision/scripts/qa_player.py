@@ -213,6 +213,9 @@ def main():
                 correct_option.click()
                 if "correct" not in (feedback.get_attribute("class") or ""):
                     errs.append(f"{sid}: correct answer did not show correct feedback")
+                answered_layout = pg.evaluate(LAYOUT_JS, True)
+                if answered_layout["issues"]["overflow"] or answered_layout["issues"]["overlap"]:
+                    errs.append(f"{sid}: answered quiz card overlaps safe areas: {answered_layout['issues']}")
                 if not pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-continue').is_visible():
                     errs.append(f"{sid}: continue control did not appear after answering")
 
