@@ -59,7 +59,7 @@ Single source of truth for BOTH orientations. Keep the **exact same whiteboard d
 
 ---
 
-## 3. Typography & Bold Hierarchy (English Primary, Chinese Glosses Only)
+## 3. Typography & Bold Hierarchy (English + Chinese on every academic visual)
 
 ```css
 font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
@@ -68,9 +68,9 @@ font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJ
 | Role | Portrait size / weight | Landscape size / weight | Color & rules |
 |---|---|---|---|
 | `.head-en` board title | **25px / 850** | **32px / 850** | `--ink`, `nowrap`, `letter-spacing:-.3px` — shorten titles, never clip |
-| `.head-zh` board subtitle | **14.5px / 600** | **16px / 600** | `#4B5563`, `margin-top:8px`, `nowrap` |
+| `.head-zh` board subtitle | **14.5px / 600** | **16px / 600** | `#4B5563`, `margin-top:8px`, allow wrapping when Chinese translation is long |
 | `.en` primary English | **15px / 600** (key `<b>` → **800**) | **20px / 600** (`<b>` → **800**) | `--ink` `#1E2430`, `line-height:1.3` |
-| `.zh` Chinese gloss | **14px / 500** | **18px / 500** | `--zh` `#556274`, `margin-top:3px` — always visually subordinate to EN |
+| `.zh` Chinese meaning | **14px / 500** | **18px / 500** | `--zh` `#556274`, `margin-top:3px`; every academic visual label requires Chinese, short gloss beside English or long meaning on next line |
 | `.en-sub` English case/detail line | **14px / 500** (`<b>` 700) | **18px / 500** | `#334155`, `margin-top:5px` |
 | `.li-line` + `.zi` inline table label | EN **14px/600** · ZH **13px/500** | EN **18px/600** · ZH **16.5px/500** | EN `--ink` (`<b>` 800) + ZH `#5B6878` inline |
 | Table header `.bi-th .en` / `.tr.th` | EN **14px/800** · ZH **13px/500** | EN **18px/800** · ZH **16.5px/500** | **`#FFFFFF`** EN / **`#CBD5E1`** ZH on `#1E2430` |
@@ -83,7 +83,7 @@ font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJ
 ### Bold rules
 1. Bold (`700–800`) **English exam terms**, **formula left-hand sides**, and **decisive numbers/results**.
 2. Board titles `850`; `.qnum` / `.st-en` / final conclusions `900`.
-3. Chinese is normally `500`, but ALL highlighted, underlined or circled Chinese and nested text is `800`. Never put Chinese above English.
+3. Keep English first and Chinese directly beside/below it. Long Chinese meanings must wrap naturally onto the next line. Avoid clutter and preserve legibility.
 4. Never bold whole paragraphs — white space + bold terms let a student scan the answer in 1 second.
 
 ---
@@ -121,9 +121,9 @@ These reproduce the live teacher emphasis from the v1/v2 boards. Every annotatio
 - Keep `text` **short (`white-space:nowrap`)** — circle ONE number or a 2–4-word phrase, never a full sentence.
 - Works inside `.en`, `.formula-bar`, `.takeaway`, and numeric `.td.n3` / `.td.n2r` cells.
 
-### B. `bs.hl(sid, phrase, text, off=-0.15, dur=0.45, color="yellow")` — Animated HIGHLIGHTER PEN swipe
-- Marker barrel turns **amber/yellow (`#EAB308`)** and rides left→right across the phrase while a translucent chisel-tip band wipes `background-size: 0% → 100%` behind bold text (`box-decoration-break: clone` supports wrapped lines).
-- Colors: `"yellow"` (`rgba(255,219,46,.72)`, default), `"pink"` (`rgba(251,113,133,.52)` — for gaps/loss labels), `"sky"` (`rgba(96,165,250,.54)` — for KPI/tool matches).
+### B. Animated highlighter — DISABLED by current user preference
+- Do not use `bs.hl`, yellow/amber marker animations, translucent yellow/pink/sky highlight bands, or yellow live-highlight backgrounds. This feature is disabled for current videos.
+- Keep the board clean. Use bold hierarchy, spacing and restrained data colors instead of highlight bands.
 - **Use for (1–2 per board)**: core model/term name (`Interactive Control Systems`, `micro-profit centers`), formula numerator `(Revenue − External Expenses)`, key row label `Life-Cycle Cost Gap`, final recommendation phrase.
 - Static permanent in-sentence highlight `.hl-static` is still available for un-animated mnemonic chains, but prefer `bs.hl` so the highlight appears **when spoken**.
 
@@ -133,8 +133,8 @@ These reproduce the live teacher emphasis from the v1/v2 boards. Every annotatio
 
 ### Annotation placement & sync laws
 1. **Parent-first anchor rule**: a block's own `phrase` anchor must appear in `tts` **at or before** any `bs.hl` / `bs.ul` / `bs.circle` anchors nested inside that block. Nested annotations inside a card must follow spoken order left→right, top→bottom. `validate_all()` enforces this across all nested `data-anchor`s.
-2. **Stagger offsets**: block pops at `off=-0.25`; nested annotation on the same phrase uses `off=+0.12` so the text lands first, then the pen highlights/circles it; later phrases use `off=-0.10 ~ -0.20`.
-3. **Per-card highlight is mandatory**: every meaningful content card or comparison cell must have its key term visibly highlighted with `bs.hl`, synchronized to speech; highlight all important terms, not full paragraphs. No fixed cap per board. Reserve circles and underlines for important figures or conditions; if crowded, split the board. Bold every highlighted, underlined and circled phrase, including nested bilingual text.
+2. **Stagger offsets**: block pops at `off=-0.25`; selective red circle/underline annotations may follow after the text lands. Do not schedule a highlighter swipe.
+3. **No per-card highlighting.** Do not add yellow highlight effects to cards or comparison cells. Use clear bilingual labels, bold key terms, spacing and selective red circles/underlines for important figures or conditions only.
 4. Keep existing board title hand-drawn underline (auto-generated by `bs.scene`) and `.hot-badge` red ellipse on overview cards.
 
 ---
@@ -193,7 +193,7 @@ html = bs.scene(sid, top + table + bottom)
 ## 7. Player Chrome & Motion (Identical Behavior in Both Orientations)
 - **Top progress `#segbar`**: flex width proportional to each group's real duration; blue fill (red for `.hot` groups).
 - **Live block tracking `.live-hl`**: `#FFF8D6` fill + `inset 4px 0 0 #EAB308` left bar on the single latest revealed `data-track="1"` block. Works alongside inline `bs.hl` / `bs.circle`.
-- **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), `hl` (`0.45s`, highlighter wipe with amber pen).
+- **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), highlighter animation disabled.
 - **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, or **highlighter amber `#EAB308`**; `1.25×` pen scale on landscape; auto-hides when idle.
 - **Eraser**: `0.30s` sweep across full `STAGE_W` on scene entry.
 - **Audio**: default **1.0x original voice**, `preservesPitch = true` (`moz`/`webkit` too), speeds `1x → 1.1x → 1.25x → 1.5x`, BGM auto-ducked & resynced if drift > 0.08s.
@@ -203,8 +203,8 @@ html = bs.scene(sid, top + table + bottom)
 - [ ] Zero `OVERFLOW` past `.canvas` bottom/right or into `#subbox`; zero `OVERLAP` between rows/cards.
 - [ ] Zero `TEXT_SPILL` outside cards/rows; zero `SMALL_FONT` below orientation floor; zero `TIGHT_GAP`.
 - [ ] Dark headers use light text; titles don't clip.
-- [ ] Every content card/comparison cell has all its important terms highlighted; highlighted/underlined/circled words are bold; source data colors match in formulas and answers, with labeled derived results.
-- [ ] Key numbers circled and key terms highlighted/underlined in spoken order (`validate_all` passes).
+- [ ] Every academic visual label includes English and Chinese; no yellow highlight backgrounds or highlighter animations; source data colors match in formulas and answers, with labeled derived results.
+- [ ] Only useful key numbers/conditions receive selective red circles or underlines in spoken order (`validate_all` passes).
 - [ ] Open `qa_shots/*.png` (exact stage-size PNGs) and visually confirm both the final frame and at least one mid-annotation frame.
 
 
@@ -212,7 +212,7 @@ html = bs.scene(sid, top + table + bottom)
 Use image generation or a user-supplied illustration only when it clarifies the topic. Keep it compatible with the whiteboard palette and cite no invented facts. Diagrams, charts, numbers and exact labels must be constructed in editable HTML/SVG, not entrusted to generated-image text. Embed pictures as data URIs for offline use, add meaningful alt text, show in narration order, preserve the readability and data-color rules, and split overcrowded boards rather than shrink fonts. Confirm image placement and layout visually in both requested orientation and device preview.
 
 
-## 7. Live Subtitle Readability & Safe Area (v2)
+## 7. Live Subtitle Readability, Center Alignment & Safe Area (v2)
 
 - Subtitles are synchronized learning content. Prefer **timestamped phrase cues** from TTS alignment / forced alignment over character-weight interpolation.
 - Preferred scene cue format:
@@ -222,12 +222,13 @@ Use image generation or a user-supplied illustration only when it clarifies the 
 - Suggested minimum type: **portrait EN 19px / ZH 17px; landscape EN 22px / ZH 19px**. Use responsive scaling only when needed to fit the device, never shrink to the old 13–14px caption size on desktop.
 - The subtitle safe zone must be separate from the teaching canvas and transport controls. If captions need more height, reduce decorative whitespace or split the scene; never overlay a key formula, diagram, or active annotation.
 - Subtitle text must match the narration exactly in the displayed language. If the audio is Mandarin with English terms, use the Mandarin transcript plus exact English technical terms; do not silently paraphrase.
+- **All subtitle lines must be horizontally centered** (`text-align:center`) in both orientations. Center-align the caption text itself, not only the outer box. Browser QA must verify computed `text-align: center` on the visible subtitle text.
 - A cue may include `end` as well as `start`; preserve the supplied interval. When only `start` is supplied, the next cue start determines the transition.
 - Verify long English terms, mixed CJK/Latin text, punctuation, two-line wrapping, seek/replay, portrait and landscape layouts at actual playback size.
 
 
 ### English-first screen content rule (v2)
-The visible teaching board is optimized for English-medium examinations. Write the academic content in English first: definitions, rules, labels, formulas, examples, and answer options. Add only concise Chinese glosses in parentheses after difficult or important terminology. Do not place a full Chinese translation under every English sentence. Chinese narration may provide the conceptual explanation, but the board should remain visually English-dominant.
+The visible teaching board is optimized for English-medium examinations while remaining understandable to Chinese-speaking learners. Write academic content in English first, and provide a Chinese meaning for every academic label, definition, rule, formula name, example label and answer option. Short meanings may appear in parentheses on the same line; longer meanings must appear on the next line directly below the English. Do not leave mind maps, diagrams or flowcharts English-only. Chinese narration may provide the conceptual explanation, but the board should remain visually English-dominant.
 
 
 ## 8. Semantic Visual Components (v2)
@@ -243,7 +244,7 @@ The player includes a small set of concept-led HTML components. Use them as teac
 
 **Layout rules**
 - Default to one dominant semantic visual per board. A small definition or takeaway may accompany it, but avoid stacking multiple complex diagrams.
-- Keep labels concise and English-first; add Chinese in parentheses only for selected technical terms.
+- Keep labels concise and bilingual throughout: English first, with short Chinese meanings in parentheses or longer meanings directly below.
 - Use no more than 3–5 branches, 3–4 process steps, or 3 comparison rows in a typical portrait board. Split dense material rather than shrinking text.
 - Decision branches must be mutually exclusive and labeled YES / NO. Do not use color as the only distinction.
 - Percentage bars must show exact values as text as well as bar length. Clearly mark invented values as **Illustrative**.
@@ -265,3 +266,13 @@ The `text` value is the exact spoken phrase, including any English technical ter
   `<iframe src="whiteboard_landscape.html" allow="fullscreen" allowfullscreen></iframe>`
 - A child HTML file cannot override a parent iframe's sandbox or permission policy. If the host preview does not grant fullscreen, show the built-in notice explaining that the learner should open the standalone HTML in a browser tab or use the browser's F11 fullscreen command.
 - Do not claim true device/browser fullscreen when the host viewer only allows the player to fill its own embedded box.
+
+
+## 9. Latest mandatory UI overrides
+
+- **Subtitle text alignment:** center every displayed caption line horizontally in portrait and landscape. The CSS must center the text inside the caption element; a centered container with left-aligned text does not satisfy this rule.
+- **Bilingual diagrams:** every mind-map node, branch, process/flowchart step, decision option, comparison heading/cell, chart category, formula label and other academic label must include Chinese meaning. English first; short Chinese in parentheses; long Chinese on the next line.
+- **No yellow highlight:** disable all yellow/amber highlighter animations, yellow term backgrounds and yellow active-block backgrounds. Do not use blanket per-card highlights. Keep selective red pen circles/underlines only when they clarify something.
+- **Full original question:** display the complete question text exactly as provided before working it. Preserve every requirement and every number.
+- **Animated working:** reveal one calculation step and its figures at a time. Explain the origin and meaning of each number before using it. Never display an unexplained final formula/table all at once.
+- **No source UI:** no PDF page numbers, source labels, citations, filenames or source footers anywhere in the student-facing player.
