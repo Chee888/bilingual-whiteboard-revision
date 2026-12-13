@@ -210,3 +210,17 @@ html = bs.scene(sid, top + table + bottom)
 
 ## Optional graphic picture integration
 Use image generation or a user-supplied illustration only when it clarifies the topic. Keep it compatible with the whiteboard palette and cite no invented facts. Diagrams, charts, numbers and exact labels must be constructed in editable HTML/SVG, not entrusted to generated-image text. Embed pictures as data URIs for offline use, add meaningful alt text, show in narration order, preserve the readability and data-color rules, and split overcrowded boards rather than shrink fonts. Confirm image placement and layout visually in both requested orientation and device preview.
+
+
+## 7. Live Subtitle Readability & Safe Area (v2)
+
+- Subtitles are synchronized learning content. Prefer **timestamped phrase cues** from TTS alignment / forced alignment over character-weight interpolation.
+- Preferred scene cue format:
+  `{"start": 12.34, "end": 14.10, "en": "Manufacturing overhead is an indirect production cost.", "zh": "制造间接费用属于间接生产成本。"}`
+  Times are seconds relative to the scene timeline. Legacy `[anchor_phrase, en, zh]` cues remain supported as a fallback, but are not word-accurate.
+- Keep one short spoken phrase per cue. Break at natural pauses and do not split technical terms. Use a configurable line-length target (default about **34–42 characters for portrait** and **55–65 for landscape**, adjusted for actual glyph width); allow at most two lines per language.
+- Suggested minimum type: **portrait EN 19px / ZH 17px; landscape EN 22px / ZH 19px**. Use responsive scaling only when needed to fit the device, never shrink to the old 13–14px caption size on desktop.
+- The subtitle safe zone must be separate from the teaching canvas and transport controls. If captions need more height, reduce decorative whitespace or split the scene; never overlay a key formula, diagram, or active annotation.
+- Subtitle text must match the narration exactly in the displayed language. If the audio is Mandarin with English terms, use the Mandarin transcript plus exact English technical terms; do not silently paraphrase.
+- A cue may include `end` as well as `start`; preserve the supplied interval. When only `start` is supplied, the next cue start determines the transition.
+- Verify long English terms, mixed CJK/Latin text, punctuation, two-line wrapping, seek/replay, portrait and landscape layouts at actual playback size.
