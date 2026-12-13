@@ -75,7 +75,7 @@ b, strong { font-weight: 700; }
 
 .hl-static { background: none !important; color: var(--red) !important; font-weight: 850; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; } /* Font-level emphasis only. */
 
-/* Legacy highlighter markup remains backward-compatible but is visually disabled. */
+/* .hl-pen keeps synchronized font-only emphasis; no marker swipe or background fill. */
 .hl-pen {
   position: relative; font-weight: 800; padding: 0 3px; margin: 0 -1px; border-radius: 3px;
   background: none !important; background-image: none !important; color: var(--red); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 3px;
@@ -673,7 +673,7 @@ function render(t) {
         }
       }
     } else if (it.kind === 'hl') {
-      // Legacy scene data may still contain highlighter events; reveal the text without a yellow band or marker animation.
+      // Legacy scene data may still contain highlight events; reveal the emphasized text without a background band or marker animation.
       it.el.style.opacity = '1';
       it.el.style.backgroundSize = '0% 100%';
     } else if (it.kind === 'write') {
