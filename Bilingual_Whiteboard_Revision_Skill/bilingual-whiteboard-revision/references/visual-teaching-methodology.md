@@ -170,3 +170,68 @@ The player supports this markup inside a scene. Keep the question and choices on
 - Do not put the correct answer in the option label or question text.
 - Keep four plausible, mutually exclusive options. Verify the keyed answer against the source material.
 - The quiz is an active checkpoint, not a replacement for teaching. Explain the concept before asking the question.
+
+
+## 13. Reusable visual components for board authors
+
+Import the semantic helpers from `board_helpers.py`:
+
+```python
+from board_helpers import (
+    BoardScript, visual_mind_map, visual_flow, visual_decision,
+    visual_compare, visual_bars, visual_scenario
+)
+```
+
+Choose one component according to the learning relationship. Each helper returns one speech-anchored animated block, so the full diagram appears at the relevant narration anchor and participates in the existing audio-visual order validation.
+
+| Helper | Use when | Data shape |
+|---|---|---|
+| `visual_mind_map` | One topic branches into major concepts | `center` + `[{title, detail?}]` |
+| `visual_flow` | A process has ordered stages | `[{title, detail?}]` |
+| `visual_decision` | A rule depends on a YES/NO condition | `question, yes, no` |
+| `visual_compare` | Two concepts need matched criteria | `left_title, right_title, [{left, right}]` |
+| `visual_bars` | Percentages or proportions must be compared | `title, [{label, value, color?}]`; value 0–100 |
+| `visual_scenario` | Learner needs a concrete business situation | `setting, [{icon?, name, role}], outcome` |
+
+Example:
+
+```python
+overview = visual_mind_map(
+    bs, "s1", "The topic has three parts", "Manufacturing Costs",
+    [
+        {"title": "Direct Materials", "detail": "Traceable to the product"},
+        {"title": "Direct Labour", "detail": "Workers making the product"},
+        {"title": "Manufacturing Overhead", "detail": "Indirect production costs"}
+    ]
+)
+process = visual_flow(
+    bs, "s1", "First, identify the production costs",
+    [{"title": "Identify costs"}, {"title": "Classify costs"}, {"title": "Calculate total"}]
+)
+decision = visual_decision(
+    bs, "s1", "Can the cost be traced directly",
+    "Direct cost", "Indirect cost"
+)
+comparison = visual_compare(
+    bs, "s1", "Direct materials are traceable",
+    "Direct Cost", "Indirect Cost",
+    [{"left": "Traceable to one product", "right": "Shared by many products"},
+     {"left": "Examples: wood, fabric", "right": "Examples: factory rent, electricity"}]
+)
+ratio = visual_bars(
+    bs, "s1", "The illustrative cost split is",
+    "Illustrative cost composition",
+    [{"label": "Direct materials", "value": 40, "color": "blue"},
+     {"label": "Direct labour", "value": 30, "color": "green"},
+     {"label": "Overhead", "value": 30, "color": "orange"}]
+)
+```
+
+Authoring rules:
+- The anchor phrase must occur verbatim in that scene's `tts`, and blocks must be assembled in the same order as the spoken narration.
+- Keep the number of branches, steps, and comparison rows small enough to read at the chosen orientation. Split dense diagrams into separate boards.
+- `visual_bars` values are illustrative only unless the source explicitly supplies the percentages. The helper validates 0–100 but cannot determine whether the source figures are academically correct.
+- The `visual_scenario` icon is a short text glyph, not a substitute for an accurate generated illustration. Use real illustrations selectively when the physical setting materially helps explain the concept.
+- These helpers create editable HTML structures; they do not generate images or infer the right answer. The authoring/teaching engine must select the correct visual type and supply accurate content.
+- Avoid placing a mind map, flowchart, comparison, and chart on one board merely because all are available. One dominant visual per board is the default.
