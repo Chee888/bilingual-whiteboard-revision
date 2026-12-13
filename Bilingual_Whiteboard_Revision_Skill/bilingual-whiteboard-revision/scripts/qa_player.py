@@ -203,9 +203,6 @@ def main():
             if quiz_meta["present"]:
                 if quiz_meta["count"] != 4 or sorted(quiz_meta["labels"]) != ["A.", "B.", "C.", "D."]:
                     errs.append(f"{sid}: quiz must render four options with A-D labels: {quiz_meta}")
-                wrong = pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-option').filter(
-                    has_not=pg.locator(f'[data-answer="{quiz_meta["correct"]}"]')
-                )
                 # Select an explicitly wrong option by stable answer identity.
                 pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-option:not([data-answer="{quiz_meta["correct"]}"])').first.click()
                 feedback = pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-feedback')
