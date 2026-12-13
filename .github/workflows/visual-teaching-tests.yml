@@ -26,4 +26,6 @@ jobs:
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Build the visual teaching demo
         working-directory: Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision
-        run: python examples/visual_teaching_demo/build_boards.py
+        run: |
+          python examples/visual_teaching_demo/build_boards.py
+          python -c "from pathlib import Path; h=Path('examples/visual_teaching_demo/boards.html').read_text(); assert h.count('quiz-card') == 6, f'Expected six section quizzes, got {h.count(\"quiz-card\")}'; assert all(f'data-scene-id=\"s{i}\"' in h for i in range(6)); print('Demo integration: six section-end quizzes rendered.')"
