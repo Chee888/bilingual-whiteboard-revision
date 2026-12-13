@@ -255,3 +255,13 @@ The player includes a small set of concept-led HTML components. Use them as teac
 For new lessons, use one timestamped caption field:
 `{"start": 8.25, "end": 10.60, "text": "The factory electricity supports production."}`
 The `text` value is the exact spoken phrase, including any English technical terms embedded in Mandarin narration. It is displayed as one large primary subtitle line (wrapping to at most two lines). Do not add a translated duplicate beneath it. Existing `en`/`zh` projects remain backward-compatible.
+
+
+## 9. Fullscreen behaviour and embedded viewers
+
+- The player requests fullscreen on the document root and supports standard and WebKit-prefixed Fullscreen APIs.
+- After every fullscreen / viewport / orientation change, re-run `fit()` so the fixed-ratio slide scales to the available screen without cropping.
+- If the HTML is embedded in an iframe, the **host page** must grant fullscreen permission. Use:
+  `<iframe src="whiteboard_landscape.html" allow="fullscreen" allowfullscreen></iframe>`
+- A child HTML file cannot override a parent iframe's sandbox or permission policy. If the host preview does not grant fullscreen, show the built-in notice explaining that the learner should open the standalone HTML in a browser tab or use the browser's F11 fullscreen command.
+- Do not claim true device/browser fullscreen when the host viewer only allows the player to fill its own embedded box.
