@@ -8,8 +8,9 @@ description: Build self-contained teacher-whiteboard revision animations (offlin
 Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms get **underlined & swiped with an animated highlighter pen**, every board fills **top-to-bottom with no dead lower space**, English leads visually and verbally with Chinese immediately after, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
 
 ## Read These References Before Building
-1. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline / highlighter spec, and player chrome. Do not invent a different visual style.
-2. **`references/authoring-and-sync.md`** — **Mandatory pacing & sync spec**: QUICK-mode weight budgets (`4.73 units/s`), one-topic-per-board & orientation height budgets, AV-order + nested-annotation anchoring laws, bilingual phrasing, TTS chunking & filter-safe wording, and native-sample-rate / `preservesPitch` rules.
+1. **`references/visual-teaching-methodology.md`** — **Mandatory teaching design spec**: concept simplification, English-first academic screens, concept-to-visual selection, speech-aligned subtitles, active-recall checkpoints, and source fidelity.
+2. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline / highlighter spec, and player chrome. Do not invent a different visual style.
+3. **`references/authoring-and-sync.md`** — **Mandatory pacing & sync spec**: QUICK-mode weight budgets (`4.73 units/s`), one-topic-per-board & orientation height budgets, AV-order + nested-annotation anchoring laws, bilingual phrasing, TTS chunking & filter-safe wording, and native-sample-rate / `preservesPitch` rules.
 
 ---
 
@@ -206,3 +207,35 @@ Must end with **`QA PASSED ✅`**:
 - `scripts/qa_player.py` — orientation-aware headless Chromium QA (fill, overflow, overlap, text spill, font floor, gap floor, dark-header luminance, audio/pitch/drift) + exact-stage screenshots.
 - `examples/quick_demo/` — working 3-board **portrait** QUICK-mode reference (real audio, red circles/underlines/highlighter, passes full QA).
 - `examples/landscape_demo/` — working 3-board **landscape 16:9** reference of the same content (passes full QA).
+
+
+---
+
+## Intelligent Visual Learning Upgrade (v2)
+
+**Primary goal: help learners understand a new concept quickly, revise it efficiently, and recall the correct English academic wording in examinations.** Do not optimize for animation quantity or text density.
+
+Before authoring any board, follow `references/visual-teaching-methodology.md`. This is mandatory and takes priority over decorative board patterns.
+
+### Teaching rules
+1. **Concept before content volume**: identify the core idea, why it matters, its essential parts/relationship, one practical situation, and the exam takeaway. Explain in the simplest accurate way.
+2. **English-first screen**: all academic titles, definitions, labels, formulae, and quiz options use English. Add concise Chinese glosses in parentheses after selected key terms, e.g. `Manufacturing Overhead（制造间接费用）`. Avoid duplicating every sentence in Chinese.
+3. **FULL mode overview**: begin with an overall mind map, then teach each branch in a separate coherent section. Return to the map during the final recap.
+4. **Visual intelligence**: choose a visual based on the concept (illustrated scene, process flow, decision tree, chart, timeline, formula diagram, hierarchy, or comparison). Do not force every scene into cards or mind maps.
+5. **Practical grounding**: when a concept is abstract, show a simple business situation first, then map visible objects/actions to the correct academic terminology. Label invented figures as illustrative.
+6. **Section checkpoints**: add an interactive A–D question after each major section when supported by the player. Shuffle options per attempt while preserving answer correctness; reveal an explanation after selection. If interaction is not implemented, use an honest pause-and-think card, not fake controls.
+7. **Uncluttered boards**: one learning objective and one dominant visual focus per board. Remove repeated text, unnecessary jargon, and decorative motion that competes with the concept.
+
+### Subtitle and player requirements
+- Subtitles must reproduce the narration exactly in the selected language and appear in sync with the actual speech.
+- Use word/phrase-level timestamps from TTS or forced alignment against the final audio. Do not rely on uniform character-weight timing for subtitle display.
+- Break captions at natural phrase boundaries. Keep technical terms intact and use a configurable per-line character limit; normally one short phrase across no more than two lines.
+- Increase subtitle type responsively and allocate a dedicated safe area that never covers the title, key diagram, formula, active annotation, or controls.
+- Fullscreen must use the browser Fullscreen API on the largest appropriate player container, then recalculate the stage scale on `fullscreenchange`, resize, and orientation changes. If embedded in an iframe, document and handle the host's fullscreen permission requirement; do not claim CSS can bypass browser or iframe restrictions.
+- Preserve playback position, audio continuity, subtitle state, and scene state when entering or leaving fullscreen.
+
+### Source and exam fidelity
+- Source material remains authoritative. Distinguish source facts, clarifications, and illustrative examples.
+- Never invent syllabus rules, statutory percentages, formulae, or official values.
+- Keep exact English exam terminology visible even when the narration explains it in Chinese.
+- End each section with a concise exam-focused takeaway.
