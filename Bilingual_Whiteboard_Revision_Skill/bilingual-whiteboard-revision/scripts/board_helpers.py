@@ -178,8 +178,8 @@ def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
         f'<div class="quiz-options">{"".join(option_html)}</div>'
         f'<div class="quiz-feedback" aria-live="polite"></div>'
         f'<div class="quiz-actions">'
-        f'<button type="button" class="quiz-retry">Try again ↻</button>'
-        f'<button type="button" class="quiz-continue">Continue →</button>'
+        f'<button type="button" class="quiz-retry">Try again（再试一次） ↻</button>'
+        f'<button type="button" class="quiz-continue">Continue（继续） →</button>'
         f'</div>'
     )
     return bs.el("div", body, sid, anchor, off=off, dur=0.22,
