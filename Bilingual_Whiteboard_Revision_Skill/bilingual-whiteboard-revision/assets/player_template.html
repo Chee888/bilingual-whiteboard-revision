@@ -316,6 +316,8 @@ b, strong { font-weight: 700; }
 #stage.landscape #sub-en { font-size:23px; }
 #stage.landscape #sub-zh { font-size:19px; }
 
+#fsNotice { position:fixed; z-index:1000; left:50%; bottom:18px; transform:translate(-50%,12px); width:max-content; max-width:calc(100vw - 28px); padding:11px 16px; border-radius:10px; background:rgba(20,24,31,.96); color:#FFF; font-size:14px; line-height:1.4; text-align:center; box-shadow:0 8px 28px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; }
+#fsNotice.show { opacity:1; transform:translate(-50%,0); }
 #chapters { position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:58px; height:30px; display:flex; gap:5px; z-index:12; }
 .chip { flex:1; min-width:0; border:1.4px solid #CBD5E1; background:rgba(255,255,255,.94); color:#475569; font-size:11.5px; font-weight:800;
   padding:0 4px; border-radius:999px; cursor:pointer; font-family:inherit; transition:all .15s; white-space:nowrap; overflow:hidden; }
@@ -469,6 +471,7 @@ b, strong { font-weight: 700; }
     </div>
   </div>
 </div>
+<div id="fsNotice" role="status" aria-live="polite"></div>
 <audio id="voice" preload="auto" src="data:audio/mpeg;base64,{{VOICE_B64}}"></audio>
 <audio id="bgm" preload="auto" src="data:audio/mpeg;base64,{{BGM_B64}}"></audio>
 <script>
@@ -492,6 +495,8 @@ const speedBtn = document.getElementById('speedBtn');
 const bgmBtn = document.getElementById('bgmBtn');
 const ccBtn = document.getElementById('ccBtn');
 const fsBtn = document.getElementById('fsBtn');
+const fsNotice = document.getElementById('fsNotice');
+let fsNoticeTimer = null;
 const overlay = document.getElementById('overlay');
 const marker = document.getElementById('marker');
 const markerBody = document.getElementById('markerBody');
@@ -544,7 +549,6 @@ function fit() {
 window.addEventListener('resize', fit, { passive: true });
 window.addEventListener('orientationchange', () => requestAnimationFrame(fit), { passive: true });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', fit, { passive: true });
-document.addEventListener('fullscreenchange', () => requestAnimationFrame(fit));
 fit();
 
 function fmt(sec) {
@@ -771,22 +775,42 @@ function showEndOverlay() {
   document.getElementById('ovHint').textContent = END_CARD.hint;
   overlay.classList.remove('hidden');
 }
+function showFsNotice(message) {
+  fsNotice.textContent = message;
+  fsNotice.classList.add('show');
+  if (fsNoticeTimer) clearTimeout(fsNoticeTimer);
+  fsNoticeTimer = setTimeout(() => fsNotice.classList.remove('show'), 5200);
+}
 async function toggleFs() {
   try {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen();
-    } else {
-      const target = document.documentElement;
-      if (!target.requestFullscreen) throw new Error('Fullscreen is not supported by this browser.');
-      await target.requestFullscreen({ navigationUI: 'hide' });
+    const active = document.fullscreenElement || document.webkitFullscreenElement;
+    if (active) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      return;
     }
+    const target = document.documentElement;
+    const request = target.requestFullscreen || target.webkitRequestFullscreen;
+    if (!request) {
+      throw new Error('This browser does not support the Fullscreen API.');
+    }
+    const result = request.call(target, { navigationUI: 'hide' });
+    if (result && typeof result.then === 'function') await result;
   } catch (err) {
-    // Embedded players require the host iframe to grant allowfullscreen.
-    console.warn('Fullscreen unavailable. If embedded, enable allowfullscreen on the iframe.', err);
+    console.warn('Fullscreen request failed:', err);
+    showFsNotice('Fullscreen is blocked by the embedded viewer. Open this HTML file directly in Chrome/Edge, press F11, or allow fullscreen on the host iframe (allow="fullscreen" allowfullscreen).');
   } finally {
     requestAnimationFrame(fit);
   }
 }
+document.addEventListener('fullscreenchange', () => {
+  fsBtn.textContent = document.fullscreenElement ? '⤢' : '⛶';
+  requestAnimationFrame(fit);
+});
+document.addEventListener('webkitfullscreenchange', () => {
+  fsBtn.textContent = document.webkitFullscreenElement ? '⤢' : '⛶';
+  requestAnimationFrame(fit);
+});
 
 playBtn.addEventListener('click', togglePlay);
 fsBtn.addEventListener('click', toggleFs);
