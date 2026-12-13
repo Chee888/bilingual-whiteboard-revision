@@ -1,8 +1,8 @@
 [
   {
     "id": "s0",
-    "chip": "Map",
-    "pill": "1 · Mind map",
+    "chip": "Map（导图）",
+    "pill": "1 · Mind map（思维导图）",
     "group": "COST",
     "head_en": "Manufacturing Costs",
     "head_zh": "制造成本的整体结构",
@@ -14,33 +14,33 @@
     "cues": [],
     "quiz": {
       "anchor": "Manufacturing Overhead.",
-      "question": "Which three categories make up manufacturing costs?",
+      "question": "Which three categories make up manufacturing costs?（制造成本由哪三个类别组成？）",
       "options": [
         {
           "id": "a",
-          "text": "Materials, labour and selling costs"
+          "text": "Materials, labour and selling costs（材料、人工和销售成本）"
         },
         {
           "id": "b",
-          "text": "Direct Materials, Direct Labour and Manufacturing Overhead"
+          "text": "Direct Materials, Direct Labour and Manufacturing Overhead（直接材料、直接人工和制造费用）"
         },
         {
           "id": "c",
-          "text": "Factory rent, advertising and tax"
+          "text": "Factory rent, advertising and tax（工厂租金、广告和税项）"
         },
         {
           "id": "d",
-          "text": "Assets, liabilities and equity"
+          "text": "Assets, liabilities and equity（资产、负债和权益）"
         }
       ],
       "correct": "b",
-      "explanation": "Manufacturing costs comprise Direct Materials, Direct Labour and Manufacturing Overhead."
+      "explanation": "Manufacturing costs comprise Direct Materials, Direct Labour and Manufacturing Overhead.（制造成本包括直接材料、直接人工和制造费用。）"
     }
   },
   {
     "id": "s1",
-    "chip": "Scenario",
-    "pill": "2 · Business situation",
+    "chip": "Scenario（情境）",
+    "pill": "2 · Business situation（商业情境）",
     "group": "COST",
     "head_en": "See the Business Situation",
     "head_zh": "先理解实际生产情境",
@@ -52,33 +52,33 @@
     "cues": [],
     "quiz": {
       "anchor": "production area.",
-      "question": "The bakery uses electricity to power the whole production area. How should it be classified?",
+      "question": "The bakery uses electricity to power the whole production area. How should it be classified?（面包店使用电力为整个生产区供电。应如何分类？）",
       "options": [
         {
           "id": "a",
-          "text": "Direct Materials"
+          "text": "Direct Materials（直接材料）"
         },
         {
           "id": "b",
-          "text": "Direct Labour"
+          "text": "Direct Labour（直接人工）"
         },
         {
           "id": "c",
-          "text": "Manufacturing Overhead"
+          "text": "Manufacturing Overhead（制造费用）"
         },
         {
           "id": "d",
-          "text": "Selling and Distribution Expense"
+          "text": "Selling and Distribution Expense（销售与配送费用）"
         }
       ],
       "correct": "c",
-      "explanation": "Factory electricity is an indirect production cost shared across products, so it is Manufacturing Overhead."
+      "explanation": "Factory electricity is an indirect production cost shared across products, so it is Manufacturing Overhead.（工厂电力属于间接生产成本，由多个产品共同承担，因此归类为制造费用。）"
     }
   },
   {
     "id": "s2",
-    "chip": "Process",
-    "pill": "3 · Process flow",
+    "chip": "Process（流程）",
+    "pill": "3 · Process flow（步骤流程）",
     "group": "COST",
     "head_en": "Classify Production Costs",
     "head_zh": "成本分类的步骤",
@@ -90,33 +90,33 @@
     "cues": [],
     "quiz": {
       "anchor": "direct and indirect costs.",
-      "question": "What should you do first when classifying production costs?",
+      "question": "What should you do first when classifying production costs?（对生产成本进行分类时，第一步应该做什么？）",
       "options": [
         {
           "id": "a",
-          "text": "Identify the production costs"
+          "text": "Identify the production costs（识别生产成本）"
         },
         {
           "id": "b",
-          "text": "Calculate selling price"
+          "text": "Calculate selling price（计算售价）"
         },
         {
           "id": "c",
-          "text": "Prepare the income statement"
+          "text": "Prepare the income statement（编制损益表）"
         },
         {
           "id": "d",
-          "text": "Allocate all costs equally"
+          "text": "Allocate all costs equally（将所有成本平均分配）"
         }
       ],
       "correct": "a",
-      "explanation": "Start by identifying the production costs before deciding whether each is direct or indirect."
+      "explanation": "Start by identifying the production costs before deciding whether each is direct or indirect.（先识别生产成本，然后判断每项成本属于直接成本还是间接成本。）"
     }
   },
   {
     "id": "s3",
-    "chip": "Decision",
-    "pill": "4 · Decision tree",
+    "chip": "Decision（判断）",
+    "pill": "4 · Decision tree（决策树）",
     "group": "COST",
     "head_en": "Direct or Indirect?",
     "head_zh": "判断成本是否可以直接追踪",
@@ -128,33 +128,33 @@
     "cues": [],
     "quiz": {
       "anchor": "indirect cost.",
-      "question": "A cost can be traced directly and economically to one product. What is it?",
+      "question": "A cost can be traced directly and economically to one product. What is it?（某项成本能够直接且经济地追溯至单一产品。它属于什么成本？）",
       "options": [
         {
           "id": "a",
-          "text": "An indirect cost"
+          "text": "An indirect cost（间接成本）"
         },
         {
           "id": "b",
-          "text": "A period cost"
+          "text": "A period cost（期间成本）"
         },
         {
           "id": "c",
-          "text": "A fixed cost in every case"
+          "text": "A fixed cost in every case（任何情况下都是固定成本）"
         },
         {
           "id": "d",
-          "text": "A direct cost"
+          "text": "A direct cost（直接成本）"
         }
       ],
       "correct": "d",
-      "explanation": "A cost that can be traced directly and economically to one product is classified as a direct cost."
+      "explanation": "A cost that can be traced directly and economically to one product is classified as a direct cost.（能够直接且经济地追溯至单一产品的成本，归类为直接成本。）"
     }
   },
   {
     "id": "s4",
-    "chip": "Compare",
-    "pill": "5 · Comparison",
+    "chip": "Compare（比较）",
+    "pill": "5 · Comparison（对比表）",
     "group": "COST",
     "head_en": "Direct vs Indirect Costs",
     "head_zh": "直接成本与间接成本的区别",
@@ -166,33 +166,33 @@
     "cues": [],
     "quiz": {
       "anchor": "shared across products.",
-      "question": "Which example is normally an indirect production cost?",
+      "question": "Which example is normally an indirect production cost?（以下哪项通常属于间接生产成本？）",
       "options": [
         {
           "id": "a",
-          "text": "Flour used in a specific loaf"
+          "text": "Flour used in a specific loaf（特定面包使用的面粉）"
         },
         {
           "id": "b",
-          "text": "Factory electricity shared across products"
+          "text": "Factory electricity shared across products（由多个产品共同承担的工厂电力）"
         },
         {
           "id": "c",
-          "text": "A material uniquely traceable to one unit"
+          "text": "A material uniquely traceable to one unit（可追溯至单一产品的材料）"
         },
         {
           "id": "d",
-          "text": "Direct labour on one product"
+          "text": "Direct labour on one product（专属于某产品的直接人工）"
         }
       ],
       "correct": "b",
-      "explanation": "Factory electricity supports production generally and is not economically traced to one product."
+      "explanation": "Factory electricity supports production generally and is not economically traced to one product.（工厂电力通常支持整体生产，无法经济地追溯至单一产品，因此属于间接生产成本。）"
     }
   },
   {
     "id": "s5",
-    "chip": "Bars",
-    "pill": "6 · Proportion",
+    "chip": "Bars（比例）",
+    "pill": "6 · Proportion（比例图）",
     "group": "COST",
     "head_en": "Illustrative Cost Composition",
     "head_zh": "示例成本比例（非真实行业数据）",
@@ -204,27 +204,27 @@
     "cues": [],
     "quiz": {
       "anchor": "total manufacturing cost.",
-      "question": "Using the illustrative figures, what percentage is Manufacturing Overhead?",
+      "question": "Using the illustrative figures, what percentage is Manufacturing Overhead?（根据示例数字，制造费用占制造总成本的百分比是多少？）",
       "options": [
         {
           "id": "a",
-          "text": "40%"
+          "text": "40%（40%）"
         },
         {
           "id": "b",
-          "text": "20%"
+          "text": "20%（20%）"
         },
         {
           "id": "c",
-          "text": "30%"
+          "text": "30%（30%）"
         },
         {
           "id": "d",
-          "text": "50%"
+          "text": "50%（50%）"
         }
       ],
       "correct": "c",
-      "explanation": "The example assigns 30% to Manufacturing Overhead. These figures are illustrative, not industry data."
+      "explanation": "The example assigns 30% to Manufacturing Overhead. These figures are illustrative, not industry data.（示例中制造费用占30%。这些数字仅用于说明，并非行业实际数据。）"
     }
   }
 ]
