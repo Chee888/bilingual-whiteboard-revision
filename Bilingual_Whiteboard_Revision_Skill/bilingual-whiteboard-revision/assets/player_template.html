@@ -514,7 +514,7 @@ let started = false;
 let manualMode = false;
 let manualT = 0;
 let curSceneIdx = -1;
-let curCueIdx = -1;
+let curCueIdx = -999;
 let animItems = [];
 let isScrubbing = false;
 const RATES = [1, 1.1, 1.25, 1.5];
@@ -582,7 +582,7 @@ function cacheScene(idx) {
     rect: null,
     pathLen: typeof el.getTotalLength === 'function' ? el.getTotalLength() : 0
   }));
-  curCueIdx = -1;
+  curCueIdx = -999;
 }
 
 function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
