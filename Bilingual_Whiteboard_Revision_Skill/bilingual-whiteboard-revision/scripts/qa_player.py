@@ -248,6 +248,7 @@ def main():
                 if (!sc) return null;
                 const card = document.querySelector('.quiz-card[data-scene-id="' + sc.id + '"]');
                 if (!card) return { id: sc.id, missing: true };
+                pauseAll();
                 shuffleQuiz(card);
                 const target = Math.max(sc.voice_start, sc.end - 0.35);
                 seekTo(target, false);
