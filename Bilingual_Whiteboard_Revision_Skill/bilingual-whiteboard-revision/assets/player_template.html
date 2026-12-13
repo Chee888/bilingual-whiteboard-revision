@@ -286,6 +286,24 @@ b, strong { font-weight: 700; }
 .final-stamp { text-align:center; padding:var(--pad-card); border:2.6px solid var(--red); border-radius:12px; transform:rotate(-1deg); background:#FFF9F9; }
 .final-stamp .en { font-weight:900; color:var(--red); } .final-stamp .zh { color:#374151; font-weight:700; }
 
+
+/* Interactive section-end knowledge check (four options, randomized per attempt). */
+.quiz-card { background:#FFF; border:2px solid var(--ink); border-radius:14px; padding:var(--pad-card); display:flex; flex-direction:column; gap:var(--gap); }
+.quiz-question { font-size:calc(var(--fs-en) + 2px); font-weight:850; line-height:1.3; color:var(--ink); }
+.quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.quiz-option { display:flex; align-items:flex-start; gap:9px; text-align:left; border:1.5px solid #CBD5E1; border-radius:10px; padding:9px 11px; background:#F8FAFC; color:var(--ink); font:600 var(--fs-sm-en)/1.3 inherit; cursor:pointer; min-width:0; }
+.quiz-option:focus-visible, .quiz-retry:focus-visible { outline:3px solid #1D5BD6; outline-offset:2px; }
+.quiz-letter { flex:none; font-weight:900; color:var(--blue); }
+.quiz-option.correct { border-color:var(--green); background:#EAF8F0; }
+.quiz-option.incorrect { border-color:var(--red); background:#FFF0F0; }
+.quiz-option:disabled { cursor:default; opacity:1; }
+.quiz-feedback { display:none; border-radius:9px; padding:9px 11px; font-size:var(--fs-sm-en); line-height:1.35; background:#F1F5F9; color:var(--ink); }
+.quiz-card.answered .quiz-feedback { display:block; }
+.quiz-feedback.correct { background:#EAF8F0; border-left:4px solid var(--green); }
+.quiz-feedback.incorrect { background:#FFF0F0; border-left:4px solid var(--red); }
+.quiz-retry { display:none; align-self:flex-start; border:1.5px solid var(--ink); border-radius:8px; padding:6px 11px; background:#FFF; color:var(--ink); font:800 var(--fs-sm-en)/1.2 inherit; cursor:pointer; }
+.quiz-card.answered .quiz-retry { display:inline-flex; }
+
 /* ================= 5. Subtitles, Chapter Chips & Transport ================= */
 #subbox { position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:94px; min-height:72px; padding:8px 15px;
   display:flex; flex-direction:column; justify-content:center; gap:3px;
@@ -746,6 +764,53 @@ window.addEventListener('keydown', e => {
   if (e.code === 'KeyF') { e.preventDefault(); toggleFs(); }
   if (e.code === 'ArrowRight') seekTo((manualMode ? manualT : voice.currentTime) + 5, !voice.paused);
   if (e.code === 'ArrowLeft') seekTo((manualMode ? manualT : voice.currentTime) - 5, !voice.paused);
+});
+
+
+/* Accessible active-recall quizzes. Markup contract:
+   .quiz-card[data-correct="option-id"][data-explanation="..."]
+   .quiz-option[data-answer="option-id"] containing .quiz-letter + answer text.
+   Options are shuffled on first render and every retry; correctness follows data-answer. */
+function shuffleQuiz(card) {
+  const list = card.querySelector('.quiz-options');
+  if (!list) return;
+  const options = [...list.querySelectorAll('.quiz-option')];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  const labels = ['A', 'B', 'C', 'D'];
+  options.forEach((option, i) => {
+    const letter = option.querySelector('.quiz-letter');
+    if (letter) letter.textContent = labels[i] + '.';
+    option.disabled = false;
+    option.classList.remove('correct', 'incorrect');
+    option.removeAttribute('aria-pressed');
+  });
+  card.classList.remove('answered');
+  const feedback = card.querySelector('.quiz-feedback');
+  if (feedback) { feedback.textContent = ''; feedback.className = 'quiz-feedback'; }
+}
+document.querySelectorAll('.quiz-card').forEach(shuffleQuiz);
+document.addEventListener('click', event => {
+  const retry = event.target.closest('.quiz-retry');
+  if (retry) { shuffleQuiz(retry.closest('.quiz-card')); return; }
+  const option = event.target.closest('.quiz-option');
+  if (!option || option.disabled) return;
+  const card = option.closest('.quiz-card');
+  if (!card) return;
+  const correct = option.dataset.answer === card.dataset.correct;
+  card.querySelectorAll('.quiz-option').forEach(button => {
+    button.disabled = true;
+    if (button.dataset.answer === card.dataset.correct) button.classList.add('correct');
+    else if (button === option) button.classList.add('incorrect');
+  });
+  const feedback = card.querySelector('.quiz-feedback');
+  if (feedback) {
+    feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') + (card.dataset.explanation || '');
+    feedback.classList.add(correct ? 'correct' : 'incorrect');
+  }
+  card.classList.add('answered');
 });
 
 window.__seek = function(t) {
