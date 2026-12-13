@@ -170,7 +170,7 @@ def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
         f'<button type="button" class="quiz-retry">Try again ↻</button>'
         f'<button type="button" class="quiz-continue">Continue to next section →</button>'
     )
-    return bs.el("div", body, sid, anchor, off=off,
+    return bs.el("div", body, sid, anchor, off=off, dur=0.22,
                  cls=f"quiz-card {cls}".strip(), track=True, extra=extra)
 
 
