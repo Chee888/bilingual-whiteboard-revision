@@ -130,12 +130,16 @@ LAYOUT_JS = """(allowPartial) => {
   const underfilled = (!allowPartial) && fillRatio < 0.82;
   const subEn = document.getElementById('sub-en');
   const subZh = document.getElementById('sub-zh');
+  const chapters = document.getElementById('chapters');
+  const chaptersR = chapters.getBoundingClientRect();
   const subEnMin = isLand ? 21.5 : 18.5;
   const subZhMin = isLand ? 18.5 : 16.5;
   const subFont = { en: parseFloat(getComputedStyle(subEn).fontSize), zh: parseFloat(getComputedStyle(subZh).fontSize) };
   if (subFont.en < subEnMin || subFont.zh < subZhMin) issues.small_font.push({ cls: 'subtitle', fs: subFont, min: { en: subEnMin, zh: subZhMin } });
   const subOverlap = subOn && subR.top < cr.bottom - 1;
   if (subOverlap) issues.overlap.push({ parent: 'subtitle-safe-zone', overlapPx: +((cr.bottom - subR.top) / scale).toFixed(1) });
+  const chapterOverlap = subOn && subR.bottom > chaptersR.top + 1;
+  if (chapterOverlap) issues.overlap.push({ parent: 'subtitle-chapters', overlapPx: +((subR.bottom - chaptersR.top) / scale).toFixed(1) });
   const nonEmpty = Object.values(issues).some(arr => arr.length > 0);
   return { maxB: Math.round(maxB), canvasBot: Math.round(cBot), fill: +(fillRatio * 100).toFixed(1),
            underfilled, headClip, issues, failed: underfilled || headClip || nonEmpty };
