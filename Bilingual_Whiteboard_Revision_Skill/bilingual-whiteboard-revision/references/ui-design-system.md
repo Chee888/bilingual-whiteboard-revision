@@ -228,3 +228,24 @@ Use image generation or a user-supplied illustration only when it clarifies the 
 
 ### English-first screen content rule (v2)
 The visible teaching board is optimized for English-medium examinations. Write the academic content in English first: definitions, rules, labels, formulas, examples, and answer options. Add only concise Chinese glosses in parentheses after difficult or important terminology. Do not place a full Chinese translation under every English sentence. Chinese narration may provide the conceptual explanation, but the board should remain visually English-dominant.
+
+
+## 8. Semantic Visual Components (v2)
+
+The player includes a small set of concept-led HTML components. Use them as teaching structures, not as decoration.
+
+- `.visual-map`: central concept with grouped branch nodes.
+- `.visual-scenario`: setting, actors/objects, and outcome.
+- `.visual-flow`: ordered stages with directional arrows.
+- `.visual-decision`: one condition and clearly separated YES / NO outcomes.
+- `.visual-compare`: matched two-column comparison with consistent row alignment.
+- `.visual-bars`: labeled percentage bars with values and source/illustrative provenance stated in the board text.
+
+**Layout rules**
+- Default to one dominant semantic visual per board. A small definition or takeaway may accompany it, but avoid stacking multiple complex diagrams.
+- Keep labels concise and English-first; add Chinese in parentheses only for selected technical terms.
+- Use no more than 3–5 branches, 3–4 process steps, or 3 comparison rows in a typical portrait board. Split dense material rather than shrinking text.
+- Decision branches must be mutually exclusive and labeled YES / NO. Do not use color as the only distinction.
+- Percentage bars must show exact values as text as well as bar length. Clearly mark invented values as **Illustrative**.
+- Business scenarios should show only the actors and objects needed to explain the concept. Use meaningful icons sparingly; use a relevant illustration when the physical setting materially improves understanding.
+- Diagrams remain editable HTML. Do not rasterize precise labels, formulas, arrows, or numeric values into generated images.
