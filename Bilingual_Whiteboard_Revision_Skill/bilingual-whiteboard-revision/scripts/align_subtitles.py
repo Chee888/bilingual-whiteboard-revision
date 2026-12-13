@@ -156,17 +156,15 @@ def _align_part(whisperx, model, metadata, audio, transcript: str, device: str,
             for segment in (result.get("segments") or [])
             for word in (segment.get("words") or [])
         ]
+    duration = len(audio) / 16000.0
+    # If even one spoken token lacks timing, show the exact TTS part as one
+    # conservative caption. Never silently drop words or invent their timings.
+    if not words or any(w.get("start") is None or w.get("end") is None for w in words):
+        return [{"start": 0.0, "end": duration, "text": transcript, "_fallback": True}]
     cues = group_aligned_words(words, max_chars=max_chars, max_duration=max_duration,
                                 protected_terms=protected_terms)
     if not cues:
-        # Conservative fallback: retain the exact full phrase rather than fabricate
-        # word timings when the aligner cannot confidently locate any words.
-        segs = result.get("segments") or []
-        for seg in segs:
-            text = str(seg.get("text", "")).strip()
-            start, end = seg.get("start"), seg.get("end")
-            if text and start is not None and end is not None and float(end) > float(start):
-                cues.append({"start": round(float(start), 3), "end": round(float(end), 3), "text": text})
+        return [{"start": 0.0, "end": duration, "text": transcript, "_fallback": True}]
     return cues
 
 
@@ -232,6 +230,8 @@ def align_project(project: str, language: str = "zh", device: str = "cpu",
                 protected_terms=protected_terms
             )
             for cue in aligned:
+                if cue.get("_fallback"):
+                    report["fallback_scenes"].append(sid)
                 cue_start = cursor + cue["start"]
                 cue_end = cursor + cue["end"]
                 if cue_end <= cue_start or cue_start >= float(tl["dur"]):
@@ -241,8 +241,6 @@ def align_project(project: str, language: str = "zh", device: str = "cpu",
                     "end": round(min(float(tl["dur"]), cue_end), 3),
                     "text": cue["text"],
                 })
-            if not aligned:
-                report["fallback_scenes"].append(sid)
             cursor += duration + (part_gap if part_index < len(parts) - 1 else 0.0)
 
         cues.sort(key=lambda x: x["start"])
