@@ -937,6 +937,7 @@ document.addEventListener('click', event => {
   const correct = option.dataset.answer === card.dataset.correct;
   card.querySelectorAll('.quiz-option').forEach(button => {
     button.disabled = true;
+    button.setAttribute('aria-pressed', String(button === option));
     if (button.dataset.answer === card.dataset.correct) button.classList.add('correct');
     else if (button === option) button.classList.add('incorrect');
   });
