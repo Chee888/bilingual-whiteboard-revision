@@ -14,14 +14,16 @@ Before writing narration or designing a board, identify:
 
 Use the **minimum explanation that creates correct understanding**. Remove repeated definitions, decorative facts, unnecessary background, and jargon that does not help the learner. Introduce technical language only after its plain-language meaning is clear. Never oversimplify in a way that changes the academic meaning.
 
-## 2. English-first academic screen language
+## 2. English-first academic screen + Mandarin-led voice-over
 
 The screen is designed for English-medium examinations:
 - Titles, definitions, labels, formulae, answer choices, and exam keywords are in **English**.
 - Add a short Chinese gloss in parentheses after selected difficult/key terms, e.g. **Manufacturing Overhead（制造间接费用）**.
 - Do not duplicate every English sentence with a full Chinese translation. Chinese is a concise comprehension aid, not a second competing paragraph.
 - Preserve source terminology and exact technical distinctions.
-- Narration may use natural Mandarin explanations while clearly pronouncing important English terminology.
+- **Narration must be primarily natural Mandarin Chinese.** Explain concepts, definitions, processes, calculations and examples in Chinese, while naturally inserting and clearly pronouncing important English accounting or subject terminology exactly as written in the source.
+- Do not narrate a complete English paragraph and then repeat it in Chinese. Do not alternate between long English and Chinese passages. Chinese is the main spoken language; English is retained for key technical terms and examination keywords.
+- **Never mention the PDF, source document, uploaded file, lecture notes or reference materials in narration or subtitles.** Do not say “according to the PDF”, “based on the provided document”, “in these notes”, or similar. Teach directly as a lecturer; source material is for accuracy only and is not part of the spoken lesson.
 
 ## 3. Start with the big picture in FULL mode
 
