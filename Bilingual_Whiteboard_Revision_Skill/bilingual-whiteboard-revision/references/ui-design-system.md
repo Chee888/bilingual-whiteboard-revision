@@ -102,14 +102,14 @@ font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJ
 ---
 
 ### Consistent data-identity colors (question → working → answer)
-Assign each independent given/scenario a different `.datum-blue`, `.datum-purple`, `.datum-green`, `.datum-red` or `.datum-orange`. Apply the same class to every recurrence across all related pages, including formula terms and relevant answer components. Keep a labeled legend or repeat labels; color alone must not convey meaning. Example: `<span class="datum-blue">Price 100</span> − <span class="datum-purple">Cost 60</span> = <b>Profit 40</b>`. Combined derived results should be neutral bold or have a new, labeled identity rather than inherit just one input’s color. Highlight terms in every card with `bs.hl`; identity color and the highlighter can coexist. On dark headers use white/underline and readable labels. Manually audit each card and each repeated input, since semantic completeness is not automatically detectable.
+Assign each independent given/scenario a different `.datum-blue`, `.datum-purple`, `.datum-green`, `.datum-red` or `.datum-orange`. Apply the same class to every recurrence across all related pages, including formula terms and relevant answer components. Keep a labeled legend or repeat labels; color alone must not convey meaning. Example: `<span class="datum-blue">Price 100</span> − <span class="datum-purple">Cost 60</span> = <b>Profit 40</b>`. Combined derived results should be neutral bold or have a new, labeled identity rather than inherit just one input’s color. Use `bs.hl` for selective font-level emphasis (bold, restrained text colour and underline); never paint a background. Identity colour and font emphasis can coexist. On dark headers use white/underline and readable labels. Manually audit each card and each repeated input, since semantic completeness is not automatically detectable.
 
 ### Continuous pen-stroke quality gate
 Circle and underline must each use one continuous SVG subpath (one `M`); circle closes with `Z`. Use round caps and joins, sufficient unclipped SVG space, a single moving dash while drawing and `stroke-dasharray: none` when complete. No broken segments or discontinuous multi-subpath title marks. Visually inspect animation start, middle, completion, seek and replay at both orientations; verify neither SVG nor parent clips the ink. Do not claim frame-perfect motion on slow devices.
 
-## 5. Teacher Pen Annotation System — Red Circles, Underlines & Highlight Pen ⭐
+## 5. Teacher Pen Annotation System — Red Circles, Underlines & Font Emphasis
 
-These reproduce the live teacher emphasis from the v1/v2 boards. Every annotation is an **inline `.anim` element anchored to a verbatim phrase in `tts`**, so the pen circles/underlines/highlights **at the exact moment the narrator says that number or term**.
+These reproduce the live teacher emphasis from the v1/v2 boards. Every annotation is an **inline `.anim` element anchored to a verbatim phrase in `tts`**. Circles and underlines are drawn with the red pen; `bs.hl` reveals emphasized text at the exact moment the narrator says the term, without a marker or background fill.
 
 ### A. `bs.circle(sid, phrase, text, off=-0.10, dur=0.60, color="#D6353B", w=2.6)` — Red-pen freehand circle
 - Draws a **continuous closed slightly irregular hand loop** (overlapping start stroke) around inline content; the **red marker pen follows the loop in real time** (`getPointAtLength`). `vector-effect="non-scaling-stroke"` keeps stroke width uniform on short numbers and long terms.
@@ -121,11 +121,11 @@ These reproduce the live teacher emphasis from the v1/v2 boards. Every annotatio
 - Keep `text` **short (`white-space:nowrap`)** — circle ONE number or a 2–4-word phrase, never a full sentence.
 - Works inside `.en`, `.formula-bar`, `.takeaway`, and numeric `.td.n3` / `.td.n2r` cells.
 
-### B. Animated highlighter — DISABLED by current user preference
-- Do not use `bs.hl`, yellow/amber marker animations, translucent yellow/pink/sky highlight bands, or yellow live-highlight backgrounds. This feature is disabled for current videos.
-- Keep the board clean. Use bold hierarchy, spacing and restrained data colors instead of highlight bands.
-- **Use for (1–2 per board)**: core model/term name (`Interactive Control Systems`, `micro-profit centers`), formula numerator `(Revenue − External Expenses)`, key row label `Life-Cycle Cost Gap`, final recommendation phrase.
-- Static permanent in-sentence highlight `.hl-static` is still available for un-animated mnemonic chains, but prefer `bs.hl` so the highlight appears **when spoken**.
+### B. Synchronized font-level emphasis — ENABLED
+- Use `bs.hl` for important terms and short phrases. It reveals through bold text, restrained colour and selective underline; it never paints a yellow, pink, sky or other background band.
+- Do not create marker swipes, yellow/amber highlight animations or yellow live-block backgrounds.
+- **Use selectively** for core model/term names (`Interactive Control Systems`, `micro-profit centers`), formula numerators, decisive row labels and final recommendations.
+- Keep English exam terminology and its Chinese gloss together inside the emphasized phrase. Prefer `bs.hl` when the emphasis should appear in sync with narration; use `.hl-static` only for non-timed static emphasis.
 
 ### C. `bs.ul(sid, phrase, text, off=-0.15, dur=0.40, color="#D6353B", w=2.5)` — Hand-drawn wavy underline
 - Red (or `#1D5BD6` blue) double-bend marker stroke just below the baseline; marker pen sweeps across as it draws.
@@ -133,8 +133,8 @@ These reproduce the live teacher emphasis from the v1/v2 boards. Every annotatio
 
 ### Annotation placement & sync laws
 1. **Parent-first anchor rule**: a block's own `phrase` anchor must appear in `tts` **at or before** any `bs.hl` / `bs.ul` / `bs.circle` anchors nested inside that block. Nested annotations inside a card must follow spoken order left→right, top→bottom. `validate_all()` enforces this across all nested `data-anchor`s.
-2. **Stagger offsets**: block pops at `off=-0.25`; selective red circle/underline annotations may follow after the text lands. Do not schedule a highlighter swipe.
-3. **No per-card highlighting.** Do not add yellow highlight effects to cards or comparison cells. Use clear bilingual labels, bold key terms, spacing and selective red circles/underlines for important figures or conditions only.
+2. **Stagger offsets**: block pops at `off=-0.25`; selective red circle/underline annotations may follow after the text lands. Do not schedule a marker swipe; `bs.hl` is a timed text-only reveal.
+3. **No blanket per-card emphasis.** Use `bs.hl` only on meaningful terms, never whole cards or paragraphs. Use clear bilingual labels, spacing and selective red circles/underlines for important figures or conditions.
 4. Keep existing board title hand-drawn underline (auto-generated by `bs.scene`) and `.hot-badge` red ellipse on overview cards.
 
 ---
@@ -193,8 +193,8 @@ html = bs.scene(sid, top + table + bottom)
 ## 7. Player Chrome & Motion (Identical Behavior in Both Orientations)
 - **Top progress `#segbar`**: flex width proportional to each group's real duration; blue fill (red for `.hot` groups).
 - **Live block tracking `.live-hl`**: no background fill or coloured side bar. Keep emphasis at text level only; the active term may use bold, restrained font colour and underline. Red pen circles/underlines remain separate annotations.
-- **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), highlighter animation disabled.
-- **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, or **highlighter amber `#EAB308`**; `1.25×` pen scale on landscape; auto-hides when idle.
+- **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), font-level emphasis reveals text without marker or background animation.
+- **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, and no highlighter/amber mode; `1.25×` pen scale on landscape; auto-hides when idle.
 - **Eraser**: `0.30s` sweep across full `STAGE_W` on scene entry.
 - **Audio**: default **1.0x original voice**, `preservesPitch = true` (`moz`/`webkit` too), speeds `1x → 1.1x → 1.25x → 1.5x`, BGM auto-ducked & resynced if drift > 0.08s.
 
