@@ -1,0 +1,26 @@
+name: Visual Teaching Helpers
+
+on:
+  push:
+    branches:
+      - intelligent-visual-learning-v2
+  pull_request:
+    branches:
+      - main
+      - intelligent-visual-learning-v2
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile skill scripts
+        run: python -m compileall -q Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision/scripts
+      - name: Run visual helper unit tests
+        working-directory: Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
