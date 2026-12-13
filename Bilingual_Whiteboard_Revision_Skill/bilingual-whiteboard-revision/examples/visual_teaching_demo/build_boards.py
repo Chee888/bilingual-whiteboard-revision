@@ -38,6 +38,7 @@ boards = [
     )),
     bs.scene("s3", visual_decision(
         bs, "s3", "Can the cost be traced directly and economically",
+        "Can the cost be traced directly and economically to one product?",
         "Direct Cost · Traceable to one product",
         "Indirect Cost · Shared / not economically traceable"
     )),
