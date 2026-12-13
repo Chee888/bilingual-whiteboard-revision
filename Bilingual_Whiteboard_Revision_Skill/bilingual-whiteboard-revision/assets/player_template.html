@@ -73,15 +73,15 @@ b, strong { font-weight: 700; }
 .li-line b { font-weight: 800; }
 .zi { color: #5B6878; font-weight: 500; font-size: var(--fs-sm-zh); }
 
-.hl-static { background: none !important; font-weight: 800; padding: 0 2px; } /* Yellow highlighting disabled by current teaching design. */
+.hl-static { background: none !important; color: var(--red) !important; font-weight: 850; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; padding: 0 2px; } /* Font-level emphasis only. */
 
 /* Legacy highlighter markup remains backward-compatible but is visually disabled. */
 .hl-pen {
   position: relative; font-weight: 800; padding: 0 3px; margin: 0 -1px; border-radius: 3px;
-  background: none !important; background-image: none !important;
+  background: none !important; background-image: none !important; color: var(--red); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 3px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.hl-pen.pink, .hl-pen.sky { background: none !important; background-image: none !important; }
+.hl-pen.pink { color: #A33A72; } .hl-pen.sky { color: #1767A5; }
 
 /* Emphasis applies even to nested bilingual markup, while preserving its semantic color. */
 .hl-pen, .hl-pen *, .ul-wrap, .ul-wrap *, .circ-txt, .circ-txt * { font-weight: 800 !important; }
