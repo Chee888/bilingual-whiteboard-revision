@@ -24,3 +24,6 @@ jobs:
       - name: Run visual helper unit tests
         working-directory: Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Build the visual teaching demo
+        working-directory: Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision
+        run: python examples/visual_teaching_demo/build_boards.py
