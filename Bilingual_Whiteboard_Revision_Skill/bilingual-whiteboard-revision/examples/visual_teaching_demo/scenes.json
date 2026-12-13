@@ -11,7 +11,31 @@
     "parts": [
       "Manufacturing costs include three main categories: Direct Materials, Direct Labour, and Manufacturing Overhead."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "Manufacturing Overhead.",
+      "question": "Which three categories make up manufacturing costs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Materials, labour and selling costs"
+        },
+        {
+          "id": "b",
+          "text": "Direct Materials, Direct Labour and Manufacturing Overhead"
+        },
+        {
+          "id": "c",
+          "text": "Factory rent, advertising and tax"
+        },
+        {
+          "id": "d",
+          "text": "Assets, liabilities and equity"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Manufacturing costs comprise Direct Materials, Direct Labour and Manufacturing Overhead."
+    }
   },
   {
     "id": "s1",
@@ -25,7 +49,31 @@
     "parts": [
       "A bakery produces bread. Flour is used in each loaf, bakers make the bread, and factory electricity powers the production area."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "production area.",
+      "question": "The bakery uses electricity to power the whole production area. How should it be classified?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Direct Materials"
+        },
+        {
+          "id": "b",
+          "text": "Direct Labour"
+        },
+        {
+          "id": "c",
+          "text": "Manufacturing Overhead"
+        },
+        {
+          "id": "d",
+          "text": "Selling and Distribution Expense"
+        }
+      ],
+      "correct": "c",
+      "explanation": "Factory electricity is an indirect production cost shared across products, so it is Manufacturing Overhead."
+    }
   },
   {
     "id": "s2",
@@ -39,7 +87,31 @@
     "parts": [
       "First, identify the production costs. Next, decide whether each cost can be traced directly to a product. Finally, classify direct and indirect costs."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "direct and indirect costs.",
+      "question": "What should you do first when classifying production costs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Identify the production costs"
+        },
+        {
+          "id": "b",
+          "text": "Calculate selling price"
+        },
+        {
+          "id": "c",
+          "text": "Prepare the income statement"
+        },
+        {
+          "id": "d",
+          "text": "Allocate all costs equally"
+        }
+      ],
+      "correct": "a",
+      "explanation": "Start by identifying the production costs before deciding whether each is direct or indirect."
+    }
   },
   {
     "id": "s3",
@@ -53,7 +125,31 @@
     "parts": [
       "Can the cost be traced directly and economically to one product? If yes, classify it as a direct cost. If no, classify it as an indirect cost."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "indirect cost.",
+      "question": "A cost can be traced directly and economically to one product. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An indirect cost"
+        },
+        {
+          "id": "b",
+          "text": "A period cost"
+        },
+        {
+          "id": "c",
+          "text": "A fixed cost in every case"
+        },
+        {
+          "id": "d",
+          "text": "A direct cost"
+        }
+      ],
+      "correct": "d",
+      "explanation": "A cost that can be traced directly and economically to one product is classified as a direct cost."
+    }
   },
   {
     "id": "s4",
@@ -67,7 +163,31 @@
     "parts": [
       "Direct materials can be traced to a product, while factory electricity supports production but is shared across products."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "shared across products.",
+      "question": "Which example is normally an indirect production cost?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Flour used in a specific loaf"
+        },
+        {
+          "id": "b",
+          "text": "Factory electricity shared across products"
+        },
+        {
+          "id": "c",
+          "text": "A material uniquely traceable to one unit"
+        },
+        {
+          "id": "d",
+          "text": "Direct labour on one product"
+        }
+      ],
+      "correct": "b",
+      "explanation": "Factory electricity supports production generally and is not economically traced to one product."
+    }
   },
   {
     "id": "s5",
@@ -81,6 +201,30 @@
     "parts": [
       "Assume these illustrative figures: Direct Materials are 40 percent, Direct Labour is 30 percent, and Manufacturing Overhead is 30 percent of total manufacturing cost."
     ],
-    "cues": []
+    "cues": [],
+    "quiz": {
+      "anchor": "total manufacturing cost.",
+      "question": "Using the illustrative figures, what percentage is Manufacturing Overhead?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40%"
+        },
+        {
+          "id": "b",
+          "text": "20%"
+        },
+        {
+          "id": "c",
+          "text": "30%"
+        },
+        {
+          "id": "d",
+          "text": "50%"
+        }
+      ],
+      "correct": "c",
+      "explanation": "The example assigns 30% to Manufacturing Overhead. These figures are illustrative, not industry data."
+    }
   }
 ]
