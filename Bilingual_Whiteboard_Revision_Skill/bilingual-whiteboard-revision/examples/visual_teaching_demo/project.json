@@ -1,0 +1,29 @@
+{
+  "title": "Intelligent Visual Teaching Demo",
+  "course_code": "DEMO",
+  "course_sub": "Concept-driven visuals",
+  "voice_tag": "Demo voice",
+  "mode": "full",
+  "groups": [
+    {
+      "id": "COST",
+      "hot": false
+    }
+  ],
+  "overlay": {
+    "tag": "VISUAL TEACHING DEMO",
+    "title": "One concept, one suitable visual",
+    "features": [
+      "Mind map · Scenario · Process flow",
+      "Decision tree · Comparison · Percentage bars",
+      "English-first academic labels"
+    ],
+    "hint": "Build with the skill's normal audio and player pipeline."
+  },
+  "end_card": {
+    "tag": "DEMO COMPLETE",
+    "title": "Choose the visual that explains the concept",
+    "sub": "Use only the visual structures that improve understanding."
+  },
+  "orientation": "landscape"
+}
