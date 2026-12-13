@@ -69,7 +69,12 @@ def main():
             if isinstance(cue, dict) and "start" in cue:
                 start = float(cue["start"])
                 end = float(cue["end"]) if cue.get("end") is not None else None
-                en, zh = cue.get("en", ""), cue.get("zh", "")
+                # v2 preferred field: "text" is the verbatim spoken caption.
+                # Legacy "en"/"zh" pairs remain supported for existing projects.
+                if "text" in cue:
+                    en, zh = cue.get("text", ""), ""
+                else:
+                    en, zh = cue.get("en", ""), cue.get("zh", "")
                 if start < 0 or start >= float(tl["dur"]):
                     raise ValueError(f"Subtitle start outside scene duration in {sid}: {cue}")
                 if end is not None and (end <= start or end > float(tl["dur"]) + 0.05):
