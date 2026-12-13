@@ -98,7 +98,7 @@ def main():
     for sc in scenes:
         if sc.get("quiz"):
             marker = f'data-scene-id="{html.escape(sc["id"], quote=True)}"'
-            if marker not in boards_html or 'class="quiz-card' not in boards_html:
+            if marker not in boards_html or "quiz-card" not in boards_html:
                 raise ValueError(f"Scene {sc['id']} defines a quiz but its board has no visual_quiz() card.")
     # Derive top progress groups in first-appearance order
     meta_groups = {g["id"]: g for g in meta.get("groups", [])}
