@@ -395,13 +395,13 @@ b, strong { font-weight: 700; }
   border-top:3px solid var(--blue); border-radius:9px; background:#F8FAFC; text-align:center; }
 .vm-title { font-weight:850; line-height:1.25; }
 .vm-detail, .vf-detail, .vs-detail { color:#526174; font-size:var(--fs-sm-en); line-height:1.3; margin-top:4px; }
-.vf-track { display:flex; align-items:stretch; justify-content:center; gap:5px; }
+.vf-track { display:flex; align-items:stretch; justify-content:center; gap:20px; }
 .vf-step { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:10px 6px; border:1.5px solid #C9D8F3; border-radius:10px; background:#F1F6FF; }
+  position:relative; text-align:center; padding:10px 6px; border:1.5px solid #C9D8F3; border-radius:10px; background:#F1F6FF; }
 .vf-num { width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background:var(--blue); color:#FFF; font-size:13px; font-weight:900; margin-bottom:5px; }
 .vf-title { font-weight:850; line-height:1.25; }
-.vf-arrow { flex:none; align-self:center; color:var(--red); font-weight:900; font-size:20px; }
+.vf-arrow { position:absolute; right:-17px; top:50%; transform:translateY(-50%); color:var(--red); font-weight:900; font-size:20px; z-index:2; }
 .vd-question { text-align:center; padding:10px 12px; border:2px solid var(--ink); border-radius:10px;
   background:#F8FAFC; font-weight:900; }
 .vd-branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
@@ -435,8 +435,8 @@ b, strong { font-weight: 700; }
 #stage.landscape .vf-title { font-size:calc(var(--fs-en) + 1px); }
 #stage.landscape .vs-actors { grid-template-columns:repeat(4,minmax(0,1fr)); }
 @media (max-width:420px) {
-  .vf-track { flex-direction:column; }
-  .vf-arrow { transform:rotate(90deg); }
+  .vf-track { flex-direction:column; gap:18px; }
+  .vf-step .vf-arrow { right:auto; top:auto; bottom:-18px; left:50%; transform:translateX(-50%) rotate(90deg); }
   .vm-branches { gap:6px; }
   .vd-branches, .vc-grid { gap:6px; }
 }
