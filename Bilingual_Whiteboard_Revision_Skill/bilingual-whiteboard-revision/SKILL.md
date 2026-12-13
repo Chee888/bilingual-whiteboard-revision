@@ -242,7 +242,8 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 7. **Uncluttered boards**: one learning objective and one dominant visual focus per board. Remove repeated text, unnecessary jargon, and decorative motion that competes with the concept.
 
 ### Subtitle and player requirements
-- Subtitles must reproduce the narration exactly in the selected language and appear in sync with the actual speech.
+- Subtitles must reproduce the narration exactly, including any English technical terms spoken within Mandarin explanation. The board remains English-first; subtitles follow the actual voice.
+- For new projects, use timestamped cues with `start`, `end`, and `text` (verbatim spoken phrase). Do not place a translated duplicate under exact-speech captions. Existing `en`/`zh` cue pairs remain backward-compatible.
 - Use word/phrase-level timestamps from TTS or forced alignment against the final audio. Do not rely on uniform character-weight timing for subtitle display.
 - Break captions at natural phrase boundaries. Keep technical terms intact and use a configurable per-line character limit; normally one short phrase across no more than two lines.
 - Increase subtitle type responsively and allocate a dedicated safe area that never covers the title, key diagram, formula, active annotation, or controls.
