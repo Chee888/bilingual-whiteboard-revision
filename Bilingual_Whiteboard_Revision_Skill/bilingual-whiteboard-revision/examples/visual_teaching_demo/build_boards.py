@@ -26,7 +26,7 @@ boards = [
             {"title": "Direct Labour", "detail": "Labour directly making the product"},
             {"title": "Manufacturing Overhead", "detail": "Indirect production costs"}
         ]
-    ) + quiz_card("s0"),
+    ) + quiz_card("s0")),
     bs.scene("s1", visual_scenario(
         bs, "s1", "A bakery produces bread",
         "Bakery · Production floor",
@@ -36,7 +36,7 @@ boards = [
             {"icon": "⚡", "name": "Electricity", "role": "Powers the production area"}
         ],
         "Map each visible item to its cost category."
-    ) + quiz_card("s1"),
+    ) + quiz_card("s1")),
     bs.scene("s2", visual_flow(
         bs, "s2", "First, identify the production costs",
         [
@@ -44,13 +44,13 @@ boards = [
             {"title": "Trace", "detail": "Can it be linked to one product?"},
             {"title": "Classify", "detail": "Direct or indirect"}
         ]
-    ) + quiz_card("s2"),
+    ) + quiz_card("s2")),
     bs.scene("s3", visual_decision(
         bs, "s3", "Can the cost be traced directly and economically",
         "Can the cost be traced directly and economically to one product?",
         "Direct Cost · Traceable to one product",
         "Indirect Cost · Shared / not economically traceable"
-    ) + quiz_card("s3"),
+    ) + quiz_card("s3")),
     bs.scene("s4", visual_compare(
         bs, "s4", "Direct materials can be traced to a product",
         "Direct Materials", "Factory Electricity",
@@ -59,7 +59,7 @@ boards = [
             {"left": "Example: flour in a loaf", "right": "Example: factory power"},
             {"left": "Direct cost", "right": "Indirect cost"}
         ]
-    ) + quiz_card("s4"),
+    ) + quiz_card("s4")),
     bs.scene("s5", visual_bars(
         bs, "s5", "Assume these illustrative figures",
         "Illustrative share of total manufacturing cost",
@@ -68,7 +68,7 @@ boards = [
             {"label": "Direct Labour", "value": 30, "color": "green"},
             {"label": "Manufacturing Overhead", "value": 30, "color": "orange"}
         ]
-    ) + quiz_card("s5")
+    ) + quiz_card("s5"))
 ]
 
 html = "".join(boards)
