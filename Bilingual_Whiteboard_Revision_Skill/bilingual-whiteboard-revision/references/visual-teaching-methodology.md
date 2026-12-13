@@ -1,0 +1,136 @@
+# Intelligent Visual Teaching Methodology
+
+This reference defines the teaching decisions that make a lesson understandable, not merely attractive. The primary outcome is **rapid comprehension, durable recall, and exam readiness**.
+
+## 1. Teaching objective: simplify the concept first
+
+Before writing narration or designing a board, identify:
+- The one-sentence core concept: what it is, in plain language.
+- Why it exists / what problem it solves.
+- The essential components, relationship, or rule.
+- One concrete situation that makes the concept visible.
+- The exam wording, terminology, formula, or distinction the learner must retain.
+- The most likely misconception or exam trap.
+
+Use the **minimum explanation that creates correct understanding**. Remove repeated definitions, decorative facts, unnecessary background, and jargon that does not help the learner. Introduce technical language only after its plain-language meaning is clear. Never oversimplify in a way that changes the academic meaning.
+
+## 2. English-first academic screen language
+
+The screen is designed for English-medium examinations:
+- Titles, definitions, labels, formulae, answer choices, and exam keywords are in **English**.
+- Add a short Chinese gloss in parentheses after selected difficult/key terms, e.g. **Manufacturing Overhead（制造间接费用）**.
+- Do not duplicate every English sentence with a full Chinese translation. Chinese is a concise comprehension aid, not a second competing paragraph.
+- Preserve source terminology and exact technical distinctions.
+- Narration may use natural Mandarin explanations while clearly pronouncing important English terminology.
+
+## 3. Start with the big picture in FULL mode
+
+For a FULL lesson, the first teaching board is an **Overall Mind Map**:
+- Show the topic and its 3–7 major branches.
+- Use short English noun phrases; add Chinese glosses only where useful.
+- Reveal branches in the same order as the narration.
+- Explain how the branches connect, not merely list headings.
+- Revisit the map in the recap and indicate which branches have been mastered.
+
+QUICK mode may use a compact overview map when it improves orientation, but must not sacrifice the time budget.
+
+## 4. Select the visual from the concept
+
+Do not use the same card layout for every topic. Choose the simplest visual that exposes the underlying relationship.
+
+| Concept shape | Preferred visual | Example |
+|---|---|---|
+| Physical setting / resources | Illustrated real-world scene with labeled objects | Factory, machines, workers, warehouse |
+| Sequence / procedure | Animated process flow | Production or accounting cycle |
+| Choice / condition | Decision tree with clear YES / NO branches | Relevant cost decision |
+| Categories / hierarchy | Mind map or grouped diagram | Types of manufacturing costs |
+| Quantity / proportion | Bar, stacked bar, or pie chart when appropriate | Cost composition / percentage |
+| Change over time | Timeline or before–after comparison | Depreciation, project stages |
+| Input-output relationship | Formula diagram or labelled equation | Manufacturing cost formula |
+| Comparison | Side-by-side comparison with matched criteria | Direct vs indirect costs |
+| Responsibility / reporting lines | Organisation chart | Department structure |
+| Abstract rule | One visual analogy, then exact academic rule | Separate legal entity |
+
+A generated illustration may establish a setting, but all important labels, values, formulas, arrows, and relationships must remain editable HTML/SVG. Never ask an image model to render precise text or numerical data.
+
+## 5. Real-world example before abstract detail
+
+When a concept is difficult, introduce a short relatable scenario:
+1. Show the business situation and relevant people/objects.
+2. Ask what is happening in plain language.
+3. Map each visible object or action to its academic term.
+4. State the formal English definition or rule.
+5. Show one short worked example if numbers are relevant.
+
+Use locally familiar examples where suitable (RM, Malaysian shops, restaurants, factories, offices). Label invented numbers **Illustrative example**. Never invent official rates, source facts, or syllabus rules.
+
+## 6. Numerical and formula teaching
+
+For each formula or percentage:
+- State what the formula measures and why it is used.
+- Define every variable and unit.
+- Identify the denominator when explaining a percentage.
+- Substitute values step by step; keep inputs visually traceable.
+- Explain what the result means in the business situation.
+- Where useful, show how changing one input changes the result.
+- Keep rounding and units explicit.
+- Distinguish source-provided values from illustrative values.
+
+Do not show a calculation without explaining what the answer means.
+
+## 7. Subtitle specification: follow the spoken words
+
+Subtitles are a core learning layer, not decorative captions.
+- The displayed subtitle text must match the narration verbatim in the selected subtitle language.
+- Segment captions by **speech-aligned phrase/word timestamps**, not by arbitrary character counts or estimated uniform timing.
+- Prefer TTS word/segment timestamps. If unavailable, run forced alignment against the final voice audio.
+- Each caption should normally contain one short phrase, usually 1–2 lines. Use a configurable maximum character count per line; break at natural phrase boundaries, never in the middle of a technical term.
+- English exam terminology must remain intact. Do not split a term such as “Manufacturing Overhead” across captions.
+- Show only the current spoken segment; do not reveal the full paragraph early.
+- Use a readable responsive font size, strong contrast, and enough vertical space for two lines.
+- Keep captions in a dedicated lower safe zone. They must not cover the title, key diagram, formula, active annotation, or controls.
+- When a subtitle language is changed, preserve the same speech timing.
+- If alignment confidence is low, prefer a slightly longer phrase caption over visibly incorrect word-by-word flashing.
+
+## 8. Section-end active recall
+
+At the end of each major section, insert a short interactive checkpoint:
+- Use a question that tests the just-taught concept, preferably a scenario-based application.
+- Multiple-choice questions should have four options (A–D) where appropriate.
+- Randomize the option order on each new quiz attempt while preserving the correct answer mapping. Never randomize the question wording or detach feedback from its answer.
+- Do not always place the correct answer in the same letter position.
+- Let the learner select an option before revealing the answer.
+- Feedback must explain why the correct option is correct and, where useful, why the tempting distractor is wrong.
+- The narration may omit reading the question and options; on-screen text must remain complete and accessible.
+- Provide keyboard-operable choices and a clear selected/correct/incorrect state.
+- Do not interrupt a calculation mid-step; place the checkpoint after the section is complete.
+
+If the player cannot yet support interaction, render a clearly marked pause-and-think question and state that interaction is not available in that build. Never display fake buttons.
+
+## 9. QUICK and FULL modes
+
+**QUICK**: teach the core concept, the key distinction/formula, one practical example, and the exam takeaway. Prioritize comprehension over covering every minor detail.
+
+**FULL**: build from the overview through each concept, show practical situations and worked examples, insert section-end checkpoints, and finish with an exam-focused recap. Do not make every board dense; split the lesson into small, coherent sections.
+
+## 10. Source fidelity and visual restraint
+
+- User-provided notes and syllabus remain the primary authority.
+- Mark supplementary explanations as **Clarification** and invented examples as **Illustrative example**.
+- If the source does not specify a fact, say **Not specified in the provided material** rather than guessing.
+- Every scene must have one clear learning objective and one main visual focus.
+- Avoid decorative motion, excessive labels, repeated boxes, and simultaneous competing highlights.
+- A graphic is justified only if it makes a relationship easier to understand than plain text would.
+- End each section with one concise takeaway the learner can recall in an exam.
+
+## 11. Final quality questions
+
+Before rendering, check:
+1. Can a learner explain the concept in one sentence after this section?
+2. Is the screen's primary academic wording in English?
+3. Does the visual reveal the concept, or merely decorate it?
+4. Is every number/formula explained in context?
+5. Do subtitles match the spoken words and fit safely?
+6. Is the board uncluttered, with one obvious focal point?
+7. Does the checkpoint test understanding rather than memorization alone?
+8. Can the learner identify the exact exam keyword or rule to remember?
