@@ -5,7 +5,7 @@ from board_helpers import BoardScript, bi, ii
 
 bs = BoardScript(os.path.join(HERE, "scenes.json"), os.path.join(HERE, "timeline.json"))
 
-# Board 0: ONE topic (Interactive Control) — highlighter + wavy underline + red pen
+# Board 0: ONE topic (Interactive Control) — font-level term emphasis + wavy underline + red pen
 b0 = "".join([
     bs.el("div", '<div class="en">' + bs.hl("s0", "Interactive Control Systems", "<b>Interactive Control Systems</b>", off=0.12) + '</div><div class="zh">互动控制系统（Simons 四杠杆之一）</div>',
           "s0", "Interactive Control Systems", cls="def-bar blue-bar", kind="write", dur=0.4, track=True),
@@ -22,7 +22,7 @@ b0 = "".join([
     bs.el("div", bi("<b>Exam link:</b> Trigger emergent strategy under market disruption", "<b>答题挂钩：</b>面对市场剧变时，用互动控制激发新战略与组织学习"), "s0", "对话", off=0.35, cls="takeaway", track=True),
 ])
 
-# Board 1: ONE topic (AMOEBA Model) — highlight key unit, underline formula name, RED CIRCLE denominator
+# Board 1: ONE topic (AMOEBA Model) — font-level emphasis on key unit, underline formula name, RED CIRCLE denominator
 b1 = "".join([
     bs.el("div", '<div class="en"><b>AMOEBA Model</b> = Small self-sustaining ' + bs.hl("s1", "small self-sustaining micro-profit centers", "<b>micro-profit centers</b>", off=-0.1) + '</div>'
           '<div class="zh">阿米巴模式 = 小型自负盈亏的微利润中心（京瓷 / 稻盛和夫）</div>'
@@ -38,7 +38,7 @@ b1 = "".join([
           "s1", "frontline entrepreneurial", cls="takeaway", track=True),
 ])
 
-# Board 2: ONE topic (Ferreira & Otley 12Q) — RED CIRCLE on "12 Questions", highlights per block
+# Board 2: ONE topic (Ferreira & Otley 12Q) — RED CIRCLE on "12 Questions", synchronized term emphasis per block
 b2 = "".join([
     bs.el("div", '<div class="en"><b>Ferreira &amp; Otley\'s PMS Framework</b> — ' + bs.circle("s2", "十二问整体绩效框架", "12 Questions", off=-0.15, dur=0.55) + '</div>'
           '<div class="zh">十二问整体绩效管理框架：把战略一路串到反馈与变革</div>',
@@ -59,4 +59,4 @@ b2 = "".join([
 
 html = bs.scene("s0", b0) + bs.scene("s1", b1) + bs.scene("s2", b2)
 open(os.path.join(HERE, "boards.html"), "w", encoding="utf-8").write(html)
-print("boards.html written (with hl / ul / red-pen circle annotations)")
+print("boards.html written (with font-only emphasis / ul / red-pen circle annotations)")
