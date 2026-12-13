@@ -60,6 +60,7 @@ def main():
             "start": tl["start"], "voice_start": tl["voice_start"], "dur": tl["dur"], "end": tl["end"],
         })
         c_list = []
+        previous_end = -1.0
         for cue in sc.get("cues", []):
             # Preferred format for forced-aligned captions:
             # {"start": 12.34, "end": 14.10, "en": "...", "zh": "..."}
@@ -69,8 +70,16 @@ def main():
                 start = float(cue["start"])
                 end = float(cue["end"]) if cue.get("end") is not None else None
                 en, zh = cue.get("en", ""), cue.get("zh", "")
-                if start < 0 or (end is not None and end <= start):
+                if start < 0 or start >= float(tl["dur"]):
+                    raise ValueError(f"Subtitle start outside scene duration in {sid}: {cue}")
+                if end is not None and (end <= start or end > float(tl["dur"]) + 0.05):
                     raise ValueError(f"Invalid subtitle interval in scene {sid}: {cue}")
+                if end is not None and start < previous_end - 0.03:
+                    raise ValueError(f"Overlapping timestamped subtitles in scene {sid}: {cue}")
+                if end is not None:
+                    previous_end = end
+                if not (en or zh):
+                    raise ValueError(f"Subtitle cue has no text in scene {sid}: {cue}")
                 c_list.append([round(start, 3), en, zh, round(end, 3) if end is not None else None])
             else:
                 # Backward-compatible legacy cue: [anchor_phrase, English, Chinese].
