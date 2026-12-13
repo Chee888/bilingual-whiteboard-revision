@@ -141,11 +141,13 @@ class BoardScript:
             raise ValueError(f"Invalid orientation {self.orientation!r}: use 'portrait' or 'landscape'.")
         self.stage_w = 1280 if self.orientation == "landscape" else 540
         self.head_w = self.stage_w - (80 if self.orientation == "landscape" else 40)
-        self.scenes = json.load(open(scenes_path, encoding="utf-8"))
+        with open(scenes_path, encoding="utf-8") as f:
+            self.scenes = json.load(f)
         self.S = {sc["id"]: sc for sc in self.scenes}
         self.TL = {}
         if timeline_path and os.path.exists(timeline_path):
-            self.TL = {x["id"]: x for x in json.load(open(timeline_path, encoding="utf-8"))}
+            with open(timeline_path, encoding="utf-8") as f:
+                self.TL = {x["id"]: x for x in json.load(f)}
         self._warnings = []
 
     def _locate(self, sid: str, phrase: str):
