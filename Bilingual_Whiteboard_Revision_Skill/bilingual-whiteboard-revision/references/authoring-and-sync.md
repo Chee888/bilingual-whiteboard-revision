@@ -159,3 +159,20 @@ Do not default to a stack of text cards. Select the visual based on the concept:
 Every helper returns a single anchored animated block. The anchor must be a verbatim phrase in the scene's `tts`; arrange helper calls in narration order so `validate_all()` continues to enforce the reveal sequence. Keep one dominant visual focus per board. The full API, argument examples, and density rules are in `references/visual-teaching-methodology.md` §13.
 
 **Important:** these helpers create editable HTML diagrams; they do not decide whether the academic content is correct. The author must check the visual against the source. Values supplied to `visual_bars` must be source-grounded or explicitly labeled illustrative.
+
+
+## 9. Exact spoken subtitle alignment (v2)
+
+For new real-audio lessons, do not hand-estimate cue times from character counts.
+
+1. Assemble the final voice and real timeline with `build_voice.py`.
+2. Install optional WhisperX once: `pip install whisperx`.
+3. Run forced alignment before packing HTML:
+   `python scripts/align_subtitles.py PROJECT_DIR --language zh --device cpu --max-chars 30`
+4. Use `--language zh` for Mandarin-led bilingual narration and `--language en` for English-led narration. The script can also read `subtitle_language` from `project.json`.
+5. The script aligns each exact `parts[k]` transcript against its corresponding audio slice using the real `timeline.voice_start`, `part_durs`, and `part_gap`. It writes `{start, end, text}` cues to `scenes.json`; times are relative to scene speech start.
+6. Add project-specific academic terms to `project.json` → `protected_terms` so multi-word terms remain intact when captions are grouped.
+7. If even one word in an aligned part lacks a usable timestamp, the script falls back to one exact full-part caption rather than omitting words or guessing timings. Check the printed `fallback_scenes` report and manually review those scenes.
+8. Re-run alignment whenever narration or audio is regenerated. Then run `build_player.py` and the normal browser QA.
+
+WhisperX is optional and is not needed for estimated-layout builds, semantic visual tests, or the HTML player itself.
