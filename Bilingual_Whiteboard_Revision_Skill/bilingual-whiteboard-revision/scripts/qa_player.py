@@ -270,6 +270,9 @@ def main():
                 errs.extend(f"{sid}: {issue}" for issue in progressive["failures"])
             if progressive["checked"]:
                 print("PROGRESSIVE REVEAL:", sid, progressive["checked"])
+            # Progressive sampling seeks earlier within the scene; restore the end frame
+            # so quiz-hold subtitle hiding and layout checks run in their intended state.
+            pg.evaluate(f"window.__seek(SCENES[{i}].end - 0.05)")
             res = pg.evaluate(LAYOUT_JS, allow_partial or args.allow_underfilled)
             summary[sid] = f"bottom={res['maxB']}/{res['canvasBot']} fill={res['fill']}%"
             if res["failed"]:
