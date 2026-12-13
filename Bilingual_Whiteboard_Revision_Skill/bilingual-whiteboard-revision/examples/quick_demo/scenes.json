@@ -1,0 +1,38 @@
+[
+  {
+    "id": "s0", "chip": "互动", "pill": "1 · Interactive", "group": "GOV",
+    "head_en": "Simons: Interactive Control",
+    "head_zh": "西蒙斯四杠杆 ④：互动控制系统",
+    "tts": "Interactive Control Systems 互动控制，管理层围绕 strategic uncertainties 战略不确定性持续 management dialogue 对话。",
+    "parts": ["Interactive Control Systems 互动控制，管理层围绕 strategic uncertainties 战略不确定性持续 management dialogue 对话。"],
+    "cues": [
+      ["Interactive Control Systems", "Interactive Control Systems", "互动控制系统"],
+      ["strategic uncertainties", "Focus: strategic uncertainties → dialogue", "围绕战略不确定性持续管理层对话"]
+    ]
+  },
+  {
+    "id": "s1", "chip": "阿米巴", "pill": "2 · AMOEBA", "group": "GOV",
+    "head_en": "AMOEBA Model (Kyocera)",
+    "head_zh": "阿米巴模式：微利润中心 + 每小时效率",
+    "tts": "第二，AMOEBA Model 京瓷稻盛和夫的阿米巴模式，将组织划分为 small self-sustaining micro-profit centers 小型自负盈亏的微利润中心，追踪 Hourly Value-Added Efficiency 每小时附加价值效率，公式是 Revenue 收入减 External Expenses 外部费用，再除以 Total Working Hours 总工时，培养 frontline entrepreneurial accountability 一线创业责任感与 rapid adaptation 快速适应。",
+    "parts": ["第二，AMOEBA Model 京瓷稻盛和夫的阿米巴模式，将组织划分为 small self-sustaining micro-profit centers 小型自负盈亏的微利润中心，追踪 Hourly Value-Added Efficiency 每小时附加价值效率，公式是 Revenue 收入减 External Expenses 外部费用，再除以 Total Working Hours 总工时，培养 frontline entrepreneurial accountability 一线创业责任感与 rapid adaptation 快速适应。"],
+    "cues": [
+      ["AMOEBA Model", "AMOEBA: micro-profit centers", "小型自负盈亏的微利润中心"],
+      ["Hourly Value-Added Efficiency", "Hourly Efficiency = (Rev − Ext Exp) ÷ Hours", "每小时附加价值效率"],
+      ["frontline entrepreneurial", "Goal: accountability & rapid adaptation", "一线创业责任感与快速适应"]
+    ]
+  },
+  {
+    "id": "s2", "chip": "十二问", "pill": "3 · PMS 12Q", "group": "GOV",
+    "head_en": "Ferreira & Otley PMS (12Q)",
+    "head_zh": "十二问整体绩效管理框架",
+    "tts": "第三，Ferreira and Otley's P M S Framework 十二问整体绩效框架，串联 vision and mission 愿景使命，key success factors 关键成功因素，organization structure 组织架构，strategies and plans 策略计划，performance measures 绩效指标，target setting 目标设定，performance evaluation 绩效评估，reward systems 奖酬制度，information flows 信息流，以及 system change over time 系统随时间调整。",
+    "parts": ["第三，Ferreira and Otley's P M S Framework 十二问整体绩效框架，串联 vision and mission 愿景使命，key success factors 关键成功因素，organization structure 组织架构，strategies and plans 策略计划，performance measures 绩效指标，target setting 目标设定，performance evaluation 绩效评估，reward systems 奖酬制度，information flows 信息流，以及 system change over time 系统随时间调整。"],
+    "cues": [
+      ["Ferreira and Otley's", "Ferreira & Otley: 12-Question PMS", "十二问整体绩效管理框架"],
+      ["vision and mission", "Vision → KSFs → Structure → Strategies", "愿景 → 关键成功因素 → 架构 → 策略"],
+      ["performance measures", "KPIs → Targets → Evaluation → Rewards", "指标 → 目标 → 评估 → 奖酬"],
+      ["information flows", "Information flows & change over time", "信息流与系统随时间调整"]
+    ]
+  }
+]

@@ -1,0 +1,208 @@
+---
+name: bilingual-whiteboard-revision
+description: Build self-contained teacher-whiteboard revision animations (offline HTML first, MP4 only after approval) in BOTH Landscape 16:9 PPT fullscreen (1280×720) and Portrait 9:16 (540×960) with synchronized bilingual English-first + Chinese voiceover, sequential top-to-bottom full-board reveals, hand-drawn red-pen circles / underlines / animated highlighter pen, and ducked Lo-Fi BGM. Supports QUICK mode (3–5 min rapid comprehension at natural 1.0x pace) and FULL mode (complete walkthrough, one topic/section per board). ALWAYS ask landscape vs portrait first. Use whenever a user provides lecture notes, exam guides, or revision templates and wants a whiteboard explainer video/animation, PPT-style revision slides with voiceover, bilingual revision player, or synchronized audio-visual study boards.
+---
+
+# Bilingual Whiteboard Revision (Landscape 16:9 & Portrait 9:16 · HTML + Voiceover + Lo-Fi BGM)
+
+Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms get **underlined & swiped with an animated highlighter pen**, every board fills **top-to-bottom with no dead lower space**, English leads visually and verbally with Chinese immediately after, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
+
+## Read These References Before Building
+1. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline / highlighter spec, and player chrome. Do not invent a different visual style.
+2. **`references/authoring-and-sync.md`** — **Mandatory pacing & sync spec**: QUICK-mode weight budgets (`4.73 units/s`), one-topic-per-board & orientation height budgets, AV-order + nested-annotation anchoring laws, bilingual phrasing, TTS chunking & filter-safe wording, and native-sample-rate / `preservesPitch` rules.
+
+---
+
+## Step 0 — ALWAYS Ask Orientation First (`ask_user`)
+
+**Before writing any script or board, call `ask_user`** (never silently default to portrait):
+
+1. **版面方向 / Orientation** (required):
+   - **`landscape` — 横版 16:9 PPT 全屏 (1280×720)**: classroom/projector PPT, desktop study, wide tables & side-by-side comparisons. Supports `⛶` / **`F`** fullscreen. Export (if approved): `1920×1080`.
+   - **`portrait` — 直版 9:16 手机全屏 (540×960)**: phone / Reels / Shorts / TikTok study. Export (if approved): `1080×1920`.
+2. **讲解模式 / Mode**: `quick` (3–5 min rapid review) vs `full` (every item & calculation explained).
+3. **Source scope & voice**: which lecture notes / exam guide / questions; audition voice via `add_voice` once if not yet chosen this session (max 10 `generate_speech` calls/turn).
+
+Record the answer in `project.json` (`"orientation": "landscape"` or `"portrait"`). `build_player.py` refuses to build without a valid `"orientation"` and outputs **`whiteboard_landscape.html`** or **`whiteboard_portrait.html`**.
+
+| Mode | When to use | Boards | Speech / board | Total script weight |
+|---|---|---|---|---|
+| **`quick`** | User wants a **3–5 minute** fast-understanding review | **8–10** | **18–35 s** (warn > 42 s) | **820 / 1,100 / 1,390 units** for **3 / 4 / 5 min** |
+| **`full`** | User wants **every item & calculation explained** | **As many as needed** (split every dense topic & step) | **45–150 s** | Unlimited; governed by no-overflow legibility |
+
+- **Deliverable order**: present the single self-contained **HTML player** first. Export MP4 (H.264 + AAC via `imageio-ffmpeg`) or mixed MP3 **only after explicit user confirmation**.
+- Stick **strictly** to the user's syllabus/notes; never invent off-syllabus theory. If templates have `XXX,XXX` blanks, use clean reconciling illustrative integers and state that they are illustrative.
+
+---
+
+## Optional generated graphic pictures
+
+When a concept benefits from a visual, the skill can generate a relevant illustration using the available image-generation tool (or use a user-provided image). Examples: a supply chain, factory, customer journey, or visual analogy. Integrate graphics into the same whiteboard aesthetic, use them only where they help comprehension, and do not invent syllabus facts. If the user requests a specific graphic or is unsure about its appearance, ask about consequential ambiguities and follow the image tool’s option-selection rules. Otherwise generate only the visual needed for the lesson.
+
+- For precise numbers, formulae, labels, arrows, charts, and data relationships, use editable HTML/SVG rather than relying on text or quantitative details in AI-generated pictures. Preserve question-to-answer data colors.
+- Embed visual assets locally as data URIs so the delivered single HTML works offline; provide meaningful `alt` text, keep file size reasonable, and do not obstruct text, subtitles, pen animations or controls. Place the image in narrated reveal order and retain one topic per board.
+- Images must not squeeze content or reduce required font sizes; split the board if necessary. Run layout/audio QA and visually inspect each image and its placement. Use images selectively, never as a substitute for highlighting every card’s key terms.
+
+---
+
+## Non-Negotiable Rules (Hard Gates)
+
+1. **One topic / one section per board**:
+   - Never squeeze 2 independent syllabus items or exam steps onto one page to reduce slide count. 6 topics → ≥ 6 boards. Multi-step calculations (`Format A` Step 1 & Step 2, `COQ`, `TCO + CPA`) → split into `(1/2)`, `(2/2)` boards.
+2. **Top-to-bottom full fill, larger type & wider gaps — NEVER squish**:
+   - `bs.scene(sid, body)` wraps content in `.fill-col` automatically: cards/grids grow (`flex:1 0 auto`) and multi-row lists/tables grow 2× (`flex:2 0 auto`) so the bottom takeaway sits at the bottom of the canvas (**target 95–100% fill**, QA minimum **82%**).
+   - `.fill-col` **never shrinks below natural content height**. If a board overflows, **split the board or shorten labels** — never shrink content below portrait `14px EN / 13px ZH` or landscape `18px EN / 16.5px ZH`, and never tighten gaps below portrait `10px` / landscape `13px`.
+   - Keep sparse cards from looking hollow by adding an **English case/evidence line (`.en-sub`)** and **KPI/tag pills (`.tag-row`)** for the SAME topic.
+3. **Teacher pen annotations on every board (`bs.hl` / `bs.ul` / `bs.circle`)**:
+   - Circle **decisive numbers & conclusions** (`800,000`, `Gap = 0 ✓`, `SPI 0.08`, `80–90%`, `(15,000)`) with `bs.circle(...)` — the red marker pen physically draws a continuous closed loop when spoken.
+   - Swipe **core terms & row labels** with `bs.hl(..., color="yellow"|"pink"|"sky")` — the amber highlighter pen wipes the highlight band left→right when spoken.
+   - Circles and underlines must be **continuous, unbroken strokes**: one SVG subpath per mark, closed loop for circles, rounded joins/caps, and a solid stroke once the drawing finishes. Never use a segmented/dotted path or multiple disconnected `M` subpaths for one annotation. Inspect animation at start/mid/end and after seek/replay for gaps or clipping.
+   - Underline **trap conditions & qualifiers** (`Lower = Better`, `design stage`, `after delivery`) with `bs.ul(...)` — hand-drawn wavy stroke.
+   - **Highlight every card’s key term(s)** with `bs.hl`, including small cards and comparison cells; highlight every meaningful key term, not whole paragraphs. There is no fixed per-board maximum: split dense boards rather than skip highlights. All highlighted, underlined, and circled text (including nested Chinese and numbers) must be bold. Use visibly broad highlighter bands. Nested anchors must follow parent block anchor in spoken order (see §3 of `authoring-and-sync.md`).
+   - **Seamless sub-scene splits (zero re-TTS)**: to split one continuous narration into `(1/2)` / `(2/2)` slides without re-generating audio, cut at a sentence boundary `c`: slide A keeps `voice_start`, `end = voice_start + sec(c)`; slide B sets `"seamless": true`, `start = voice_start_B = voice_start_A + sec(c)`, `end = original end`, with `tts`/`parts`/`part_durs` sliced at `c`. The player skips the eraser on `seamless` slides so audio plays straight through across the slide switch.
+
+4. **Traceable question-to-answer data colors**:
+   - Assign each distinct input or scenario a consistent `.datum-blue`, `.datum-purple`, `.datum-green`, `.datum-red`, or `.datum-orange` identity. Repeat that same color wherever the same input occurs in question, formula, intermediate working and answer; carry the mapping across split pages. Label each input so colors are not the only cue. Do not confuse a derived result with an input; use a neutral bold result or a labeled new color, retaining source colors on the terms used to calculate it. Never suggest a complete result belongs to only one input when it combines several.
+   - On dark headers use white text with an underline, preserving identification via labels; ensure readability, and split crowded content rather than reduce font size. Manually verify each card has a visible highlighted key term and each color mapping remains consistent.
+
+4. **Original voice, no pitch/speed distortion**:
+   - Read every TTS WAV's real sample rate (often **24,000 Hz**). **Never** treat 24 kHz samples as 44.1 kHz.
+   - Assemble & encode voice at native sample rate with **zero resampling** (linear RMS gain + edge-silence trim only). BGM sample count `NB = round(voice_frames * 44100 / voice_sr)`.
+   - Default `playbackRate = 1`; `preservesPitch = true` (+ `moz` / `webkit`) on both `<audio>` elements; speed button cycles `1x → 1.1x → 1.25x → 1.5x` (tempo only).
+5. **Visual reveal order == narration order**:
+   - Author DOM top-to-bottom, left-to-right first, then narrate that exact order.
+   - Every `.anim` block/annotation uses a **verbatim anchor phrase** from `tts`. `build_player.py` runs `BoardScript.validate_all()` and **fails the build** on out-of-order anchors; never bypass this check.
+   - Bottom `.takeaway` anchors to a closing phrase **at/after the last table/card anchor**. Dimension-by-dimension comparisons use `.bi-table` row reveals, not whole-column dumps.
+6. **English first, Chinese second**:
+   - On screen: `bi(en, zh)` stacks bold English above muted grey Chinese; `ii(en, zh)` puts grey Chinese inline after English in calculation cells.
+   - In narration: speak every key term **English first, then Chinese** (Malaysian lecture style). FULL mode speaks through everything shown; QUICK mode uses one crisp Chinese line per block.
+7. **Self-contained & high-contrast UI**:
+   - Inline all CSS/JS/SVG/base64 MP3s; zero CDN fonts/scripts/images (preview runs without network).
+   - Dark `#1E2430` table headers use `#FFFFFF` EN / `#CBD5E1` ZH; numbers right-aligned with `tabular-nums`, negatives as `(60,000)`.
+8. **TTS quota & filter discipline**:
+   - Use only the user-selected `voice_id`. Split `parts` at sentence boundaries (~400–700 chars) with `"".join(parts) == tts`.
+   - Max **10 TTS calls/turn** (failures count): plan ≤ 8–9 calls/turn. If filtered, soften metaphorical Chinese verbs (`削减/损耗/放弃/将组织划分为/全生命周期`) while keeping English technical terms exact. If quota runs out, stop and ask the user to reply "继续".
+
+---
+
+## Project Layout (Copy `examples/landscape_demo/` or `examples/quick_demo/`)
+
+```
+my_revision/
+├── project.json      # title, course_code, course_sub, orientation ("landscape"|"portrait"), mode ("quick"|"full"), overlay & end_card
+├── scenes.json       # [{id, chip, pill, group, hot?, head_en, head_zh, head_anchor?, tts, parts, cues:[[phrase,en,zh],...]}]
+├── build_boards.py   # uses BoardScript / bi / ii / hl / ul / circle → boards.html
+├── extra.css         # optional small per-scene tweaks (respect font floors & min gaps!)
+├── boards.html       # generated by build_boards.py
+├── timeline.json     # generated by build_voice.py
+└── audio/
+    ├── final_{id}.wav  OR  final_{id}_p1.wav, final_{id}_p2.wav, ...
+    ├── voice.mp3       # generated by build_voice.py (native sample rate)
+    └── bgm.mp3         # generated by build_bgm.py (44.1 kHz, ducked, exact same seconds)
+```
+
+---
+
+## Quick Board Authoring Snippet (`build_boards.py`)
+
+```python
+import sys, json
+sys.path.insert(0, f"{SK}/scripts")
+from board_helpers import BoardScript, bi, ii
+
+bs = BoardScript(f"{P}/scenes.json", f"{P}/timeline.json")  # auto-reads orientation from project.json
+sid = "s1"
+
+# 1. Definition bar: pops first (off=-0.25), pen highlights key term 0.12s into the phrase
+term = bs.hl(sid, "Target Costing", "<b>Target Costing</b>", off=0.12)
+b1 = bs.el("div", bi(f"{term} = Price − Target Profit", "目标成本 = 目标售价 − 目标利润"),
+           sid, "Target Costing", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+
+# 2. Panel with underline + circled decisive ratio + case line + KPI tags
+cond = bs.ul(sid, "design stage", "<b>design stage</b>", off=0.15)
+pct  = bs.circle(sid, "百分之八十到九十", "80–90%", off=-0.15)
+b2 = bs.el("div",
+    bi(f"Cost lock-in at {cond}", "成本在设计阶段锁定")
+    + f'<div class="en-sub"><b>{pct}</b> of LCC is committed before production starts</div>'
+    + '<div class="tag-row"><span class="tag red">Exam trap</span><span class="tag">VE &gt; Kaizen</span></div>',
+    sid, "design stage", cls="panel", track=True)
+
+# 3. Bottom takeaway anchored to the CLOSING phrase of the narration
+b3 = bs.el("div", bi("<b>Exam link:</b> Spend RM1 in design to save RM7 later", "产前多花 1 令吉设计，省下产后 7 令吉"),
+           sid, "省下产后", cls="takeaway", track=True)
+
+open(f"{P}/boards.html", "w", encoding="utf-8").write(bs.scene(sid, b1 + b2 + b3))
+```
+
+For calculation tables in **landscape**, use **single-line `ii()`** top rule bar + `.calc-table` (≤ 7–8 rows) + **single-line `ii()`** bottom takeaway, and wrap key numeric cells with `bs.circle(sid, spoken_number_phrase, "800,000", off=-0.20)`. See `references/ui-design-system.md` §6.
+
+---
+
+## 7-Step Build Pipeline
+
+Let `SK` be this skill's directory and `P` the project directory; `ORIENT=$(python3 -c "import json;print(json.load(open('$P/project.json'))['orientation'])")`.
+
+### 1. Author `project.json` + `scenes.json`
+- Set `"orientation": "landscape" | "portrait"` (from Step 0 `ask_user`) and `"mode": "quick" | "full"`.
+- Plan **one topic/section per board**; write `tts` + `parts` within the mode's weight budget (`board_helpers.text_weight`).
+
+### 2. Pre-TTS budget & layout pass (zero TTS quota)
+```bash
+python3 "$SK/scripts/build_voice.py" "$P" --estimate
+python3 "$P/build_boards.py"
+python3 "$SK/scripts/build_player.py" "$P"
+python3 "$SK/scripts/qa_player.py" "$P/whiteboard_${ORIENT}.html"
+```
+- For `quick`: trim/split until estimated `TOTAL` is **180–300 s** and every board is **≤ 165 weight units (~35 s)**.
+- Inspect `qa_shots/*.png` and fix **every** overflow / underfill / overlap / font / contrast failure **before** spending TTS calls.
+
+### 3. Generate TTS clips with the chosen voice
+Call `generate_speech` for each `parts[k]` → `$P/audio/final_{id}_p{k+1}.wav` (≤ 9 calls per turn).
+
+### 4. Assemble original-voice master + real timeline
+```bash
+python3 "$SK/scripts/build_voice.py" "$P"
+python3 "$P/build_boards.py"     # re-run so frac/at use REAL part_durs
+```
+Must print `complete=True`. Verify `TOTAL` (for `quick`, ≤ 305 s).
+
+### 5. Generate ducked Lo-Fi BGM (exact same duration)
+```bash
+# Short videos (<= 12 min): default VBR quality
+python3 "$SK/scripts/build_bgm.py" "$P"
+
+# Long FULL videos (> 12 min): keep single-file HTML < 20 MB so in-app preview/download never fails!
+# --cl uses libsndfile VARIABLE (VBR with gapless Xing header; native sample rates, zero resampling).
+# NEVER use CONSTANT CBR in libsndfile at low bitrates (writes corrupt frames / wrong duration).
+python3 "$SK/scripts/build_voice.py" "$P" --cl 0.70   # 24 kHz voice ≈ 41 kbps VBR (from WAVs)
+python3 "$SK/scripts/build_bgm.py" "$P" --cl 0.70     # 44.1 kHz Lo-Fi BGM ≈ 34 kbps VBR (from synth)
+```
+- **File-size gate**: if the packed HTML exceeds **20 MB**, the in-app viewer/download may return `file not found`. Re-encode from lossless WAVs/synth with `--cl 0.70` (25 min ≈ 17.6 MB) and re-run `qa_player.py` (`voiceDur ≈ bgmDur ≈ TOTAL`, zero audio errors).
+
+### 6. Pack single-file HTML
+```bash
+python3 "$SK/scripts/build_player.py" "$P"
+```
+Must print `audio_embedded=True` with zero AV-order errors.
+
+### 7. Final QA on real audio, visual check, then present
+```bash
+python3 "$SK/scripts/qa_player.py" "$P/whiteboard_${ORIENT}.html"
+```
+Must end with **`QA PASSED ✅`**:
+- Every board fills **≥ 82%** (target ~100%) of `.canvas` with zero `OVERFLOW`, `OVERLAP`, `TEXT_SPILL`, `SMALL_FONT`, `TIGHT_GAP`, or `DARK_HEADER`.
+- `voice.duration ≈ bgm.duration ≈ TOTAL`; `preservesPitch: True`; default `rate: 1`; live voice–BGM drift `< 0.08 s`; zero JS errors.
+- **Visually open** the densest board screenshot AND one mid-annotation frame (red pen mid-circle / highlighter swipe), then call `present_file` on `whiteboard_${ORIENT}.html`.
+
+---
+
+## Included Toolkit
+- `assets/player_template.html` — dual-orientation player (`{{ORIENT}}` / `{{ORIENT_JSON}}`), all UI tokens/components, `.fill-col`, `.hl-pen` / `.ul-svg` / `.circ-svg` with pen-following animation, eraser, `.live-hl` tracking, chips, segbar, CC/BGM/speed/fullscreen (`F`) controls, `preservesPitch`, `window.__seek(t)` & `window.__seekTo(t, keep)`.
+- `assets/silence_1s.mp3` — placeholder for pre-TTS layout previews.
+- `scripts/board_helpers.py` — `weight`, `text_weight`, `estimate_seconds`, `bi`, `ii`, `BoardScript` (`el`, `hl`, `ul`, `circle`, `path`, `svg_path`, `scene`, `validate_all`).
+- `scripts/build_voice.py` — native-sample-rate WAV assembly + RMS normalization + real/estimated `timeline.json`.
+- `scripts/build_bgm.py` — memory-safe streamed 74 BPM Lo-Fi BGM with 20 Hz sidechain ducking.
+- `scripts/build_player.py` — enforces orientation + AV order, computes cue times, derives top groups, embeds base64 audio → `whiteboard_{orientation}.html`.
+- `scripts/qa_player.py` — orientation-aware headless Chromium QA (fill, overflow, overlap, text spill, font floor, gap floor, dark-header luminance, audio/pitch/drift) + exact-stage screenshots.
+- `examples/quick_demo/` — working 3-board **portrait** QUICK-mode reference (real audio, red circles/underlines/highlighter, passes full QA).
+- `examples/landscape_demo/` — working 3-board **landscape 16:9** reference of the same content (passes full QA).

@@ -1,0 +1,30 @@
+{
+  "title": "Control & Governance · 9:16 Portrait",
+  "course_code": "SFMC 2224",
+  "course_sub": "Quick Demo",
+  "voice_tag": "Voice 2",
+  "mode": "quick",
+  "quick_max_sec": 300,
+  "groups": [
+    {
+      "id": "GOV",
+      "hot": false
+    }
+  ],
+  "overlay": {
+    "tag": "PORTRAIT 9:16 · QUICK DEMO",
+    "title": "Control & Governance<br>80-Second Quick Demo",
+    "features": [
+      "✓ 直版 9:16 全屏 · 每幕 ≤ 35 秒 · 1.0x 原声不赶稿",
+      "✓ 红笔圈关键数字 · 波浪划线 · 荧光笔刷重点",
+      "✓ 一页一主题 · 上到下撑满 · 弹出顺序 = 朗读顺序"
+    ],
+    "hint": "点击开始（示例音频：Voice 2 原声）"
+  },
+  "end_card": {
+    "tag": "QUICK DEMO DONE",
+    "title": "合上讲义，复述 3 个英文关键词",
+    "sub": "Interactive Control · AMOEBA Hourly Efficiency · Ferreira & Otley 12 Questions"
+  },
+  "orientation": "portrait"
+}
