@@ -14,12 +14,12 @@ Before writing narration or designing a board, identify:
 
 Use the **minimum explanation that creates correct understanding**. Remove repeated definitions, decorative facts, unnecessary background, and jargon that does not help the learner. Introduce technical language only after its plain-language meaning is clear. Never oversimplify in a way that changes the academic meaning.
 
-## 2. English-first academic screen + Mandarin-led voice-over
+## 2. Bilingual academic visuals + Mandarin-led voice-over
 
 The screen is designed for English-medium examinations:
 - Titles, definitions, labels, formulae, answer choices, and exam keywords are in **English**.
-- Add a short Chinese gloss in parentheses after selected difficult/key terms, e.g. **Manufacturing Overhead（制造间接费用）**.
-- Do not duplicate every English sentence with a full Chinese translation. Chinese is a concise comprehension aid, not a second competing paragraph.
+- **Every academic visual element must be bilingual**, not only selected keywords. Every mind-map node, flowchart step, decision branch, comparison row/cell, chart label, formula label and diagram label must show English plus its Chinese meaning. Put short Chinese meanings beside the English in parentheses; put longer Chinese meanings on the next line directly below the English. Keep the English term intact and visible.
+- Do not translate away English examination terminology. Use concise Chinese meanings that make each visual immediately understandable.
 - Preserve source terminology and exact technical distinctions.
 - **Narration must be primarily natural Mandarin Chinese.** Explain concepts, definitions, processes, calculations and examples in Chinese, while naturally inserting and clearly pronouncing important English accounting or subject terminology exactly as written in the source.
 - Do not narrate a complete English paragraph and then repeat it in Chinese. Do not alternate between long English and Chinese passages. Chinese is the main spoken language; English is retained for key technical terms and examination keywords.
@@ -73,6 +73,9 @@ For each formula or percentage:
 - Define every variable and unit.
 - Identify the denominator when explaining a percentage.
 - Substitute values step by step; keep inputs visually traceable.
+- Reveal the working one step at a time in calculation order. Do not show the complete calculation or all figures before teaching them. As each figure appears, explain what it represents, where it comes from in the original question, why it is used, and what the operation/result means.
+- Preserve and display the complete original worked question verbatim before solving it. Keep every sentence, figure, assumption, sub-question and requirement. If it needs multiple boards, split it without rewriting or omitting any part.
+- Pair working with a clear source-supported graphic when it improves understanding (e.g. a labelled relationship, process flow or visual breakdown). First explain the situation and core concept in plain Chinese with key English terminology, then demonstrate the method.
 - Explain what the result means in the business situation.
 - Where useful, show how changing one input changes the result.
 - Keep rounding and units explicit.
@@ -90,7 +93,7 @@ Subtitles are a core learning layer, not decorative captions.
 - English exam terminology must remain intact. Do not split a term such as “Manufacturing Overhead” across captions.
 - Show only the current spoken segment; do not reveal the full paragraph early.
 - Use a readable responsive font size, strong contrast, and enough vertical space for two lines.
-- Keep captions in a dedicated lower safe zone. They must not cover the title, key diagram, formula, active annotation, or controls.
+- Keep captions in a dedicated lower safe zone. They must not cover the title, key diagram, formula, active annotation, or controls. **Center-align every subtitle line horizontally** in both orientations (`text-align:center`); left-aligned captions are not acceptable.
 - Do not display a translated second line in exact-speech mode; translation would no longer match the audio. Keep Chinese explanations in narration and English exam terminology on the board.
 - If alignment confidence is low, prefer a slightly longer phrase caption over visibly incorrect word-by-word flashing.
 
@@ -118,7 +121,8 @@ If the player cannot yet support interaction, render a clearly marked pause-and-
 ## 10. Source fidelity and visual restraint
 
 - User-provided notes and syllabus remain the primary authority.
-- Mark supplementary explanations as **Clarification** and invented examples as **Illustrative example**.
+- Do not add source-page numbers, PDF page references, citations, filenames, source labels or source-origin footers to the student-facing video. Never mention the PDF or source during narration. Source files are only for content accuracy.
+- Do not add invented examples or figures. Prefer the complete original question/example supplied in the material.
 - If the source does not specify a fact, say **Not specified in the provided material** rather than guessing.
 - Every scene must have one clear learning objective and one main visual focus.
 - Avoid decorative motion, excessive labels, repeated boxes, and simultaneous competing highlights.
@@ -241,3 +245,12 @@ Authoring rules:
 ## 8. Active-recall checkpoints
 
 A quiz is a real interactive control, not static text. Use `visual_quiz(bs, sid, anchor, question, options, correct, explanation)` to add one A–D knowledge check after the section's teaching visual. Each option needs a stable unique ID; `correct` points to that ID. The HTML player shuffles options per attempt and relabels them A–D without changing the correct answer identity. After selection, it reveals the correct answer and a concise explanation. Learners can retry or continue. The player pauses at the quiz section boundary until Continue is selected; the final quiz proceeds to the end card. Keep the question English-first and based only on the lesson source.
+
+
+## 12. Mandatory bilingual visual labels and step-by-step working
+
+- Every node/label in every visual must be bilingual: English first, Chinese meaning beside it in parentheses when short, or on the immediately following line when long. This includes mind maps, flowcharts, decision trees, comparison tables, chart labels, process diagrams, formulas and calculation graphics.
+- Do not leave English-only branches or labels. Do not put a Chinese translation only in the narration while leaving the diagram untranslated.
+- For calculations, show the full original question exactly as provided, then solve it in numbered steps. Reveal one step/figure at a time in sync with Mandarin narration. Explain each figure's source and meaning before using it. Use a visual relationship/graphic where it helps the learner see why the operation is performed.
+- Never show PDF page numbers, source labels or source footers to students.
+- No yellow highlighting or animated highlighter effects. Keep visuals clean and use emphasis sparingly.
