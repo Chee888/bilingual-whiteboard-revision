@@ -194,7 +194,7 @@ html = bs.scene(sid, top + table + bottom)
 - **Top progress `#segbar`**: flex width proportional to each group's real duration; blue fill (red for `.hot` groups).
 - **Live block tracking `.live-hl`**: no background fill or coloured side bar. Keep emphasis at text level only; the active term may use bold, restrained font colour and underline. Red pen circles/underlines remain separate annotations.
 - **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), font-level emphasis reveals text without marker or background animation.
-- **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, and no highlighter/amber mode; `1.25×` pen scale on landscape; auto-hides when idle.
+- **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, with no highlighter/amber mode; `1.25×` pen scale on landscape; auto-hides when idle.
 - **Eraser**: `0.30s` sweep across full `STAGE_W` on scene entry.
 - **Audio**: default **1.0x original voice**, `preservesPitch = true` (`moz`/`webkit` too), speeds `1x → 1.1x → 1.25x → 1.5x`, BGM auto-ducked & resynced if drift > 0.08s.
 
@@ -203,7 +203,7 @@ html = bs.scene(sid, top + table + bottom)
 - [ ] Zero `OVERFLOW` past `.canvas` bottom/right or into `#subbox`; zero `OVERLAP` between rows/cards.
 - [ ] Zero `TEXT_SPILL` outside cards/rows; zero `SMALL_FONT` below orientation floor; zero `TIGHT_GAP`.
 - [ ] Dark headers use light text; titles don't clip.
-- [ ] Every academic visual label includes English and Chinese; no yellow highlight backgrounds or highlighter animations; source data colors match in formulas and answers, with labeled derived results.
+- [ ] Every academic visual label includes English and Chinese; no marker-background effects; timed font emphasis remains enabled; source data colours match in formulas and answers, with labeled derived results.
 - [ ] Only useful key numbers/conditions receive selective red circles or underlines in spoken order (`validate_all` passes).
 - [ ] Open `qa_shots/*.png` (exact stage-size PNGs) and visually confirm both the final frame and at least one mid-annotation frame.
 
@@ -272,7 +272,7 @@ The `text` value is the exact spoken phrase, including any English technical ter
 
 - **Subtitle text alignment:** center every displayed caption line horizontally in portrait and landscape. The CSS must center the text inside the caption element; a centered container with left-aligned text does not satisfy this rule.
 - **Bilingual diagrams:** every mind-map node, branch, process/flowchart step, decision option, comparison heading/cell, chart category, formula label and other academic label must include Chinese meaning. English first; short Chinese in parentheses; long Chinese on the next line.
-- **No yellow highlight:** disable all yellow/amber highlighter animations, yellow term backgrounds and yellow active-block backgrounds. Do not use blanket per-card highlights. Keep selective red pen circles/underlines only when they clarify something.
+- **No marker backgrounds:** disable all yellow/amber marker swipes, yellow term backgrounds and yellow active-block backgrounds. Keep selective `bs.hl` font-level emphasis; avoid blanket per-card treatment. Retain red pen circles/underlines only when they clarify something.
 - **Full original question:** display the complete question text exactly as provided before working it. Preserve every requirement and every number.
 - **Animated working:** reveal one calculation step and its figures at a time. Explain the origin and meaning of each number before using it. Never display an unexplained final formula/table all at once.
 - **No source UI:** no PDF page numbers, source labels, citations, filenames or source footers anywhere in the student-facing player.
