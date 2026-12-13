@@ -103,11 +103,15 @@ Nested annotations carry their own `data-anchor` and are scanned in DOM order by
 
 ---
 
-## 4. Bilingual Script Style (Malaysian Lecture Pattern)
+## 4. Mandarin-Led Voice-over + English Exam Terminology
 
-- **Term introduction**: `[English Term] [中文术语]，[1-line English/Chinese essence]`.
-  - Good: `Target Cost 目标成本，等于 Target Selling Price 目标售价，减 Target Profit Margin 目标利润。`
-  - Good: `如果两边都不选，就会 Stuck in the Middle，卡在中间。`
+- **Voice-over must be primarily natural Mandarin Chinese.** Teach as a Chinese-speaking university lecturer: explain the meaning, reasoning, process and calculations in Chinese, while naturally inserting important English academic terms exactly as written in the source.
+- Do not narrate a full English paragraph and then repeat it in Chinese. Do not alternate between long English and Chinese passages. Chinese is the main spoken language; English is retained for key technical terms, formula names, classifications, abbreviations and examination keywords.
+- **Term introduction**: introduce the English term naturally within a Chinese explanation, with a Chinese meaning where useful.
+  - Good pattern: `首先，我们来了解 Target Cost（目标成本）。它指的是……` (complete the explanation only with source-supported content).
+  - Good pattern: `接下来，我们看 Target Selling Price 和 Target Profit，这两个术语在接下来的计算中非常重要。` (use only terms actually present in the lesson source).
+- Keep English technical terms in their original spelling and pronounce them clearly within the Mandarin sentence. Do not translate away or replace important English examination terminology.
+- **No source references in narration or subtitles:** never say “according to the PDF”, “based on the provided document”, “in these notes”, “the source says”, or otherwise tell students where the lesson content came from. Speak directly as if teaching the subject in class. The source is for content accuracy only, never part of the spoken lesson.
 - **Acronyms**: spell letters with spaces in TTS text so the synthesizer reads letters, not words: `K P I`, `S M A`, `L C C`, `C O Q`, `T C O`, `S P I`, `R O S`. (`generate_speech` reads spaced capitals cleanly.)
 - **Percentages in Chinese**: write `百分之六十`, never `趴`.
 - **Numbers**: write Chinese numerals or clear units (`一百万令吉`, `二十万`, `RM` → `令吉`) rather than ambiguous digit strings where possible.
@@ -116,7 +120,7 @@ Nested annotations carry their own `data-anchor` and are scanned in DOM order by
 
 ## 5. TTS Generation Without Quota Burn or Filter False Positives
 
-1. **Audition once**: call `add_voice` (use `language:"zh"` for natural Mandarin prosody on mixed EN/ZH text) and let the user pick. Reuse that `voice_id` for every clip.
+1. **Audition once**: call `add_voice` (use `language:"zh"` for natural Mandarin prosody on Mandarin-led mixed EN/ZH text) and let the user pick. Reuse that `voice_id` for every clip.
 2. **Pre-split `parts` at sentence boundaries into ~400–700 characters** (≤ 730 chars; hard tool limit 1,500 chars). Store in `scenes.json`:
    - `"tts"`: full board string
    - `"parts"`: list of substrings such that **`"".join(parts) == tts` exactly** (do not insert/remove characters when joining, or cue indices drift).
@@ -169,7 +173,7 @@ For new real-audio lessons, do not hand-estimate cue times from character counts
 2. Install optional WhisperX once: `pip install whisperx`.
 3. Run forced alignment before packing HTML:
    `python scripts/align_subtitles.py PROJECT_DIR --language zh --device cpu --max-chars 30`
-4. Use `--language zh` for Mandarin-led bilingual narration and `--language en` for English-led narration. The script can also read `subtitle_language` from `project.json`.
+4. Use `--language zh` for Mandarin-led narration with embedded English technical terms, and `--language en` only when the user explicitly requests English-led narration. The script can also read `subtitle_language` from `project.json`.
 5. The script aligns each exact `parts[k]` transcript against its corresponding audio slice using the real `timeline.voice_start`, `part_durs`, and `part_gap`. It writes `{start, end, text}` cues to `scenes.json`; times are relative to scene speech start.
 6. Add project-specific academic terms to `project.json` → `protected_terms` so multi-word terms remain intact when captions are grouped.
 7. If even one word in an aligned part lacks a usable timestamp, the script falls back to one exact full-part caption rather than omitting words or guessing timings. Check the printed `fallback_scenes` report and manually review those scenes.
