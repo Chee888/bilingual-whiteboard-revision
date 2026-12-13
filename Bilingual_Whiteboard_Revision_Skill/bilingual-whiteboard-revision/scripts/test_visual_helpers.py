@@ -9,7 +9,7 @@ import unittest
 
 from board_helpers import (
     BoardScript, visual_mind_map, visual_flow, visual_decision,
-    visual_compare, visual_bars, visual_scenario,
+    visual_compare, visual_bars, visual_scenario, visual_quiz,
 )
 
 
@@ -57,6 +57,34 @@ class VisualHelperTests(unittest.TestCase):
         for cls in ("visual-map", "visual-scenario", "visual-flow",
                     "visual-decision", "visual-compare", "visual-bars"):
             self.assertIn(cls, html)
+
+
+    def test_interactive_quiz_has_four_stable_answers_and_safe_text(self):
+        quiz = visual_quiz(
+            self.bs, "s1", "A bakery produces bread",
+            "Which item is an indirect production cost?",
+            [
+                {"id": "a", "text": "Flour used in one loaf"},
+                {"id": "b", "text": "Factory electricity"},
+                {"id": "c", "text": "Baker wages for one product"},
+                {"id": "d", "text": "Packaging traced to one order"},
+            ],
+            "b", "Factory electricity supports production generally.",
+        )
+        self.assertEqual(quiz.count('class="quiz-option"'), 4)
+        self.assertIn('data-correct="b"', quiz)
+        self.assertIn("quiz-continue", quiz)
+        self.assertIn("Factory electricity", quiz)
+
+    def test_quiz_rejects_invalid_option_sets(self):
+        with self.assertRaises(ValueError):
+            visual_quiz(self.bs, "s1", "A bakery produces bread", "Q?",
+                        [{"id": "a", "text": "A"}], "a", "Why")
+        with self.assertRaises(ValueError):
+            visual_quiz(self.bs, "s1", "A bakery produces bread", "Q?",
+                        [{"id": "a", "text": "A"}, {"id": "a", "text": "B"},
+                         {"id": "c", "text": "C"}, {"id": "d", "text": "D"}],
+                        "a", "Why")
 
     def test_plain_text_is_escaped(self):
         html = visual_mind_map(
