@@ -53,9 +53,41 @@ def _token_char_count(token: str) -> int:
     return len(token.strip())
 
 
+def _merge_protected_terms(words: list[dict], terms: Iterable[str]) -> list[dict]:
+    """Combine multi-token academic terms so caption wrapping cannot split them."""
+    term_tokens = [tuple(x.casefold().split()) for x in terms if x and x.strip()]
+    term_tokens.sort(key=len, reverse=True)
+    result, i = [], 0
+    while i < len(words):
+        match = None
+        for term in term_tokens:
+            candidate = words[i:i + len(term)]
+            if len(candidate) != len(term):
+                continue
+            normalized = tuple(
+                re.sub(r"^[^\\w]+|[^\\w]+$", "", str(x.get("word", "")).strip()).casefold()
+                for x in candidate
+            )
+            if normalized == term:
+                match = candidate
+                break
+        if match:
+            result.append({
+                "word": _join_words([x["word"] for x in match]),
+                "start": match[0]["start"],
+                "end": match[-1]["end"],
+            })
+            i += len(match)
+        else:
+            result.append(words[i])
+            i += 1
+    return result
+
+
 def group_aligned_words(words: Iterable[dict], offset: float = 0.0,
                         max_chars: int = 30, max_duration: float = 5.0,
-                        min_duration: float = 0.65) -> list[dict]:
+                        min_duration: float = 0.65,
+                        protected_terms: Iterable[str] = ()) -> list[dict]:
     """Group aligned words into short phrase captions without splitting tokens."""
     valid = []
     for item in words:
@@ -64,6 +96,7 @@ def group_aligned_words(words: Iterable[dict], offset: float = 0.0,
         if token and start is not None and end is not None and float(end) > float(start):
             valid.append({"word": token, "start": float(start), "end": float(end)})
     valid.sort(key=lambda x: (x["start"], x["end"]))
+    valid = _merge_protected_terms(valid, protected_terms)
     groups = []
     current = []
 
@@ -108,7 +141,8 @@ def group_aligned_words(words: Iterable[dict], offset: float = 0.0,
 
 
 def _align_part(whisperx, model, metadata, audio, transcript: str, device: str,
-                max_chars: int, max_duration: float) -> list[dict]:
+                max_chars: int, max_duration: float,
+                protected_terms: Iterable[str] = ()) -> list[dict]:
     duration = len(audio) / 16000.0
     result = whisperx.align(
         [{"text": transcript, "start": 0.0, "end": duration}],
@@ -122,7 +156,8 @@ def _align_part(whisperx, model, metadata, audio, transcript: str, device: str,
             for segment in (result.get("segments") or [])
             for word in (segment.get("words") or [])
         ]
-    cues = group_aligned_words(words, max_chars=max_chars, max_duration=max_duration)
+    cues = group_aligned_words(words, max_chars=max_chars, max_duration=max_duration,
+                                protected_terms=protected_terms)
     if not cues:
         # Conservative fallback: retain the exact full phrase rather than fabricate
         # word timings when the aligner cannot confidently locate any words.
@@ -149,6 +184,14 @@ def align_project(project: str, language: str = "zh", device: str = "cpu",
         scenes = json.load(f)
     with open(timeline_path, encoding="utf-8") as f:
         timeline = {x["id"]: x for x in json.load(f)}
+    with open(os.path.join(base, "project.json"), encoding="utf-8") as f:
+        meta = json.load(f)
+    protected_terms = meta.get("protected_terms", [
+        "Manufacturing Overhead", "Direct Materials", "Direct Labour",
+        "Cost of Goods Sold", "Work in Progress", "Cash Generating Unit",
+        "Statement of Financial Position", "Statement of Profit or Loss",
+        "Separate Legal Entity", "Perpetual Succession",
+    ])
     if any(x.get("estimated") for x in timeline.values()):
         raise ValueError("Forced alignment requires a real timeline. Run build_voice.py after all TTS WAVs exist.")
 
@@ -185,7 +228,8 @@ def align_project(project: str, language: str = "zh", device: str = "cpu",
                 raise ValueError(f"Scene {sid}, part {part_index + 1}: audio slice is unexpectedly short.")
             aligned = _align_part(
                 whisperx, model, metadata, part_audio, part_text, device,
-                max_chars=max_chars, max_duration=max_duration
+                max_chars=max_chars, max_duration=max_duration,
+                protected_terms=protected_terms
             )
             for cue in aligned:
                 cue_start = cursor + cue["start"]
