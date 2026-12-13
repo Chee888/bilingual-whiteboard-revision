@@ -150,6 +150,53 @@ LAYOUT_JS = """(allowPartial) => {
 }"""
 
 
+PROGRESSIVE_JS = """(sid) => {
+  const sc = SCENES.find(x => x.id === sid);
+  if (!sc) return { checked: [], failures: ['scene not found'] };
+  const groups = [
+    '.visual-map .vm-node',
+    '.visual-flow .vf-step',
+    '.visual-compare .vc-row',
+    '.visual-bars .vb-row',
+    '.visual-scenario .vs-actor',
+    '.visual-decision .vd-branch'
+  ];
+  const checked = [], failures = [];
+  for (const selector of groups) {
+    const nodes = [...document.querySelectorAll('.scene#scene-' + sid + ' ' + selector)]
+      .map(el => {
+        const hasAbs = el.dataset.at !== undefined && el.dataset.at !== '';
+        const at = hasAbs ? Number(el.dataset.at) :
+          Math.max(-0.32, Math.min(sc.dur - 0.35,
+            Number(el.dataset.frac || 0) * sc.dur + Number(el.dataset.off || 0)));
+        return { el, at, anchor: el.dataset.anchor || '' };
+      })
+      .sort((a, b) => a.at - b.at);
+    let pair = null;
+    for (let i = 0; i < nodes.length && !pair; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const gap = nodes[j].at - nodes[i].at;
+        if (nodes[j].anchor !== nodes[i].anchor && gap >= 0.30) {
+          pair = { first: nodes[i], second: nodes[j], gap };
+          break;
+        }
+      }
+    }
+    if (!pair) continue;
+    const sample = pair.first.at + Math.min(0.20, pair.gap / 2);
+    window.__seek(sc.voice_start + sample);
+    const firstOpacity = Number(getComputedStyle(pair.first.el).opacity);
+    const secondOpacity = Number(getComputedStyle(pair.second.el).opacity);
+    const pass = firstOpacity > 0.2 && secondOpacity < 0.02;
+    checked.push({ selector, first: pair.first.anchor, second: pair.second.anchor,
+      gap: +pair.gap.toFixed(3), firstOpacity: +firstOpacity.toFixed(2),
+      secondOpacity: +secondOpacity.toFixed(2), pass });
+    if (!pass) failures.push(selector + ': children did not reveal independently');
+  }
+  return { checked, failures };
+}"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("html")
@@ -187,6 +234,11 @@ def main():
             allow_partial = pg.evaluate(f"window.__seek(SCENES[{i}].end - 0.05); SCENES[{i}].allow_partial === true")
             sid = pg.evaluate(f"SCENES[{i}].id")
             pg.wait_for_timeout(40)
+            progressive = pg.evaluate(PROGRESSIVE_JS, sid)
+            if progressive["failures"]:
+                errs.extend(f"{sid}: {issue}" for issue in progressive["failures"])
+            if progressive["checked"]:
+                print("PROGRESSIVE REVEAL:", sid, progressive["checked"])
             res = pg.evaluate(LAYOUT_JS, allow_partial or args.allow_underfilled)
             summary[sid] = f"bottom={res['maxB']}/{res['canvasBot']} fill={res['fill']}%"
             if res["failed"]:
@@ -322,7 +374,7 @@ def main():
         print("LAYOUT FAILURES:", json.dumps(failures, ensure_ascii=False, indent=2))
     if errs or failures:
         sys.exit(1)
-    print("QA PASSED ✅ (all boards filled top-to-bottom, readable type, spaced cards, original 1.0x voice)")
+    print("QA PASSED ✅ (progressive child reveals, full-board layout, readable type, centered subtitles, quizzes and audio sync)")
 
 
 if __name__ == "__main__":
