@@ -61,9 +61,23 @@ def main():
         })
         c_list = []
         for cue in sc.get("cues", []):
-            phrase, en, zh = cue[0], cue[1], cue[2]
-            sec, _ = bs._locate(sid, phrase)
-            c_list.append([round(max(0.0, sec - 0.25), 3), en, zh])
+            # Preferred format for forced-aligned captions:
+            # {"start": 12.34, "end": 14.10, "en": "...", "zh": "..."}
+            # or {"start": 12.34, "en": "...", "zh": "..."}.
+            # Timestamp values are seconds relative to the scene timeline.
+            if isinstance(cue, dict) and "start" in cue:
+                start = float(cue["start"])
+                end = float(cue["end"]) if cue.get("end") is not None else None
+                en, zh = cue.get("en", ""), cue.get("zh", "")
+                if start < 0 or (end is not None and end <= start):
+                    raise ValueError(f"Invalid subtitle interval in scene {sid}: {cue}")
+                c_list.append([round(start, 3), en, zh, round(end, 3) if end is not None else None])
+            else:
+                # Backward-compatible legacy cue: [anchor_phrase, English, Chinese].
+                phrase, en, zh = cue[0], cue[1], cue[2]
+                sec, _ = bs._locate(sid, phrase)
+                c_list.append([round(max(0.0, sec - 0.25), 3), en, zh, None])
+        c_list.sort(key=lambda item: item[0])
         cues_out[sid] = c_list
 
     # Derive top progress groups in first-appearance order
