@@ -21,7 +21,7 @@ jobs:
           python-version: "3.11"
       - name: Compile skill scripts
         run: python -m compileall -q Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision/scripts
-      - name: Run visual helper unit tests
+      - name: Run visual and subtitle unit tests
         working-directory: Bilingual_Whiteboard_Revision_Skill/bilingual-whiteboard-revision
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Build the visual teaching demo
