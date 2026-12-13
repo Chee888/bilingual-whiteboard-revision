@@ -329,6 +329,9 @@ b, strong { font-weight: 700; }
 /* Give an active section quiz extra room and remove the subtitle layer from its hit area. */
 #stage.quiz-hold.landscape .canvas { bottom:88px !important; }
 #stage.quiz-hold.portrait .canvas { bottom:104px !important; }
+/* Bilingual answer feedback may wrap to multiple lines; keep the answered card inside the safe canvas. */
+#stage.quiz-hold.landscape .quiz-card.answered { gap:6px; }
+#stage.quiz-hold.landscape .quiz-card.answered .quiz-feedback { max-height:58px; padding:7px 9px; }
 
 #fsNotice { position:fixed; z-index:1000; left:50%; bottom:18px; transform:translate(-50%,12px); width:max-content; max-width:calc(100vw - 28px); padding:11px 16px; border-radius:10px; background:rgba(20,24,31,.96); color:#FFF; font-size:14px; line-height:1.4; text-align:center; box-shadow:0 8px 28px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; }
 #fsNotice.show { opacity:1; transform:translate(-50%,0); }
