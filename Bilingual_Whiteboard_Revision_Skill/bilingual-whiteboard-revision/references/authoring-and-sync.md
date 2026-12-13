@@ -142,3 +142,20 @@ TTS WAVs are commonly **24,000 Hz**, while a hardcoded `sr = 44100` treats each 
 4. **BGM sample-count conversion**: BGM runs at 44,100 Hz, so its total sample count must be `NB = round(voice_frames * 44100 / voice_sr)`, **not** `voice_frames`. Generate in 10 s float32 chunks (<150 MB RAM) with a 20 Hz sidechain envelope from `voice.mp3` (gain `0.95` in pauses → `0.29` under speech) and 0.8 s / 2.5 s fades.
 5. **Browser pitch lock**: both `<audio>` elements set `preservesPitch = true`, `mozPreservesPitch = true`, `webkitPreservesPitch = true`, and default `playbackRate = 1`.
 6. **Proof in QA**: `qa_player.py` asserts `|voice.duration - TOTAL| < 0.2 s`, `|bgm.duration - voice.duration| < 0.2 s`, `preservesPitch === true`, default rate `1`, seek error `< 0.1 s`, and live voice–BGM drift `< 0.08 s`.
+
+
+---
+
+## 8. Concept-driven visual authoring (v2)
+
+Do not default to a stack of text cards. Select the visual based on the concept:
+- Big-picture topic structure → `visual_mind_map`
+- Ordered process / accounting cycle → `visual_flow`
+- Conditional test / decision rule → `visual_decision`
+- Two-sided distinction → `visual_compare`
+- Percentages / composition → `visual_bars`
+- Concrete business situation → `visual_scenario`
+
+Every helper returns a single anchored animated block. The anchor must be a verbatim phrase in the scene's `tts`; arrange helper calls in narration order so `validate_all()` continues to enforce the reveal sequence. Keep one dominant visual focus per board. The full API, argument examples, and density rules are in `references/visual-teaching-methodology.md` §13.
+
+**Important:** these helpers create editable HTML diagrams; they do not decide whether the academic content is correct. The author must check the visual against the source. Values supplied to `visual_bars` must be source-grounded or explicitly labeled illustrative.
