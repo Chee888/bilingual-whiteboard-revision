@@ -50,57 +50,60 @@ def _visual_text(value) -> str:
     return _html.escape(str(value), quote=False)
 
 
+def _visual_child(bs, sid: str, item: dict, fallback_anchor: str, tag: str, body: str, cls: str, off: float = 0.0) -> str:
+    """Build one independently timed child; item['anchor'] is a verbatim narration phrase."""
+    phrase = str(item.get("anchor") or fallback_anchor)
+    return bs.el(tag, body, sid, phrase, off=off, cls=cls, track=False)
+
+
 def visual_mind_map(bs, sid: str, anchor: str, center: str, branches: list,
                     off: float = -0.1, cls: str = "") -> str:
-    """Create an anchored concept map. branches: [{title, detail?}]."""
+    """Create a concept map; each branch may include its own narration 'anchor'."""
+    center_html = bs.el("div", _visual_text(center), sid, anchor, off=0, cls="vm-center", track=False)
     nodes = []
     for item in branches:
-        title = _visual_text(item.get("title", ""))
-        detail = item.get("detail")
-        sub = f'<div class="vm-detail">{_visual_text(detail)}</div>' if detail else ""
-        nodes.append(f'<div class="vm-node"><div class="vm-title">{title}</div>{sub}</div>')
-    body = (f'<div class="vm-center">{_visual_text(center)}</div>'
-            f'<div class="vm-branches">{"".join(nodes)}</div>')
+        detail = f'<div class="vm-detail">{_visual_text(item.get("detail"))}</div>' if item.get("detail") else ""
+        body = f'<div class="vm-title">{_visual_text(item.get("title", ""))}</div>{detail}'
+        nodes.append(_visual_child(bs, sid, item, anchor, "div", body, "vm-node"))
+    body = center_html + f'<div class="vm-branches">{"".join(nodes)}</div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-map {cls}".strip(), track=True)
-
-
 def visual_flow(bs, sid: str, anchor: str, steps: list,
                 off: float = -0.1, cls: str = "") -> str:
-    """Create a process flow. steps: [{title, detail?}]."""
+    """Create a process flow; each step may include its own narration 'anchor'."""
     cells = []
     for i, item in enumerate(steps):
         detail = f'<div class="vf-detail">{_visual_text(item.get("detail"))}</div>' if item.get("detail") else ""
-        cells.append(f'<div class="vf-step"><span class="vf-num">{i + 1}</span>'
-                     f'<div class="vf-title">{_visual_text(item.get("title", ""))}</div>{detail}</div>')
+        body = f'<span class="vf-num">{i + 1}</span><div class="vf-title">{_visual_text(item.get("title", ""))}</div>{detail}'
+        cells.append(_visual_child(bs, sid, item, anchor, "div", body, "vf-step"))
     body = '<div class="vf-track">' + '<span class="vf-arrow" aria-hidden="true">→</span>'.join(cells) + '</div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-flow {cls}".strip(), track=True)
-
-
 def visual_decision(bs, sid: str, anchor: str, question: str,
-                    yes: str, no: str, off: float = -0.1, cls: str = "") -> str:
-    """Create a clear YES/NO decision split."""
-    body = (f'<div class="vd-question">{_visual_text(question)}</div>'
-            f'<div class="vd-branches">'
-            f'<div class="vd-branch yes"><span class="vd-label">YES</span><div>{_visual_text(yes)}</div></div>'
-            f'<div class="vd-branch no"><span class="vd-label">NO</span><div>{_visual_text(no)}</div></div>'
-            f'</div>')
+                    yes: str, no: str, off: float = -0.1, cls: str = "",
+                    yes_anchor: str = None, no_anchor: str = None) -> str:
+    """Create a YES/NO split with independently timed outcomes when anchors are supplied."""
+    q = bs.el("div", _visual_text(question), sid, anchor, off=0, cls="vd-question", track=False)
+    y = bs.el("div", f'<span class="vd-label">YES</span><div>{_visual_text(yes)}</div>',
+              sid, yes_anchor or anchor, off=0, cls="vd-branch yes", track=False)
+    n = bs.el("div", f'<span class="vd-label">NO</span><div>{_visual_text(no)}</div>',
+              sid, no_anchor or anchor, off=0, cls="vd-branch no", track=False)
+    body = q + f'<div class="vd-branches">{y}{n}</div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-decision {cls}".strip(), track=True)
-
-
 def visual_compare(bs, sid: str, anchor: str, left_title: str, right_title: str,
                    rows: list, off: float = -0.1, cls: str = "") -> str:
-    """Create a matched two-column comparison. rows: [{left, right}]."""
-    left = [f'<div class="vc-row">{_visual_text(row.get("left", ""))}</div>' for row in rows]
-    right = [f'<div class="vc-row">{_visual_text(row.get("right", ""))}</div>' for row in rows]
-    body = (f'<div class="vc-grid"><div class="vc-col left"><div class="vc-head">{_visual_text(left_title)}</div>'
-            f'{"".join(left)}</div><div class="vc-col right"><div class="vc-head">{_visual_text(right_title)}</div>'
-            f'{"".join(right)}</div></div>')
+    """Create matched rows; each row may include its own narration 'anchor'."""
+    lh = bs.el("div", _visual_text(left_title), sid, anchor, off=0, cls="vc-head", track=False)
+    rh = bs.el("div", _visual_text(right_title), sid, anchor, off=0, cls="vc-head", track=False)
+    left, right = [], []
+    for row in rows:
+        phrase = str(row.get("anchor") or anchor)
+        left.append(bs.el("div", _visual_text(row.get("left", "")), sid, phrase, off=0, cls="vc-row", track=False))
+        right.append(bs.el("div", _visual_text(row.get("right", "")), sid, phrase, off=0, cls="vc-row", track=False))
+    body = f'<div class="vc-grid"><div class="vc-col left">{lh}{"".join(left)}</div><div class="vc-col right">{rh}{"".join(right)}</div></div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-compare {cls}".strip(), track=True)
-
-
 def visual_bars(bs, sid: str, anchor: str, title: str, items: list,
                 off: float = -0.1, cls: str = "") -> str:
-    """Create proportional bars. items: [{label, value, color?}], values must be 0..100."""
+    """Create proportional bars; each item may include its own narration 'anchor'."""
+    heading = bs.el("div", _visual_text(title), sid, anchor, off=0, cls="vb-title", track=False)
     rows = []
     for item in items:
         value = float(item["value"])
@@ -109,27 +112,24 @@ def visual_bars(bs, sid: str, anchor: str, title: str, items: list,
         color = item.get("color", "blue")
         if color not in ("blue", "red", "green", "orange", "purple"):
             raise ValueError(f"Unsupported visual_bars color: {color}")
-        rows.append(f'<div class="vb-row"><div class="vb-meta"><span>{_visual_text(item.get("label", ""))}</span>'
-                    f'<b>{value:g}%</b></div><div class="vb-track"><div class="vb-fill {color}" style="width:{value:g}%"></div></div></div>')
-    body = f'<div class="vb-title">{_visual_text(title)}</div><div class="vb-list">{"".join(rows)}</div>'
+        body = f'<div class="vb-meta"><span>{_visual_text(item.get("label", ""))}</span><b>{value:g}%</b></div><div class="vb-track"><div class="vb-fill {color}" style="width:{value:g}%"></div></div>'
+        rows.append(_visual_child(bs, sid, item, anchor, "div", body, "vb-row"))
+    body = heading + f'<div class="vb-list">{"".join(rows)}</div>'
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-bars {cls}".strip(), track=True)
-
-
 def visual_scenario(bs, sid: str, anchor: str, setting: str, actors: list,
-                    outcome: str, off: float = -0.1, cls: str = "") -> str:
-    """Create a compact business situation: setting, visible actors/objects, and outcome."""
-    actor_html = "".join(
-        f'<div class="vs-actor"><span class="vs-icon">{_visual_text(a.get("icon", "•"))}</span>'
-        f'<div><b>{_visual_text(a.get("name", ""))}</b>'
-        f'<div class="vs-detail">{_visual_text(a.get("role", ""))}</div></div></div>'
-        for a in actors
-    )
-    body = (f'<div class="vs-setting">{_visual_text(setting)}</div>'
-            f'<div class="vs-actors">{actor_html}</div>'
-            f'<div class="vs-outcome"><b>What happens?</b> {_visual_text(outcome)}</div>')
+                    outcome: str, off: float = -0.1, cls: str = "",
+                    outcome_anchor: str = None) -> str:
+    """Create a business situation; actors may include 'anchor'; outcome_anchor is optional."""
+    setting_html = bs.el("div", _visual_text(setting), sid, anchor, off=0, cls="vs-setting", track=False)
+    actor_html = []
+    for actor in actors:
+        body = (f'<span class="vs-icon">{_visual_text(actor.get("icon", "•"))}</span>'
+                f'<div><b>{_visual_text(actor.get("name", ""))}</b><div class="vs-detail">{_visual_text(actor.get("role", ""))}</div></div>')
+        actor_html.append(_visual_child(bs, sid, actor, anchor, "div", body, "vs-actor"))
+    result = bs.el("div", f'<b>What happens?</b> {_visual_text(outcome)}', sid,
+                   outcome_anchor or anchor, off=0, cls="vs-outcome", track=False)
+    body = setting_html + f'<div class="vs-actors">{"".join(actor_html)}</div>' + result
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-scenario {cls}".strip(), track=True)
-
-
 def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
                 correct: str, explanation: str, off: float = -0.8,
                 cls: str = "") -> str:
