@@ -59,6 +59,32 @@ class VisualHelperTests(unittest.TestCase):
             self.assertIn(cls, html)
 
 
+
+    def test_semantic_children_have_independent_narration_anchors(self):
+        blocks = [
+            visual_mind_map(
+                self.bs, "s1", "Manufacturing costs include three categories",
+                "Manufacturing Costs",
+                [
+                    {"title": "Direct Materials", "anchor": "A bakery produces bread"},
+                    {"title": "Direct Labour", "anchor": "First, identify the costs"},
+                ],
+            ),
+            visual_flow(
+                self.bs, "s1", "Can the cost be traced directly",
+                [
+                    {"title": "Trace", "anchor": "Direct materials can be traced"},
+                    {"title": "Classify", "anchor": "Assume these illustrative figures"},
+                ],
+            ),
+        ]
+        html = self.bs.scene("s1", "".join(blocks))
+        self.bs.validate_all(html)
+        self.assertIn('data-anchor="A bakery produces bread"', html)
+        self.assertIn('data-anchor="First, identify the costs"', html)
+        self.assertIn('data-anchor="Direct materials can be traced"', html)
+        self.assertIn('data-anchor="Assume these illustrative figures"', html)
+
     def test_interactive_quiz_has_four_stable_answers_and_safe_text(self):
         quiz = visual_quiz(
             self.bs, "s1", "A bakery produces bread",
