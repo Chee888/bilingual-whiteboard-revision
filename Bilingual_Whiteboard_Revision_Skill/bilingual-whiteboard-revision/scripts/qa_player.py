@@ -241,6 +241,58 @@ def main():
             if play_st["paused"] or abs(play_st["drift"]) > 0.08 or play_st["rate"] != 1:
                 errs.append(f"Playback check failed: {play_st}")
 
+            # Real-audio quiz boundary test: reset the first quiz, play into its
+            # boundary, verify both tracks pause, then answer and resume past it.
+            boundary = pg.evaluate("""() => {
+                const sc = SCENES.find(x => x.quiz);
+                if (!sc) return null;
+                const card = document.querySelector('.quiz-card[data-scene-id="' + sc.id + '"]');
+                if (!card) return { id: sc.id, missing: true };
+                shuffleQuiz(card);
+                const target = Math.max(sc.voice_start, sc.end - 0.35);
+                seekTo(target, false);
+                return { id: sc.id, end: sc.end, target, correct: card.dataset.correct };
+            }""")
+            if boundary and not boundary.get("missing"):
+                pg.locator("#playBtn").click()
+                try:
+                    pg.wait_for_function("""() =>
+                        document.getElementById('voice').paused &&
+                        document.getElementById('stage').classList.contains('quiz-hold')
+                    """, timeout=6000)
+                except Exception:
+                    errs.append(f"{boundary['id']}: real audio did not pause at its quiz boundary")
+                hold_state = pg.evaluate("""() => ({
+                    paused: document.getElementById('voice').paused,
+                    time: document.getElementById('voice').currentTime,
+                    quizHold: document.getElementById('stage').classList.contains('quiz-hold'),
+                    subtitleHidden: document.getElementById('subbox').classList.contains('off')
+                })""")
+                print("REAL AUDIO QUIZ HOLD:", hold_state)
+                if not hold_state["paused"] or not hold_state["quizHold"]:
+                    errs.append(f"{boundary['id']}: quiz hold state is incorrect: {hold_state}")
+                if abs(hold_state["time"] - (boundary["end"] - 0.04)) > 0.18:
+                    errs.append(f"{boundary['id']}: audio stopped away from the section boundary: {hold_state}")
+                card_sel = f'.quiz-card[data-scene-id="{boundary["id"]}"]'
+                pg.locator(card_sel + f' .quiz-option[data-answer="{boundary["correct"]}"]').click()
+                pg.locator(card_sel + " .quiz-continue").click()
+                try:
+                    pg.wait_for_function(
+                        f"""() => !document.getElementById('voice').paused &&
+                        document.getElementById('voice').currentTime > {boundary['end']:.4f}""",
+                        timeout=3000
+                    )
+                except Exception:
+                    errs.append(f"{boundary['id']}: audio did not resume after quiz Continue")
+                resume_state = pg.evaluate("""() => ({
+                    paused: document.getElementById('voice').paused,
+                    time: document.getElementById('voice').currentTime
+                })""")
+                print("REAL AUDIO QUIZ RESUME:", resume_state)
+                pg.evaluate("pauseAll()")
+            elif boundary:
+                errs.append(f"Quiz boundary test could not find card for {boundary['id']}")
+
         # Fullscreen smoke test (browser/host may legitimately deny it in restricted embeds).
         try:
             pg.locator('#fsBtn').click(timeout=1500)
