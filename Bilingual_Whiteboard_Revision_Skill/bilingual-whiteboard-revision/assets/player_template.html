@@ -411,10 +411,10 @@ b, strong { font-weight: 700; }
 .vd-label { display:inline-block; margin-bottom:5px; font-size:var(--fs-sm-en); font-weight:950; letter-spacing:.5px; }
 .vd-branch.yes .vd-label { color:#167345; } .vd-branch.no .vd-label { color:#A84B18; }
 .vc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.vc-col { min-width:0; border:1.4px solid #D8E0EA; border-radius:10px; overflow:hidden; }
 .vc-head { padding:9px 7px; background:var(--ink); color:#FFF; text-align:center; font-weight:900; }
 .vc-row { padding:8px 9px; border-top:1px solid #E2E8F0; line-height:1.3; font-weight:650; }
-.vc-col.left .vc-head { background:#1D5BD6; } .vc-col.right .vc-head { background:#A53B48; }
+.vc-head.left { background:#1D5BD6; border-radius:9px 0 0 0; } .vc-head.right { background:#A53B48; border-radius:0 9px 0 0; }
+.vc-row.left { border-left:1.4px solid #D8E0EA; } .vc-row.right { border-right:1.4px solid #D8E0EA; }
 .vb-title { font-weight:900; margin-bottom:10px; }
 .vb-list { display:flex; flex-direction:column; gap:10px; }
 .vb-row { min-width:0; }
