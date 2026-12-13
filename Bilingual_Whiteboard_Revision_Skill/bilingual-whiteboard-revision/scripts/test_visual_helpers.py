@@ -85,6 +85,27 @@ class VisualHelperTests(unittest.TestCase):
         self.assertIn('data-anchor="Direct materials can be traced"', html)
         self.assertIn('data-anchor="Assume these illustrative figures"', html)
 
+
+    def test_flow_arrows_reveal_with_their_step(self):
+        block = visual_flow(
+            self.bs, "s1", "First, identify the costs",
+            [
+                {"title": "Identify", "anchor": "First, identify the costs"},
+                {"title": "Classify", "anchor": "Can the cost be traced directly?"},
+            ],
+        )
+        self.assertIn('class="vf-step anim"', block)
+        self.assertIn('<span class="vf-arrow"', block)
+        self.assertLess(block.index('data-anchor="First, identify the costs"'),
+                        block.index('data-anchor="Can the cost be traced directly?"'))
+
+    def test_highlight_is_font_emphasis_not_yellow_marker(self):
+        markup = self.bs.hl("s1", "A bakery produces bread", "Direct Materials")
+        self.assertIn('data-kind="hl"', markup)
+        self.assertIn('data-ink="red"', markup)
+        self.assertNotIn('yellow', markup)
+
+
     def test_interactive_quiz_has_four_stable_answers_and_safe_text(self):
         quiz = visual_quiz(
             self.bs, "s1", "A bakery produces bread",
