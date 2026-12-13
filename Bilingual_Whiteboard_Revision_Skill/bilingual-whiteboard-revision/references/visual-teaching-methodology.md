@@ -81,7 +81,7 @@ Do not show a calculation without explaining what the answer means.
 ## 7. Subtitle specification: follow the spoken words
 
 Subtitles are a core learning layer, not decorative captions.
-- The displayed subtitle text must match the narration verbatim in the selected subtitle language.
+- The displayed `text` subtitle must match the narration verbatim, including spoken English technical terms inside Mandarin explanation. The board itself remains English-first for examination study.
 - Segment captions by **speech-aligned phrase/word timestamps**, not by arbitrary character counts or estimated uniform timing.
 - Prefer TTS word/segment timestamps. If unavailable, run forced alignment against the final voice audio.
 - Each caption should normally contain one short phrase, usually 1–2 lines. Use a configurable maximum character count per line; break at natural phrase boundaries, never in the middle of a technical term.
@@ -89,7 +89,7 @@ Subtitles are a core learning layer, not decorative captions.
 - Show only the current spoken segment; do not reveal the full paragraph early.
 - Use a readable responsive font size, strong contrast, and enough vertical space for two lines.
 - Keep captions in a dedicated lower safe zone. They must not cover the title, key diagram, formula, active annotation, or controls.
-- When a subtitle language is changed, preserve the same speech timing.
+- Do not display a translated second line in exact-speech mode; translation would no longer match the audio. Keep Chinese explanations in narration and English exam terminology on the board.
 - If alignment confidence is low, prefer a slightly longer phrase caption over visibly incorrect word-by-word flashing.
 
 ## 8. Section-end active recall
