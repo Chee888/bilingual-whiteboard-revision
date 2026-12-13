@@ -235,3 +235,7 @@ Authoring rules:
 - The `visual_scenario` icon is a short text glyph, not a substitute for an accurate generated illustration. Use real illustrations selectively when the physical setting materially helps explain the concept.
 - These helpers create editable HTML structures; they do not generate images or infer the right answer. The authoring/teaching engine must select the correct visual type and supply accurate content.
 - Avoid placing a mind map, flowchart, comparison, and chart on one board merely because all are available. One dominant visual per board is the default.
+
+## 8. Active-recall checkpoints
+
+A quiz is a real interactive control, not static text. Use `visual_quiz(bs, sid, anchor, question, options, correct, explanation)` to add one A–D knowledge check after the section's teaching visual. Each option needs a stable unique ID; `correct` points to that ID. The HTML player shuffles options per attempt and relabels them A–D without changing the correct answer identity. After selection, it reveals the correct answer and a concise explanation. Learners can retry or continue. The player pauses at the quiz section boundary until Continue is selected; the final quiz proceeds to the end card. Keep the question English-first and based only on the lesson source.
