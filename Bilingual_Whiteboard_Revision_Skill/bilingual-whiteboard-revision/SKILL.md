@@ -5,7 +5,7 @@ description: Build self-contained teacher-whiteboard revision animations (offlin
 
 # Bilingual Whiteboard Revision (Landscape 16:9 & Portrait 9:16 · HTML + Voiceover + Lo-Fi BGM)
 
-Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms get **underlined & swiped with an animated highlighter pen**, every board fills **top-to-bottom with no dead lower space**, English leads visually for exam preparation, while spoken narration is primarily natural Mandarin with important English academic terms woven into the explanation, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
+Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms receive **font-level emphasis (bold, colour and selective underline) without background highlighting**, every board fills **top-to-bottom with no dead lower space**, English leads visually for exam preparation, while spoken narration is primarily natural Mandarin with important English academic terms woven into the explanation, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
 
 ## Read These References Before Building
 1. **`references/visual-teaching-methodology.md`** — **Mandatory teaching design spec**: concept simplification, English-first academic screens, concept-to-visual selection, speech-aligned subtitles, active-recall checkpoints, and source fidelity.
@@ -47,7 +47,7 @@ Before authoring each board, identify the concept relationship and select the si
 - `visual_bars(...)` for percentage/proportion comparisons (only use source-supported or clearly labeled illustrative values).
 - `visual_scenario(...)` for a concrete business situation with actors/objects and an outcome.
 
-Each helper returns an animated, speech-anchored HTML component and must be placed in the same order as its anchor phrase in narration. Use one dominant visual per board by default. Do not force every visual type into every lesson. The mapping and data shapes are documented in `references/visual-teaching-methodology.md` §13.
+Each helper returns an animated, speech-anchored HTML component. For progressive reveal, supply a verbatim `anchor` field on every branch, step, comparison row, bar item and scenario actor; use `yes_anchor`, `no_anchor`, or `outcome_anchor` for decision outcomes. Each child anchor must follow the parent and previous child in spoken order. Omitted child anchors retain backwards-compatible parent timing. Use one dominant visual per board by default. Do not force every visual type into every lesson. The mapping and data shapes are documented in `references/visual-teaching-methodology.md` §13.
 
 ## Optional generated graphic pictures
 
