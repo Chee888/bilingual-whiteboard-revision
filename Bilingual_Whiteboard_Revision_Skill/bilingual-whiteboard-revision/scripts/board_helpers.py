@@ -69,14 +69,18 @@ def visual_mind_map(bs, sid: str, anchor: str, center: str, branches: list,
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-map {cls}".strip(), track=True)
 def visual_flow(bs, sid: str, anchor: str, steps: list,
                 off: float = -0.1, cls: str = "") -> str:
-    """Create a process flow; each step may include its own narration 'anchor'."""
+    """Create a process flow; each step and its outgoing arrow reveal at its own narration anchor."""
     cells = []
     for i, item in enumerate(steps):
         detail = f'<div class="vf-detail">{_visual_text(item.get("detail"))}</div>' if item.get("detail") else ""
-        body = f'<span class="vf-num">{i + 1}</span><div class="vf-title">{_visual_text(item.get("title", ""))}</div>{detail}'
+        arrow = '<span class="vf-arrow" aria-hidden="true">→</span>' if i < len(steps) - 1 else ""
+        body = (f'<span class="vf-num">{i + 1}</span>'
+                f'<div class="vf-title">{_visual_text(item.get("title", ""))}</div>'
+                f'{detail}{arrow}')
         cells.append(_visual_child(bs, sid, item, anchor, "div", body, "vf-step"))
-    body = '<div class="vf-track">' + '<span class="vf-arrow" aria-hidden="true">→</span>'.join(cells) + '</div>'
-    return bs.el("div", body, sid, anchor, off=off, cls=f"visual-flow {cls}".strip(), track=True)
+    body = '<div class="vf-track">' + "".join(cells) + '</div>'
+    return bs.el("div", body, sid, anchor, off=off,
+                 cls=f"visual-flow {cls}".strip(), track=True)
 def visual_decision(bs, sid: str, anchor: str, question: str,
                     yes: str, no: str, off: float = -0.1, cls: str = "",
                     yes_anchor: str = None, no_anchor: str = None) -> str:
@@ -270,14 +274,14 @@ class BoardScript:
                 f'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
     def hl(self, sid: str, phrase: str, text: str, off: float = -0.15, dur: float = 0.45,
-           color: str = "yellow", timing: str = "frac") -> str:
-        """Animated HIGHLIGHTER PEN swipe across key words inside a block.
-        color: 'yellow' (default) | 'pink' | 'sky'. Anchor `phrase` MUST appear at/after the parent block's anchor."""
+           color: str = "red", timing: str = "frac") -> str:
+        """Reveal a key term with font-level emphasis only; never paints a background.
+        color: 'red' (default) | 'pink' | 'sky'. Anchor must occur in narration order."""
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         anc = _html.escape(phrase, quote=True)
         ccls = f" {color}" if color in ("pink", "sky") else ""
         return (f'<span class="hl-pen anim{ccls}" {attr} data-anchor="{anc}" data-kind="hl" '
-                f'data-dur="{dur}" data-ink="yellow">{text}</span>')
+                f'data-dur="{dur}" data-ink="red">{text}</span>')
 
     def ul(self, sid: str, phrase: str, text: str, off: float = -0.15, dur: float = 0.40,
            color: str = "#D6353B", w: float = 2.5, timing: str = "frac") -> str:
