@@ -692,10 +692,23 @@ function render(t) {
   const cues = CUES[sc.id] || [];
   let ci = -1;
   for (let i = 0; i < cues.length; i++) if (rel >= cues[i][0]) ci = i;
-  if (ci !== curCueIdx) {
-    curCueIdx = ci;
-    if (ci >= 0) { subEn.textContent = cues[ci][1]; subZh.textContent = cues[ci][2]; }
-    else { subEn.textContent = sc.head_en; subZh.textContent = sc.head_zh; }
+  // Timestamped cues with an explicit end disappear at that boundary.
+  // Legacy anchor cues have no end and remain visible until the next cue.
+  let activeCue = ci >= 0 ? cues[ci] : null;
+  if (activeCue && activeCue[3] != null && rel >= activeCue[3]) activeCue = null;
+  const cueState = activeCue ? ci : (cues.length ? -2 : -1);
+  if (cueState !== curCueIdx) {
+    curCueIdx = cueState;
+    if (activeCue) {
+      subEn.textContent = activeCue[1] || '';
+      subZh.textContent = activeCue[2] || '';
+    } else if (cues.length) {
+      subEn.textContent = '';
+      subZh.textContent = '';
+    } else {
+      subEn.textContent = sc.head_en;
+      subZh.textContent = sc.head_zh;
+    }
   }
 
   GROUPS.forEach((g, i) => {
