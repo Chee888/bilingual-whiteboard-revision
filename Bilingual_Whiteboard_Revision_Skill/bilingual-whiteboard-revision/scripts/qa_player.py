@@ -150,6 +150,29 @@ LAYOUT_JS = """(allowPartial) => {
 }"""
 
 
+HIGHLIGHT_QA_JS = """() => {
+  const text = document.createElement('span');
+  text.className = 'hl-pen';
+  text.textContent = 'key term';
+  document.body.appendChild(text);
+  const ts = getComputedStyle(text);
+  const live = document.createElement('div');
+  live.className = 'live-hl';
+  document.body.appendChild(live);
+  const ls = getComputedStyle(live);
+  const result = {
+    fontWeight: Number(ts.fontWeight),
+    decoration: ts.textDecorationLine,
+    textBackground: ts.backgroundColor,
+    textBackgroundImage: ts.backgroundImage,
+    liveBackground: ls.backgroundColor,
+    liveShadow: ls.boxShadow
+  };
+  text.remove(); live.remove();
+  return result;
+}"""
+
+
 PROGRESSIVE_JS = """(sid) => {
   const sc = SCENES.find(x => x.id === sid);
   if (!sc) return { checked: [], failures: ['scene not found'] };
@@ -227,6 +250,14 @@ def main():
             speedTxt: document.getElementById('speedBtn').textContent,
         })""")
         print("PLAYER META:", meta)
+        highlight_style = pg.evaluate(HIGHLIGHT_QA_JS)
+        print("FONT-ONLY HIGHLIGHT:", highlight_style)
+        if (highlight_style["fontWeight"] < 700 or "underline" not in highlight_style["decoration"] or
+                highlight_style["textBackground"] not in ("rgba(0, 0, 0, 0)", "transparent") or
+                highlight_style["textBackgroundImage"] != "none" or
+                highlight_style["liveBackground"] not in ("rgba(0, 0, 0, 0)", "transparent") or
+                highlight_style["liveShadow"] != "none"):
+            errs.append(f"Font-level emphasis must have no background fill: {highlight_style}")
         real_audio = abs(meta["voiceDur"] - meta["total"]) < 1.0
 
         pg.evaluate("document.getElementById('overlay').classList.add('hidden')")
