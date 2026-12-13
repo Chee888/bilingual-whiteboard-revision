@@ -237,6 +237,7 @@ Must end with **`QA PASSED ✅`**:
 - `scripts/align_subtitles.py` — optional WhisperX forced alignment of exact TTS text to word/phrase timestamps; writes verbatim `{start,end,text}` cues.
 - `scripts/build_bgm.py` — memory-safe streamed 74 BPM Lo-Fi BGM with 20 Hz sidechain ducking.
 - `scripts/build_player.py` — enforces orientation + AV order, computes cue times, derives top groups, embeds base64 audio → `whiteboard_{orientation}.html`.
+- Fullscreen uses the browser Fullscreen API; embedded viewers must grant `allow="fullscreen" allowfullscreen` on their iframe. If blocked, the player displays a clear notice. Open the standalone HTML in a browser tab or use F11 for true browser fullscreen.
 - `scripts/qa_player.py` — orientation-aware headless Chromium QA (fill, overflow, overlap, text spill, font floor, gap floor, dark-header luminance, audio/pitch/drift) + exact-stage screenshots.
 - `examples/quick_demo/` — working 3-board **portrait** QUICK-mode reference (real audio, red circles/underlines/highlighter, passes full QA).
 - `examples/landscape_demo/` — working 3-board **landscape 16:9** reference of the same content (passes full QA).
