@@ -59,7 +59,7 @@ Single source of truth for BOTH orientations. Keep the **exact same whiteboard d
 
 ---
 
-## 3. Typography & Bold Hierarchy (English First, Chinese Second)
+## 3. Typography & Bold Hierarchy (English Primary, Chinese Glosses Only)
 
 ```css
 font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
@@ -224,3 +224,7 @@ Use image generation or a user-supplied illustration only when it clarifies the 
 - Subtitle text must match the narration exactly in the displayed language. If the audio is Mandarin with English terms, use the Mandarin transcript plus exact English technical terms; do not silently paraphrase.
 - A cue may include `end` as well as `start`; preserve the supplied interval. When only `start` is supplied, the next cue start determines the transition.
 - Verify long English terms, mixed CJK/Latin text, punctuation, two-line wrapping, seek/replay, portrait and landscape layouts at actual playback size.
+
+
+### English-first screen content rule (v2)
+The visible teaching board is optimized for English-medium examinations. Write the academic content in English first: definitions, rules, labels, formulas, examples, and answer options. Add only concise Chinese glosses in parentheses after difficult or important terminology. Do not place a full Chinese translation under every English sentence. Chinese narration may provide the conceptual explanation, but the board should remain visually English-dominant.
