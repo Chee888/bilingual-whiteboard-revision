@@ -130,6 +130,49 @@ def visual_scenario(bs, sid: str, anchor: str, setting: str, actors: list,
     return bs.el("div", body, sid, anchor, off=off, cls=f"visual-scenario {cls}".strip(), track=True)
 
 
+def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
+                correct: str, explanation: str, off: float = -0.1,
+                cls: str = "") -> str:
+    """Create an accessible four-option active-recall checkpoint.
+
+    options: [{id: stable-option-id, text: English-first answer}]
+    correct: the stable id, never the displayed A/B/C/D letter.
+    The player shuffles option nodes and assigns fresh A-D labels per attempt.
+    """
+    if len(options) != 4:
+        raise ValueError("visual_quiz requires exactly four options.")
+    ids = [str(x.get("id", "")).strip() for x in options]
+    if any(not x for x in ids) or len(set(ids)) != 4:
+        raise ValueError("visual_quiz option ids must be non-empty and unique.")
+    if correct not in ids:
+        raise ValueError("visual_quiz correct must match one option id.")
+    option_html = []
+    for item in options:
+        oid = _html.escape(str(item["id"]), quote=True)
+        label = _visual_text(item.get("text", ""))
+        option_html.append(
+            f'<button type="button" class="quiz-option" data-answer="{oid}" '
+            f'aria-pressed="false"><span class="quiz-letter">?</span>'
+            f'<span>{label}</span></button>'
+        )
+    extra = (
+        f' data-quiz-id="quiz-{_html.escape(sid, quote=True)}"'
+        f' data-scene-id="{_html.escape(sid, quote=True)}"'
+        f' data-correct="{_html.escape(correct, quote=True)}"'
+        f' data-explanation="{_html.escape(str(explanation), quote=True)}"'
+        f' role="group" aria-label="Section knowledge check"'
+    )
+    body = (
+        f'<div class="quiz-kicker">QUICK CHECK · TEST YOUR UNDERSTANDING</div>'
+        f'<div class="quiz-question">{_visual_text(question)}</div>'
+        f'<div class="quiz-options">{"".join(option_html)}</div>'
+        f'<div class="quiz-feedback" aria-live="polite"></div>'
+        f'<button type="button" class="quiz-continue">Continue to next section →</button>'
+    )
+    return bs.el("div", body, sid, anchor, off=off,
+                 cls=f"quiz-card {cls}".strip(), track=True, extra=extra)
+
+
 class BoardScript:
     def __init__(self, scenes_path: str, timeline_path: str = None, orientation: str = None):
         if orientation is None:
