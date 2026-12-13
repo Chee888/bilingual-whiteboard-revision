@@ -134,3 +134,39 @@ Before rendering, check:
 6. Is the board uncluttered, with one obvious focal point?
 7. Does the checkpoint test understanding rather than memorization alone?
 8. Can the learner identify the exact exam keyword or rule to remember?
+
+
+## 12. Authoring an interactive A–D checkpoint
+
+The player supports this markup inside a scene. Keep the question and choices on screen; narration does not need to read them aloud.
+
+```html
+<div class="quiz-card"
+     data-correct="factory-electricity"
+     data-explanation="Factory electricity supports production but cannot be traced economically to one unit of output.">
+  <div class="quiz-question">Which item is a manufacturing overhead cost?</div>
+  <div class="quiz-options">
+    <button class="quiz-option" data-answer="direct-materials">
+      <span class="quiz-letter">A.</span><span>Direct materials</span>
+    </button>
+    <button class="quiz-option" data-answer="factory-electricity">
+      <span class="quiz-letter">B.</span><span>Factory electricity</span>
+    </button>
+    <button class="quiz-option" data-answer="direct-labour">
+      <span class="quiz-letter">C.</span><span>Direct labour</span>
+    </button>
+    <button class="quiz-option" data-answer="sales-commission">
+      <span class="quiz-letter">D.</span><span>Sales commission</span>
+    </button>
+  </div>
+  <div class="quiz-feedback" aria-live="polite"></div>
+  <button class="quiz-retry" type="button">Try again</button>
+</div>
+```
+
+- `data-correct` must exactly match one option's `data-answer`.
+- Use unique, stable option IDs; the player shuffles the four buttons and relabels them A–D on load and retry.
+- Put a concise teaching explanation in `data-explanation`; it appears after selection.
+- Do not put the correct answer in the option label or question text.
+- Keep four plausible, mutually exclusive options. Verify the keyed answer against the source material.
+- The quiz is an active checkpoint, not a replacement for teaching. Explain the concept before asking the question.
