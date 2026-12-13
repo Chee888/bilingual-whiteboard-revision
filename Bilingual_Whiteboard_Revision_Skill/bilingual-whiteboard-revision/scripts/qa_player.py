@@ -189,6 +189,36 @@ def main():
                 failures.append({"scene": sid, **res})
             pg.locator("#viewport").screenshot(path=os.path.join(shots, f"{i:02d}_{sid}.png"))
 
+            # Interactive checkpoint QA: four options, shuffled labels, answer feedback and retry.
+            quiz_meta = pg.evaluate("""(sid) => {
+                const sc = SCENES.find(x => x.id === sid);
+                const card = document.querySelector('.quiz-card[data-scene-id="' + sid + '"]');
+                return { expected: !!sc?.quiz, present: !!card,
+                         count: card?.querySelectorAll('.quiz-option').length || 0,
+                         labels: card ? [...card.querySelectorAll('.quiz-letter')].map(x => x.textContent.trim()) : [],
+                         correct: card?.dataset.correct || null };
+            }""", sid)
+            if quiz_meta["expected"] and not quiz_meta["present"]:
+                errs.append(f"{sid}: quiz is configured but no quiz card rendered")
+            if quiz_meta["present"]:
+                if quiz_meta["count"] != 4 or sorted(quiz_meta["labels"]) != ["A.", "B.", "C.", "D."]:
+                    errs.append(f"{sid}: quiz must render four options with A-D labels: {quiz_meta}")
+                wrong = pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-option').filter(
+                    has_not=pg.locator(f'[data-answer="{quiz_meta["correct"]}"]')
+                )
+                # Select an explicitly wrong option by stable answer identity.
+                pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-option:not([data-answer="{quiz_meta["correct"]}"])').first.click()
+                feedback = pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-feedback')
+                if "incorrect" not in (feedback.get_attribute("class") or ""):
+                    errs.append(f"{sid}: incorrect answer did not show incorrect feedback")
+                pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-retry').click()
+                correct_option = pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-option[data-answer="{quiz_meta["correct"]}"]')
+                correct_option.click()
+                if "correct" not in (feedback.get_attribute("class") or ""):
+                    errs.append(f"{sid}: correct answer did not show correct feedback")
+                if not pg.locator(f'.quiz-card[data-scene-id="{sid}"] .quiz-continue').is_visible():
+                    errs.append(f"{sid}: continue control did not appear after answering")
+
         if real_audio:
             for frac in [0.5, 0.98]:
                 t = meta["total"] * frac
