@@ -57,6 +57,7 @@ def main():
             "head_en": sc["head_en"], "head_zh": sc.get("head_zh", ""),
             "allow_partial": bool(sc.get("allow_partial", False)),
             "seamless": bool(sc.get("seamless", False)),
+            "quiz": bool(sc.get("quiz")),
             "start": tl["start"], "voice_start": tl["voice_start"], "dur": tl["dur"], "end": tl["end"],
         })
         c_list = []
@@ -93,6 +94,12 @@ def main():
         c_list.sort(key=lambda item: item[0])
         cues_out[sid] = c_list
 
+    # Every scene configured with quiz data must have exactly one matching interactive card.
+    for sc in scenes:
+        if sc.get("quiz"):
+            marker = f'data-scene-id="{html.escape(sc["id"], quote=True)}"'
+            if marker not in boards_html or 'class="quiz-card' not in boards_html:
+                raise ValueError(f"Scene {sc['id']} defines a quiz but its board has no visual_quiz() card.")
     # Derive top progress groups in first-appearance order
     meta_groups = {g["id"]: g for g in meta.get("groups", [])}
     groups_out = []
