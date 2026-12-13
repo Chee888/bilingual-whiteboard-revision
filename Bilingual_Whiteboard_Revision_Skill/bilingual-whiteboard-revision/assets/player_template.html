@@ -303,6 +303,15 @@ b, strong { font-weight: 700; }
 .quiz-feedback.incorrect { background:#FFF0F0; border-left:4px solid var(--red); }
 .quiz-retry { display:none; align-self:flex-start; border:1.5px solid var(--ink); border-radius:8px; padding:6px 11px; background:#FFF; color:var(--ink); font:800 var(--fs-sm-en)/1.2 system-ui, sans-serif; cursor:pointer; }
 .quiz-card.answered .quiz-retry { display:inline-flex; }
+.quiz-kicker { font-size:11px; font-weight:900; letter-spacing:.9px; color:var(--blue); }
+.quiz-card.answered .quiz-continue { display:inline-flex; }
+.quiz-continue { display:none; align-self:flex-end; border:0; border-radius:8px; padding:9px 14px; background:var(--ink); color:#FFF; font:800 var(--fs-sm-en)/1.2 system-ui,sans-serif; cursor:pointer; }
+.quiz-card .quiz-options { min-width:0; }
+.quiz-card .quiz-option { min-height:44px; }
+#stage.portrait .quiz-card { gap:8px; padding:10px 12px; }
+#stage.portrait .quiz-question { font-size:16px; }
+#stage.portrait .quiz-option { padding:7px 8px; font-size:12.5px; }
+#stage.portrait .quiz-feedback { font-size:12px; }
 
 /* ================= 5. Subtitles, Chapter Chips & Transport ================= */
 #subbox { position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:94px; min-height:72px; padding:8px 15px;
@@ -731,6 +740,20 @@ function tick() {
         if (bgm.paused) bgm.play().catch(()=>{});
         if (Math.abs(bgm.currentTime - t) > 0.08) bgm.currentTime = t;
       }
+      // Hold the final frame of each quiz section until the learner answers.
+      const quizScene = SCENES.find(s => s.quiz && t >= s.end - 0.035 && t < s.end + 0.08);
+      if (quizScene) {
+        const card = document.querySelector('.quiz-card[data-scene-id="' + quizScene.id + '"]');
+        if (card && !card.classList.contains('answered')) {
+          const holdAt = Math.max(quizScene.voice_start, quizScene.end - 0.04);
+          voice.currentTime = holdAt;
+          if (bgmOn) bgm.currentTime = holdAt;
+          pauseAll();
+          render(holdAt);
+          requestAnimationFrame(tick);
+          return;
+        }
+      }
       if (t >= TOTAL - 0.03 || voice.ended) {
         pauseAll();
         showEndOverlay();
@@ -890,6 +913,21 @@ function shuffleQuiz(card) {
 }
 document.querySelectorAll('.quiz-card').forEach(shuffleQuiz);
 document.addEventListener('click', event => {
+  const next = event.target.closest('.quiz-continue');
+  if (next) {
+    const card = next.closest('.quiz-card');
+    if (!card || !card.classList.contains('answered')) return;
+    const sc = SCENES.find(s => s.id === card.dataset.sceneId);
+    if (!sc) return;
+    if (sc.end >= TOTAL - 0.05) {
+      pauseAll();
+      showEndOverlay();
+    } else {
+      seekTo(Math.min(TOTAL - 0.01, sc.end + 0.025), false);
+      playAll();
+    }
+    return;
+  }
   const retry = event.target.closest('.quiz-retry');
   if (retry) { shuffleQuiz(retry.closest('.quiz-card')); return; }
   const option = event.target.closest('.quiz-option');
