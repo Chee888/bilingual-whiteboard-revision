@@ -950,8 +950,8 @@ document.addEventListener('click', event => {
     const chosenText = option.querySelector('span:last-child')?.textContent || '';
     const correctOption = card.querySelector('.quiz-option[data-answer="' + card.dataset.correct + '"]');
     const correctText = correctOption?.querySelector('span:last-child')?.textContent || '';
-    feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') +
-      'Your answer: ' + chosenText + '. Correct answer: ' + correctText + '. ' +
+    feedback.textContent = (correct ? 'Correct（正确）. ' : 'Not quite（再想一想）. ') +
+      'Your answer（你的答案）: ' + chosenText + '. Correct answer（正确答案）: ' + correctText + '. ' +
       (card.dataset.explanation || '');
     feedback.classList.add(correct ? 'correct' : 'incorrect');
   }
