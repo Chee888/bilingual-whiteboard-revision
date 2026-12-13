@@ -98,7 +98,7 @@ def group_aligned_words(words: Iterable[dict], offset: float = 0.0,
     for cue in groups:
         if merged and cue["end"] - cue["start"] < min_duration:
             prior = merged[-1]
-            combined = (prior["text"] + cue["text"]).strip()
+            combined = _join_words([prior["text"], cue["text"]]).strip()
             if len(combined) <= max_chars and cue["end"] - prior["start"] <= max_duration:
                 prior["text"] = combined
                 prior["end"] = cue["end"]
@@ -116,6 +116,12 @@ def _align_part(whisperx, model, metadata, audio, transcript: str, device: str,
         return_char_alignments=False,
     )
     words = result.get("word_segments") or []
+    if not words:
+        words = [
+            word
+            for segment in (result.get("segments") or [])
+            for word in (segment.get("words") or [])
+        ]
     cues = group_aligned_words(words, max_chars=max_chars, max_duration=max_duration)
     if not cues:
         # Conservative fallback: retain the exact full phrase rather than fabricate
