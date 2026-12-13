@@ -131,7 +131,7 @@ def visual_scenario(bs, sid: str, anchor: str, setting: str, actors: list,
 
 
 def visual_quiz(bs, sid: str, anchor: str, question: str, options: list,
-                correct: str, explanation: str, off: float = -0.1,
+                correct: str, explanation: str, off: float = -0.8,
                 cls: str = "") -> str:
     """Create an accessible four-option active-recall checkpoint.
 
