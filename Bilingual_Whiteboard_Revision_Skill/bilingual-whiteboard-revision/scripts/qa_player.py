@@ -41,7 +41,7 @@ LAYOUT_JS = """(allowPartial) => {
   const cBot = (cr.bottom - sr.top) / scale;
   const cRight = cr.right;
   const subTop = subR.top - (subOn ? 4 : -9999);
-  const issues = { overflow: [], overlap: [], text_spill: [], small_font: [], tight_gap: [], dark_header: [] };
+  const issues = { overflow: [], overlap: [], text_spill: [], small_font: [], tight_gap: [], dark_header: [], subtitle_alignment: [] };
   let maxB = 0;
 
   for (const el of canvas.querySelectorAll('*')) {
@@ -135,6 +135,10 @@ LAYOUT_JS = """(allowPartial) => {
   const subEnMin = isLand ? 21.5 : 18.5;
   const subZhMin = isLand ? 18.5 : 16.5;
   const subFont = { en: parseFloat(getComputedStyle(subEn).fontSize), zh: parseFloat(getComputedStyle(subZh).fontSize) };
+  const subAlign = { box: getComputedStyle(sub).textAlign, en: getComputedStyle(subEn).textAlign, zh: getComputedStyle(subZh).textAlign };
+  if (subAlign.box !== 'center' || subAlign.en !== 'center' || subAlign.zh !== 'center') {
+    issues.subtitle_alignment.push(subAlign);
+  }
   if (subFont.en < subEnMin || subFont.zh < subZhMin) issues.small_font.push({ cls: 'subtitle', fs: subFont, min: { en: subEnMin, zh: subZhMin } });
   const subOverlap = subOn && subR.top < cr.bottom - 1;
   if (subOverlap) issues.overlap.push({ parent: 'subtitle-safe-zone', overlapPx: +((cr.bottom - subR.top) / scale).toFixed(1) });
