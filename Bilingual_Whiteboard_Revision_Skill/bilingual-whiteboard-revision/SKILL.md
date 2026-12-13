@@ -193,7 +193,7 @@ python3 "$SK/scripts/align_subtitles.py" "$P" --language zh --device cpu --max-c
 ```
 - Use `--language zh` for Mandarin-led bilingual narration; use `--language en` for English-led narration. Set `"subtitle_language": "zh"` in `project.json` to make the choice persistent.
 - The script writes `{start,end,text}` cues into `scenes.json`. Times are relative to each scene's `voice_start`, exactly as expected by the player.
-- Default maximum is 30 characters per caption phrase; the player wraps each caption naturally to at most two visible lines. Use a lower value for narrow portrait layouts.
+- Default maximum is 30 characters per caption phrase, keeping each displayed row short; the player wraps naturally to at most two visible lines. Use a lower value for narrow portrait layouts.
 - Protect multi-word exam terminology with `"protected_terms"` in `project.json`, e.g. `["Manufacturing Overhead", "Direct Materials", "Cash Generating Unit"]`.
 - If alignment cannot timestamp every token reliably, the script shows the exact TTS part as one conservative caption and records the scene in `fallback_scenes`. It never silently drops spoken words or fabricates word timings.
 - Re-run this step whenever the voice audio or narration text changes. Run it before `build_player.py`.
