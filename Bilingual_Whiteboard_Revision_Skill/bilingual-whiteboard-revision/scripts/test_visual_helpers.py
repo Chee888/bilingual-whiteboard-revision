@@ -45,6 +45,7 @@ class VisualHelperTests(unittest.TestCase):
             visual_flow(self.bs, "s1", "First, identify the costs",
                         [{"title": "Identify"}, {"title": "Classify"}]),
             visual_decision(self.bs, "s1", "Can the cost be traced directly",
+                            "Can it be traced directly to one product?",
                             "Direct", "Indirect"),
             visual_compare(self.bs, "s1", "Direct materials can be traced",
                             "Direct", "Indirect", [{"left": "Traceable", "right": "Shared"}]),
