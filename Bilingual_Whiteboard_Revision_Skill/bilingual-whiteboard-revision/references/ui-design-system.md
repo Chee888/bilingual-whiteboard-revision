@@ -192,7 +192,7 @@ html = bs.scene(sid, top + table + bottom)
 
 ## 7. Player Chrome & Motion (Identical Behavior in Both Orientations)
 - **Top progress `#segbar`**: flex width proportional to each group's real duration; blue fill (red for `.hot` groups).
-- **Live block tracking `.live-hl`**: `#FFF8D6` fill + `inset 4px 0 0 #EAB308` left bar on the single latest revealed `data-track="1"` block. Works alongside inline `bs.hl` / `bs.circle`.
+- **Live block tracking `.live-hl`**: no background fill or coloured side bar. Keep emphasis at text level only; the active term may use bold, restrained font colour and underline. Red pen circles/underlines remain separate annotations.
 - **Animations**: `pop` (`0.35s`, fade + `translateY(9→0)` + 3.5% bounce), `write` (`0.40s`, clip-path L→R), `draw` (`0.40–0.60s`, SVG stroke dash), highlighter animation disabled.
 - **Marker pen**: SVG pen recolors to black `#1E2430`, red `#D6353B`, blue `#1D5BD6`, or **highlighter amber `#EAB308`**; `1.25×` pen scale on landscape; auto-hides when idle.
 - **Eraser**: `0.30s` sweep across full `STAGE_W` on scene entry.
@@ -276,3 +276,17 @@ The `text` value is the exact spoken phrase, including any English technical ter
 - **Full original question:** display the complete question text exactly as provided before working it. Preserve every requirement and every number.
 - **Animated working:** reveal one calculation step and its figures at a time. Explain the origin and meaning of each number before using it. Never display an unexplained final formula/table all at once.
 - **No source UI:** no PDF page numbers, source labels, citations, filenames or source footers anywhere in the student-facing player.
+
+
+## 9. Progressive reveal inside semantic visuals (required)
+
+Semantic visuals must not reveal all internal content at the parent timestamp. The parent establishes the visual container; each child is independently animated at its narration anchor.
+
+- `visual_mind_map`: each branch object accepts `anchor`.
+- `visual_flow`: each step object accepts `anchor`.
+- `visual_compare`: each row object accepts `anchor`; both cells in that matched row appear together.
+- `visual_bars`: each item accepts `anchor`.
+- `visual_scenario`: each actor accepts `anchor`; optional `outcome_anchor`.
+- `visual_decision`: optional `yes_anchor` and `no_anchor`.
+
+Every anchor must be a verbatim phrase in narration and follow the parent and previous child in spoken order. If omitted, child timing remains backwards-compatible with the parent. Every academic label must remain bilingual.
