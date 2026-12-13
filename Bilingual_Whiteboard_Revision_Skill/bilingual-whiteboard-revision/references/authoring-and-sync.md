@@ -94,10 +94,10 @@ The #1 sync rule: **the student must never hear about block C while block B is s
 - The title underline (`bs.scene(...)`) draws automatically at scene start (`off=-0.35`).
 - Leave enough time for each animated block to appear and be understood. Use clean pop/reveal motion; do not add yellow highlight effects.
 
-### Pen Annotation Anchoring Law (`bs.hl` / `bs.ul` / `bs.circle`)
+### Synchronized Text Emphasis & Pen Annotation Anchoring Law (`bs.hl` / `bs.ul` / `bs.circle`)
 Nested annotations carry their own `data-anchor` and are scanned in DOM order by `validate_all()` too:
-1. **Parent anchor ≤ first child anchor**: a block's `phrase` must appear in `tts` at or before every `bs.hl` / `bs.ul` / `bs.circle` phrase nested inside it. If a block pops late while its inner highlight anchors early, the build fails with `AV ORDER VIOLATION`.
-2. **Same-phrase nesting**: if you annotate a term inside the very phrase that opens the block (e.g. `bs.hl(sid, "Interactive Control Systems", ...)` inside a block anchored to `"Interactive Control Systems"`), give the **block** `off=-0.25` and the **annotation** `off=+0.12` so the text pops first and the pen highlights it ~0.12 s later.
+1. **Parent anchor ≤ first child anchor**: a block's `phrase` must appear in `tts` at or before every nested `bs.hl` text-emphasis, `bs.ul` underline or `bs.circle` annotation anchor. If a block pops late while its inner highlight anchors early, the build fails with `AV ORDER VIOLATION`.
+2. **Same-phrase nesting**: if you annotate a term inside the very phrase that opens the block (e.g. `bs.hl(sid, "Interactive Control Systems", ...)` inside a block anchored to `"Interactive Control Systems"`), give the **block** `off=-0.25` and the `bs.hl` emphasis `off=+0.12` so the text block appears first and the term emphasis follows ~0.12 s later.
 3. **Inside a table row**: anchor the row to its first spoken words (`"Life-Cycle Cost Gap"`), then anchor the circled number to the exact spoken number later in the sentence (`"成本缺口是六万"` → `60,000`, `off=-0.20`). Left-to-right cell order in the DOM must match the order you speak the numbers. Never speak the rightmost revised column first and then anchor the leftmost initial column afterwards unless you reverse the DOM order.
 4. **Bottom `.takeaway` anchor**: must come from a phrase **at or after the LAST card/table anchor** in `tts`. Do NOT anchor a bottom takeaway to an earlier term (e.g. `"Value Engineering"` mentioned mid-table) if later rows/cells are anchored after it — anchor it to the closing clause (e.g. `"close the gap"`).
 
@@ -214,4 +214,4 @@ Never jump straight into a formula or unexplained “10%”/other rate. Explain 
 Animate each calculation step/row/figure separately in narration order. Do not expose the complete working table at the start. Reveal the formula, substitution, intermediate result and final result in a deliberate sequence. The learner should be able to follow where every number came from. Keep question-to-working inputs visually traceable with restrained colors and labels.
 
 ### No yellow highlighting or source-page UI
-Do not use yellow highlighter swipes, yellow live-highlight backgrounds, or blanket term highlighting. Keep the existing clean whiteboard identity and use selective red circles/underlines only where useful. Never show PDF page numbers, citations, file names, “PDF content”, source references or source footers in the video or narration.
+Do not use yellow highlighter swipes, marker backgrounds or yellow live-highlight backgrounds. Keep synchronized font-level emphasis via `bs.hl`, and use selective red circles/underlines where useful. Never show PDF page numbers, citations, file names, “PDF content”, source references or source footers in the video or narration.
