@@ -274,3 +274,29 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 - Never invent syllabus rules, statutory percentages, formulae, or official values.
 - Keep exact English exam terminology visible even when the narration explains it in Chinese.
 - End each section with a concise exam-focused takeaway.
+
+### 6A. Interactive section-end quizzes
+
+For each major section, add one short English-first A–D application question using `visual_quiz`. Keep the card at the end of the section's narration and do not add quiz speech to the TTS transcript.
+
+```python
+visual_quiz(
+    bs, "s1", "final spoken anchor phrase",
+    "Which cost is an indirect production cost?",
+    [
+        {"id": "a", "text": "Flour used in one loaf"},
+        {"id": "b", "text": "Factory electricity"},
+        {"id": "c", "text": "Direct labour"},
+        {"id": "d", "text": "Packaging traced to one order"},
+    ],
+    "b",
+    "Factory electricity supports production generally and is shared across products."
+)
+```
+
+- Exactly four options; every option has a stable, unique `id`. The `correct` field stores that ID, never the visible letter.
+- The player randomizes option order on load and retry, then assigns A/B/C/D to the new positions. Correctness remains attached to the stable ID.
+- After selection, disable all options, highlight the correct answer, show concise reasoning, and offer Retry / Continue.
+- For scenes with quiz data, playback pauses at the section boundary until the learner answers and chooses Continue. The final section's Continue opens the lesson end card.
+- Add `"quiz": { ... }` to the matching scene definition and render a matching `visual_quiz(...)` card in its board. `build_player.py` validates that configured quiz scenes have a corresponding card.
+- Keep questions focused on one concept or a short business scenario. Do not use a trick question or ambiguous distractors. If a lesson has no appropriate checkpoint for a minor subsection, use one at the end of the major section instead.
