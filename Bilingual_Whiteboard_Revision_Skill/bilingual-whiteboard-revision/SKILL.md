@@ -163,6 +163,7 @@ Let `SK` be this skill's directory and `P` the project directory; `ORIENT=$(pyth
 
 ### 2. Pre-TTS budget & layout pass (zero TTS quota)
 ```bash
+python3 -m unittest discover -s "$SK/scripts" -p 'test_*.py'
 python3 "$SK/scripts/build_voice.py" "$P" --estimate
 python3 "$P/build_boards.py"
 python3 "$SK/scripts/build_player.py" "$P"
