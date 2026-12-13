@@ -1,11 +1,11 @@
 ---
 name: bilingual-whiteboard-revision
-description: Build self-contained teacher-whiteboard revision animations (offline HTML first, MP4 only after approval) in BOTH Landscape 16:9 PPT fullscreen (1280×720) and Portrait 9:16 (540×960) with synchronized bilingual English-first + Chinese voiceover, sequential top-to-bottom full-board reveals, hand-drawn red-pen circles / underlines / animated highlighter pen, and ducked Lo-Fi BGM. Supports QUICK mode (3–5 min rapid comprehension at natural 1.0x pace) and FULL mode (complete walkthrough, one topic/section per board). ALWAYS ask landscape vs portrait first. Use whenever a user provides lecture notes, exam guides, or revision templates and wants a whiteboard explainer video/animation, PPT-style revision slides with voiceover, bilingual revision player, or synchronized audio-visual study boards.
+description: Build self-contained teacher-whiteboard revision animations (offline HTML first, MP4 only after approval) in BOTH Landscape 16:9 PPT fullscreen (1280×720) and Portrait 9:16 (540×960) with English-first academic screens and Mandarin-first Chinese voiceover that naturally retains key English exam terminology, sequential top-to-bottom full-board reveals, hand-drawn red-pen circles / underlines / animated highlighter pen, and ducked Lo-Fi BGM. Supports QUICK mode (3–5 min rapid comprehension at natural 1.0x pace) and FULL mode (complete walkthrough, one topic/section per board). ALWAYS ask landscape vs portrait first. Use whenever a user provides lecture notes, exam guides, or revision templates and wants a whiteboard explainer video/animation, PPT-style revision slides with voiceover, bilingual revision player, or synchronized audio-visual study boards.
 ---
 
 # Bilingual Whiteboard Revision (Landscape 16:9 & Portrait 9:16 · HTML + Voiceover + Lo-Fi BGM)
 
-Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms get **underlined & swiped with an animated highlighter pen**, every board fills **top-to-bottom with no dead lower space**, English leads visually and verbally with Chinese immediately after, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
+Turn lecture notes into a **whiteboard revision animation** where blocks appear **in the exact order they are narrated**, key numbers get **hand-circled in red pen**, key terms get **underlined & swiped with an animated highlighter pen**, every board fills **top-to-bottom with no dead lower space**, English leads visually for exam preparation, while spoken narration is primarily natural Mandarin with important English academic terms woven into the explanation, and narration stays at **native 1.0x original pitch** (never sped up or chipmunk-shifted to fit a time limit).
 
 ## Read These References Before Building
 1. **`references/visual-teaching-methodology.md`** — **Mandatory teaching design spec**: concept simplification, English-first academic screens, concept-to-visual selection, speech-aligned subtitles, active-recall checkpoints, and source fidelity.
@@ -87,10 +87,10 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
    - Author DOM top-to-bottom, left-to-right first, then narrate that exact order.
    - Every `.anim` block/annotation uses a **verbatim anchor phrase** from `tts`. `build_player.py` runs `BoardScript.validate_all()` and **fails the build** on out-of-order anchors; never bypass this check.
    - Bottom `.takeaway` anchors to a closing phrase **at/after the last table/card anchor**. Dimension-by-dimension comparisons use `.bi-table` row reveals, not whole-column dumps.
-6. **English-first exam screen**:
+6. **English-first exam screen + Mandarin-first voice-over**:
    - On screen, all titles, definitions, labels, formulas, explanations and quiz options are primarily **English**.
    - Add Chinese only as a short parenthetical gloss after selected key terms, e.g. `Manufacturing Overhead（制造间接费用）`. Do not duplicate every English sentence as a full Chinese paragraph.
-   - Narration may explain naturally in Mandarin while retaining and pronouncing exact English academic terms. FULL mode explains all important content; QUICK mode gives concise concept-first explanations.
+   - Narration must be primarily natural Mandarin Chinese. Explain concepts, definitions, processes and calculations in Chinese, while naturally inserting and clearly pronouncing important English academic terms exactly as written in the source. Do not narrate the whole lesson in English and then translate it into Chinese. FULL mode explains all important content; QUICK mode gives concise concept-first explanations.
 7. **Self-contained & high-contrast UI**:
    - Inline all CSS/JS/SVG/base64 MP3s; zero CDN fonts/scripts/images (preview runs without network).
    - Dark `#1E2430` table headers use `#FFFFFF` EN / `#CBD5E1` ZH; numbers right-aligned with `tabular-nums`, negatives as `(60,000)`.
@@ -254,7 +254,7 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 
 ### Teaching rules
 1. **Concept before content volume**: identify the core idea, why it matters, its essential parts/relationship, one practical situation, and the exam takeaway. Explain in the simplest accurate way.
-2. **English-first screen**: all academic titles, definitions, labels, formulae, and quiz options use English. Add concise Chinese glosses in parentheses after selected key terms, e.g. `Manufacturing Overhead（制造间接费用）`. Avoid duplicating every sentence in Chinese.
+2. **English-first screen + Mandarin-first narration**: all academic titles, definitions, labels, formulae, and quiz options use English. Add concise Chinese glosses in parentheses after selected key terms, e.g. `Manufacturing Overhead（制造间接费用）`. Spoken narration must be primarily Mandarin Chinese, naturally incorporating important English exam terminology. Do not read a full English explanation and then repeat it in Chinese.
 3. **FULL mode overview**: begin with an overall mind map, then teach each branch in a separate coherent section. Return to the map during the final recap.
 4. **Visual intelligence**: choose a visual based on the concept (illustrated scene, process flow, decision tree, chart, timeline, formula diagram, hierarchy, or comparison). Do not force every scene into cards or mind maps.
 5. **Practical grounding**: when a concept is abstract, show a simple business situation first, then map visible objects/actions to the correct academic terminology. Label invented figures as illustrative.
@@ -274,6 +274,7 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 - Source material remains authoritative. Distinguish source facts, clarifications, and illustrative examples.
 - Never invent syllabus rules, statutory percentages, formulae, or official values.
 - Keep exact English exam terminology visible even when the narration explains it in Chinese.
+- **Never mention the source or how the lesson was prepared in the spoken narration or subtitles.** Do not say “according to the PDF”, “based on the provided document”, “in these notes”, or similar source-referencing phrases. Teach directly as a lecturer; source material is for accuracy only and must never become part of the lesson dialogue.
 - End each section with a concise exam-focused takeaway.
 
 ### 6A. Interactive section-end quizzes
