@@ -1,6 +1,6 @@
 ---
 name: bilingual-whiteboard-revision
-description: Build self-contained teacher-whiteboard revision animations (offline HTML first, MP4 only after approval) in BOTH Landscape 16:9 PPT fullscreen (1280×720) and Portrait 9:16 (540×960) with English-first academic screens and Mandarin-first Chinese voiceover that naturally retains key English exam terminology, sequential top-to-bottom full-board reveals, hand-drawn red-pen circles / underlines / animated highlighter pen, and ducked Lo-Fi BGM. Supports QUICK mode (3–5 min rapid comprehension at natural 1.0x pace) and FULL mode (complete walkthrough, one topic/section per board). ALWAYS ask landscape vs portrait first. Use whenever a user provides lecture notes, exam guides, or revision templates and wants a whiteboard explainer video/animation, PPT-style revision slides with voiceover, bilingual revision player, or synchronized audio-visual study boards.
+description: Build self-contained teacher-whiteboard revision animations (offline HTML first, MP4 only after approval) in BOTH Landscape 16:9 PPT fullscreen (1280×720) and Portrait 9:16 (540×960) with English-first academic screens and Mandarin-first Chinese voiceover that naturally retains key English exam terminology, sequential top-to-bottom full-board reveals, selective red-pen circles / underlines (no yellow highlighter or yellow live-highlight backgrounds), and ducked Lo-Fi BGM. Supports QUICK mode (3–5 min rapid comprehension at natural 1.0x pace) and FULL mode (complete walkthrough, one topic/section per board). ALWAYS ask landscape vs portrait first. Use whenever a user provides lecture notes, exam guides, or revision templates and wants a whiteboard explainer video/animation, PPT-style revision slides with voiceover, bilingual revision player, or synchronized audio-visual study boards.
 ---
 
 # Bilingual Whiteboard Revision (Landscape 16:9 & Portrait 9:16 · HTML + Voiceover + Lo-Fi BGM)
@@ -9,7 +9,7 @@ Turn lecture notes into a **whiteboard revision animation** where blocks appear 
 
 ## Read These References Before Building
 1. **`references/visual-teaching-methodology.md`** — **Mandatory teaching design spec**: concept simplification, English-first academic screens, concept-to-visual selection, speech-aligned subtitles, active-recall checkpoints, and source fidelity.
-2. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline / highlighter spec, and player chrome. Do not invent a different visual style.
+2. **`references/ui-design-system.md`** — **Mandatory UI spec**: exact portrait & landscape pixel zones, CSS tokens, font sizes/weights, bolding rules, color tokens, dark-header contrast law, `.fill-col` grow-only distribution, 3-layer cards, calculation-table column math, red-pen circle / underline spec (yellow highlighter disabled), and player chrome. Do not invent a different visual style.
 3. **`references/authoring-and-sync.md`** — **Mandatory pacing & sync spec**: QUICK-mode weight budgets (`4.73 units/s`), one-topic-per-board & orientation height budgets, AV-order + nested-annotation anchoring laws, bilingual phrasing, TTS chunking & filter-safe wording, and native-sample-rate / `preservesPitch` rules.
 
 ---
@@ -69,7 +69,7 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
    - Keep sparse cards from looking hollow by adding an **English case/evidence line (`.en-sub`)** and **KPI/tag pills (`.tag-row`)** for the SAME topic.
 3. **Teacher pen annotations on every board (`bs.hl` / `bs.ul` / `bs.circle`)**:
    - Circle **decisive numbers & conclusions** (`800,000`, `Gap = 0 ✓`, `SPI 0.08`, `80–90%`, `(15,000)`) with `bs.circle(...)` — the red marker pen physically draws a continuous closed loop when spoken.
-   - Swipe **core terms & row labels** with `bs.hl(..., color="yellow"|"pink"|"sky")` — the amber highlighter pen wipes the highlight band left→right when spoken.
+   - Do not use animated yellow/pink/sky highlighter swipes or yellow background highlights. Use clean typography, spacing, labels and restrained data-identity colors. Red circles/underlines may remain selective when they clarify a key number or condition.
    - Circles and underlines must be **continuous, unbroken strokes**: one SVG subpath per mark, closed loop for circles, rounded joins/caps, and a solid stroke once the drawing finishes. Never use a segmented/dotted path or multiple disconnected `M` subpaths for one annotation. Inspect animation at start/mid/end and after seek/replay for gaps or clipping.
    - Underline **trap conditions & qualifiers** (`Lower = Better`, `design stage`, `after delivery`) with `bs.ul(...)` — hand-drawn wavy stroke.
    - **Highlight every card’s key term(s)** with `bs.hl`, including small cards and comparison cells; highlight every meaningful key term, not whole paragraphs. There is no fixed per-board maximum: split dense boards rather than skip highlights. All highlighted, underlined, and circled text (including nested Chinese and numbers) must be bold. Use visibly broad highlighter bands. Nested anchors must follow parent block anchor in spoken order (see §3 of `authoring-and-sync.md`).
@@ -77,7 +77,7 @@ When a concept benefits from a visual, the skill can generate a relevant illustr
 
 4. **Traceable question-to-answer data colors**:
    - Assign each distinct input or scenario a consistent `.datum-blue`, `.datum-purple`, `.datum-green`, `.datum-red`, or `.datum-orange` identity. Repeat that same color wherever the same input occurs in question, formula, intermediate working and answer; carry the mapping across split pages. Label each input so colors are not the only cue. Do not confuse a derived result with an input; use a neutral bold result or a labeled new color, retaining source colors on the terms used to calculate it. Never suggest a complete result belongs to only one input when it combines several.
-   - On dark headers use white text with an underline, preserving identification via labels; ensure readability, and split crowded content rather than reduce font size. Manually verify each card has a visible highlighted key term and each color mapping remains consistent.
+   - On dark headers use white text with an underline, preserving identification via labels; ensure readability, and split crowded content rather than reduce font size. Manually verify bilingual labels, readable spacing and consistent data colors; there must be no yellow highlight backgrounds or animated highlighter.
 
 4. **Original voice, no pitch/speed distortion**:
    - Read every TTS WAV's real sample rate (often **24,000 Hz**). **Never** treat 24 kHz samples as 44.1 kHz.
@@ -262,6 +262,7 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 7. **Uncluttered boards**: one learning objective and one dominant visual focus per board. Remove repeated text, unnecessary jargon, and decorative motion that competes with the concept.
 
 ### Subtitle and player requirements
+- **All subtitles must be horizontally centered** (`text-align:center`) in the subtitle safe area in both portrait and landscape. Center the subtitle container and each caption line; never left-align captions. Keep the existing safe-area separation and exact speech synchronization.
 - Subtitles must reproduce the narration exactly, including any English technical terms spoken within Mandarin explanation. The board remains English-first; subtitles follow the actual voice.
 - For new projects, use timestamped cues with `start`, `end`, and `text` (verbatim spoken phrase). Do not place a translated duplicate under exact-speech captions. Existing `en`/`zh` cue pairs remain backward-compatible.
 - Use word/phrase-level timestamps from TTS or forced alignment against the final audio. Do not rely on uniform character-weight timing for subtitle display.
@@ -271,6 +272,7 @@ Before authoring any board, follow `references/visual-teaching-methodology.md`. 
 - Preserve playback position, audio continuity, subtitle state, and scene state when entering or leaving fullscreen.
 
 ### Source and exam fidelity
+- Never display PDF page numbers, page references, source labels, citations, “PDF content”, “based on the notes”, or any source-origin footer on the teaching board or player. Source material is for internal accuracy only.
 - Source material remains authoritative. Distinguish source facts, clarifications, and illustrative examples.
 - Never invent syllabus rules, statutory percentages, formulae, or official values.
 - Keep exact English exam terminology visible even when the narration explains it in Chinese.
@@ -302,3 +304,19 @@ visual_quiz(
 - For scenes with quiz data, playback pauses at the section boundary until the learner answers and chooses Continue. The final section's Continue opens the lesson end card.
 - Add `"quiz": { ... }` to the matching scene definition and render a matching `visual_quiz(...)` card in its board. `build_player.py` validates that configured quiz scenes have a corresponding card.
 - Keep questions focused on one concept or a short business scenario. Do not use a trick question or ambiguous distractors. If a lesson has no appropriate checkpoint for a minor subsection, use one at the end of the major section instead.
+
+
+## Latest user-critical teaching and visual rules (highest priority)
+
+These rules override any older conflicting examples or styling notes in this skill:
+
+1. **Every academic visual must be bilingual.** Every mind-map node, branch, flowchart step, decision label, comparison row/cell, chart category, diagram label, formula label and key concept must show its English wording plus its Chinese meaning. For short Chinese meanings, place them beside the English in parentheses, e.g. `Capital Allowance（资本津贴）`. For longer Chinese meanings, put the Chinese translation on a separate line immediately below the English. Never leave a mind map or diagram English-only.
+2. **Keep the English exam term intact.** Do not replace English with Chinese. English first, Chinese directly beside it or directly below it. Apply this consistently to all visual helpers and hand-authored HTML/SVG.
+3. **Subtitle alignment is always centered.** All live narration subtitles must be horizontally centered in portrait and landscape. Center the text itself, not merely the subtitle box. Preserve exact spoken wording and audio timestamps.
+4. **No source/page references in the student-facing video.** Do not show PDF page numbers, source-page labels, citations, file names, source footers, “PDF content”, or statements about where the material came from. Never say these things in narration either.
+5. **Teach the concept clearly before calculations.** Explain what situation/problem the concept describes, what the concept means, and how the parts relate. Use a simple source-supported example or the original worked question to make the idea concrete. Avoid jumping between definitions, formulas and results without a clear sequence.
+6. **Working must be step-by-step and animated.** Present one step at a time in the exact calculation order. Reveal each figure only when it is explained; identify what the number represents, where it comes from in the question, why it is used, the operation being performed, and what the intermediate/final result means. Do not dump the whole calculation at once or show unexplained numbers. Use a clear visual/graphic alongside the working when it helps explain the relationship. Do not invent figures or examples absent from the supplied material.
+7. **Preserve the complete original question.** When teaching a worked question, reproduce the entire question exactly as supplied, including all wording, assumptions, figures, subparts and requirements. Do not shorten, paraphrase, omit details, or replace it with a newly invented scenario. Then solve it in clearly numbered steps. If a question is too dense for one board, split it across boards without changing or omitting its text.
+8. **Remove yellow highlighting.** Do not use yellow highlight swipes, yellow highlighted words, yellow live-block backgrounds, or blanket per-card highlights. Keep the board clean. Retain only restrained red circles/underlines where genuinely useful; do not decorate every term.
+9. **Restore the first-version strengths instead of continually redesigning.** Before changing implementation, compare V2 with the original first-version implementation and its history (use the V2 branch's Git history and compare against `main` read-only if that is where the first version lives). Identify features the user intentionally established in V1 and which V2 lost or weakened. Restore those features selectively without changing `main`, breaking V2 improvements, or inventing a new design system. Report the comparison and any restored features.
+10. **Optimize for fast understanding.** The goal is for students to quickly understand the concept and then recognise/use the English exam terminology. Do not add process commentary, source explanations, or decorative complexity that distracts from learning.
