@@ -209,7 +209,11 @@ def align_project(project: str, language: str = "zh", device: str = "cpu",
         if "".join(parts) != scene["tts"]:
             raise ValueError(f"Scene {sid}: ''.join(parts) must exactly equal tts.")
         part_durs = tl.get("part_durs") or []
-        if len(part_durs) != len(parts):
+        # build_voice.py accepts either one complete final_{id}.wav or the
+        # individual final_{id}_pN.wav chunks. Match whichever layout it used.
+        if len(part_durs) == 1 and len(parts) > 1:
+            parts = [scene["tts"]]
+        elif len(part_durs) != len(parts):
             raise ValueError(f"Scene {sid}: timeline part_durs do not match scenes.parts.")
         part_gap = float(tl.get("part_gap", 0.0))
         cursor = 0.0
