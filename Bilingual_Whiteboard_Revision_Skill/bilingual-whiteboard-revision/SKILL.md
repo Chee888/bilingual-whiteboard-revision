@@ -225,6 +225,7 @@ python3 "$SK/scripts/qa_player.py" "$P/whiteboard_${ORIENT}.html"
 Must end with **`QA PASSED ✅`**:
 - Every board fills **≥ 82%** (target ~100%) of `.canvas` with zero `OVERFLOW`, `OVERLAP`, `TEXT_SPILL`, `SMALL_FONT`, `TIGHT_GAP`, or `DARK_HEADER`.
 - `voice.duration ≈ bgm.duration ≈ TOTAL`; `preservesPitch: True`; default `rate: 1`; live voice–BGM drift `< 0.08 s`; zero JS errors.
+- With real embedded audio, browser QA also seeks into the first quiz section, verifies voice/BGM stop at the section boundary with the quiz visible, then answers and confirms playback resumes beyond that boundary. Estimated/silent layout fixtures do not count as real-audio pause/resume verification.
 - **Visually open** the densest board screenshot AND one mid-annotation frame (red pen mid-circle / highlighter swipe), then call `present_file` on `whiteboard_${ORIENT}.html`.
 
 ---
