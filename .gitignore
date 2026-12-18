@@ -7,7 +7,7 @@ revision_project/audio/
 revision_project/shots/
 revision_project/shots_final/
 revision_project/qa_layout.html
-revision_project/player.html
+# revision_project/player.html  (published via release asset)
 revision_project/boards.html
 revision_project/qa_final.log
 revision_project/qa_report.json
