@@ -95,8 +95,8 @@ def build(bs):
     b3 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Coefficient of Variation 变异系数", "<b>Coefficient of Variation 变异系数</b>", off=-0.05)
-        + "</b> = σ ÷ mean</div>"
-        '<div class="zh">变异系数 = 标准差 ÷ 均值</div>',
+        + "</b> = σ ÷ mean · <b>B &amp; D: both CV 24.1%, different σ</b></div>"
+        '<div class="zh">变异系数 = 标准差 ÷ 均值；<b>B、D 产品都是 24.1%，标准差却不同</b></div>',
         sid, "Coefficient of Variation 变异系数", cls="panel", track=True)
     b4 = bs.el(
         "div",
@@ -130,8 +130,8 @@ def build(bs):
     b3 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Risk averter 风险厌恶者", "<b>Risk averter 风险厌恶者</b>", off=-0.05)
-        + "</b> picks the stable <b>A</b> (~100k for sure)</div>"
-        '<div class="zh">风险厌恶者：选稳定的 A（稳拿约 100,000）</div>'
+        + "</b> picks the stable <b>A</b> (90k–110k, sure)</div>"
+        '<div class="zh">风险厌恶者：选稳定的 A（每年稳定 90,000–110,000）</div>'
         '<div class="tag-row"><span class="tag">Lock the sure thing</span></div>',
         sid, "Risk averter 风险厌恶者", cls="panel", track=True)
     b4 = bs.el(
@@ -188,8 +188,8 @@ def build(bs):
     b3 = bs.el(
         "div",
         '<div class="en"><b>Build:</b> draw ' + bs.hl(sid, "画法从左往右展开", "left → right", off=-0.05)
-        + " — actions first, then events + probabilities</div>"
-        '<div class="zh"><b>画法：</b>从左往右展开，先列方案，再列每种结果并标概率</div>',
+        + " — actions first, then events + probabilities (Σp = 1)</div>"
+        '<div class="zh"><b>画法：</b>从左往右展开，先列方案，再列每种结果并标概率；<b>每节点概率和 = 1</b></div>',
         sid, "画法从左往右展开", cls="panel", track=True)
     b4 = bs.el(
         "div",
@@ -221,7 +221,7 @@ def build(bs):
         sid, "比较拿到信息前后", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>Without info:</b> ' + bs.hl(sid, "没有额外信息时", "choose machine A — EV £650,000", off=-0.05) + "</div>"
+        '<div class="en"><b>Without info (Ex 11.3):</b> ' + bs.hl(sid, "没有额外信息时", "choose machine A — EV £650,000", off=-0.05) + "</div>"
         '<div class="zh">无额外信息：选机器 A，期望值 650,000 英镑</div>',
         sid, "没有额外信息时", cls="panel", track=True)
     b4 = bs.el(
@@ -232,7 +232,7 @@ def build(bs):
     b5 = bs.el(
         "div",
         bi("<b>Formula:</b> " + bs.hl(sid, "所以完全信息的价值", "EVPI = 750,000 − 650,000 = £100,000", off=-0.05)
-           + " — the ceiling on the info fee",
+           + " — the ceiling on the info fee · real life: imperfect info, same method, smaller value",
            "<b>公式：</b>完全信息的价值 = 750,000 − 650,000 = 100,000 英镑，就是信息费上限"),
         sid, "所以完全信息的价值", cls="takeaway", track=True)
     out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5))
@@ -309,8 +309,8 @@ def build(bs):
     b1 = bs.el(
         "div",
         '<div class="en">' + bs.hl(sid, "Seeprint Limited", "<b>Seeprint Limited</b>", off=-0.05)
-        + " : a print shop — classify every cost before calculating</div>"
-        '<div class="zh"><b>Seeprint 有限公司：</b>先给每项成本分类，再计算</div>',
+        + " : £16/unit · normal capacity 50,000/yr — classify every cost first</div>"
+        '<div class="zh"><b>Seeprint 有限公司：</b>每册售价 16 英镑、正常产能 5 万册/年，先给每项成本分类</div>',
         sid, "Seeprint Limited", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     c1 = bs.el(
         "div",

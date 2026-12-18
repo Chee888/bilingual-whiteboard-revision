@@ -27,6 +27,14 @@ def weight(ch: str) -> float:
     return 0.15
 
 
+# User requirement: every element must POP ~1s BEFORE its phrase is spoken.
+POP_LEAD = 0.75  # added to all authored offs (block -0.25 -> -1.00, etc.)
+
+
+def _lead(off: float) -> float:
+    return round(off - POP_LEAD, 3)
+
+
 def text_weight(s: str) -> float:
     return sum(weight(c) for c in s)
 
@@ -63,6 +71,20 @@ class BoardScript:
             self.TL = {x["id"]: x for x in json.load(open(timeline_path, encoding="utf-8"))}
         self._warnings = []
 
+    @staticmethod
+    def _warp(align, idx):
+        """Piecewise-linear char->sec warp from audio-derived anchors [[char, sec], ...]."""
+        if idx <= align[0][0]:
+            return align[0][1]
+        for k in range(1, len(align)):
+            c0, t0 = align[k - 1]
+            c1, t1 = align[k]
+            if idx <= c1:
+                if c1 == c0:
+                    return t1
+                return t0 + (idx - c0) / (c1 - c0) * (t1 - t0)
+        return align[-1][1]
+
     def _locate(self, sid: str, phrase: str):
         """Return (seconds_from_voice_start, char_idx) using real part_durs when available."""
         sc = self.S[sid]
@@ -70,6 +92,9 @@ class BoardScript:
         idx = tts.find(phrase)
         if idx < 0:
             raise ValueError(f"[{sid}] anchor phrase not found verbatim in tts: {phrase!r}")
+        al = sc.get("align")
+        if al and len(al) >= 2:
+            return round(self._warp(al, idx), 3), idx
         parts = sc.get("parts") or [tts]
         tl = self.TL.get(sid)
         if tl:
@@ -112,6 +137,7 @@ class BoardScript:
            ink: str = "black", style: str = "", timing: str = "frac", extra: str = "") -> str:
         if kind == "draw" or tag == "path":
             raise ValueError("Use bs.svg_path() / bs.path() for SVG strokes; never emit raw <path> outside <svg>.")
+        off = _lead(off)
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         tr = ' data-track="1"' if track else ""
         st = f' style="{style}"' if style else ""
@@ -123,6 +149,7 @@ class BoardScript:
     def path(self, d: str, sid: str, phrase: str, off: float = -0.2, dur: float = 0.5,
              color: str = "#D6353B", w: float = 3.0, timing: str = "frac") -> str:
         """Inner <path> with pathLength=1. ALWAYS embed inside an <svg> via svg_path()."""
+        off = _lead(off)
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         ink = "blue" if color.upper() == "#1D5BD6" else ("black" if color.upper() == "#1E2430" else "red")
         anc = _html.escape(phrase, quote=True)
@@ -134,6 +161,7 @@ class BoardScript:
            color: str = "yellow", timing: str = "frac") -> str:
         """Animated HIGHLIGHTER PEN swipe across key words inside a block.
         color: 'yellow' (default) | 'pink' | 'sky'. Anchor `phrase` MUST appear at/after the parent block's anchor."""
+        off = _lead(off)
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         anc = _html.escape(phrase, quote=True)
         ccls = f" {color}" if color in ("pink", "sky") else ""
@@ -143,6 +171,7 @@ class BoardScript:
     def ul(self, sid: str, phrase: str, text: str, off: float = -0.15, dur: float = 0.40,
            color: str = "#D6353B", w: float = 2.5, timing: str = "frac") -> str:
         """Hand-drawn wavy marker UNDERLINE under an inline key term or trap condition."""
+        off = _lead(off)
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         ink = "blue" if color.upper() == "#1D5BD6" else ("black" if color.upper() == "#1E2430" else "red")
         anc = _html.escape(phrase, quote=True)
@@ -157,6 +186,7 @@ class BoardScript:
                color: str = "#D6353B", w: float = 2.6, timing: str = "frac") -> str:
         """Hand-drawn continuous closed RED-PEN CIRCLE around a decisive number or key conclusion.
         Use for key figures (800,000 · Gap = 0 · SPI 0.08 · 80–90%) and final recommendations."""
+        off = _lead(off)
         attr = f'data-at="{self.at(sid, phrase, off)}"' if timing == "abs" else f'data-frac="{self.frac(sid, phrase)}" data-off="{off}"'
         ink = "blue" if color.upper() == "#1D5BD6" else "red"
         anc = _html.escape(phrase, quote=True)

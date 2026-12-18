@@ -111,9 +111,9 @@ def build(bs):
         sid, "不接的理由", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>Risk to check:</b> at £5.50 materials the 40k order makes only '
-        + bs.circle(sid, "八万四", "84,000", off=-0.15) + " (&lt; 132,000); 50k still makes 140,000</div>"
-        '<div class="zh"><b>风险：</b>材料涨到 5.5 时，四万册只有 84,000，低于 132,000；五万册还有 140,000</div>',
+        '<div class="en"><b>Risk to check:</b> £5.50 materials → 40k = '
+        + bs.circle(sid, "八万四", "84,000", off=-0.15) + " (&lt; 132,000), 50k = 140,000; at 120% capacity, indirect materials → 74,400</div>"
+        '<div class="zh"><b>风险：</b>材料 5.5 时四万册 84,000（&lt;132,000），五万册 140,000；120% 产能时间接材料涨到 74,400</div>',
         sid, "风险要看清楚", cls="warn-bar", track=True)
     b5 = bs.el(
         "div",
@@ -233,9 +233,9 @@ def build(bs):
                 + td(profit) + td(weighted) + "</div>")
 
     rows16 = (
-        r16("Popular 热门", "热门", "Buy 500", "买 500", "600", "270")
-        + r16("Lesser-known 小有名气", "小有名气", "Buy 300", "买 300", "225", "67.5")
-        + r16("Unknown 无人知晓", "无人知晓", "Buy 200", "买 200", "120", "30")
+        r16("Popular 0.45", "热门", "Buy 500", "买 500", "600", "270")
+        + r16("Lesser-known 0.3", "小有名气", "Buy 300", "买 300", "225", "67.5")
+        + r16("Unknown 0.25", "无人知晓", "Buy 200", "买 200", "120", "30")
         + r16("<b>With prediction</b>", "<b>有预测</b>", "", "",
               "", "<b>" + bs.circle(sid, "三百六十七点五", "367.5", off=-0.15) + "</b>",
               cls="tr total blue-row")
@@ -292,9 +292,9 @@ def build(bs):
     b5 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Material Y", "<b>Material Y 材料 Y</b>", off=-0.05)
-        + "</b> obsolete stock → scrap value −£2/unit (book £3.5 written off): first 8,000 units cost "
+        + "</b> obsolete stock (16,000 units) → scrap value −£2/unit (book £3.5 written off): first 8,000 units cost "
         + bs.circle(sid, "省下两英镑的处理费", "−£4", off=-0.15) + " · beyond → £8 to buy</div>"
-        '<div class="zh"><b>材料 Y：</b>过时库存，用一件省 2 英镑处理费：前 8,000 件相关成本 −4，超出部分按 4 英镑买（+8）</div>',
+        '<div class="zh"><b>材料 Y：</b>过时库存 16,000 单位，用一件省 2 英镑处理费：前 8,000 件 −4，超出 +8</div>',
         sid, "Material Y", cls="panel red-panel", track=True)
     tk = bs.el(
         "div",

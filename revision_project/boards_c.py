@@ -87,8 +87,8 @@ def build(bs):
     sid = "s23"
     b1 = bs.el(
         "div",
-        '<div class="en">Run TARA in <b>four steps</b> — in this order, every time</div>'
-        '<div class="zh">TARA 分四步走 — 每次都按这个顺序</div>',
+        '<div class="en">Run TARA in <b>four steps</b> — every time; all four written = full marks</div>'
+        '<div class="zh">TARA 分四步走 — 每次都按这个顺序；<b>四步写全才拿满分</b></div>',
         sid, "TARA 分四步走", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     steps = []
     for n, anchor, name, zh, sub in [
@@ -108,8 +108,8 @@ def build(bs):
     tk = bs.el(
         "div",
         bi("<b>Closed loop:</b> " + bs.hl(sid, "四步形成闭环", "re-rate whenever infrastructure changes", off=-0.05)
-           + " — risk scores are never a one-off table",
-           "<b>闭环：</b>基础设施一变就重新评级，风险评分不是一次性表格"),
+           + " — never a one-off table; each step needs a system &amp; owner",
+           "<b>闭环：</b>基础设施一变就重新评级；每步落到具体系统与负责人，不能只写概念"),
         sid, "四步形成闭环", cls="takeaway", track=True)
     out.append(bs.scene(sid, b1 + grid + tk))
 
