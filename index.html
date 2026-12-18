@@ -31,28 +31,36 @@
   <h1>Chapter 11 — Revision Deliverables 第十一章复习资料</h1>
   <div class="sub">Click a card — each opens in a new tab. 点击卡片，新标签页打开。</div>
 
-  <a class="card" href="revision_project/player.html" target="_blank" rel="noopener">
+  <a class="card" href="revision_project/player.html" target="_blank" rel="noopener" onclick="return go(event, this.href)">
     <span class="tag">🎬 VIDEO 视频</span>
     <div class="t">Bilingual Whiteboard Revision — 28 scenes · 22:38</div>
     <div class="d">Full walkthrough: concepts + Seeprint / Ticket Agent / Warren worked answers + TARA · EN-first + 中文 narration · QA passed</div>
     <div class="path">/revision_project/player.html</div>
   </a>
 
-  <a class="card" href="deliverables/bilingual_lecture_notes.pdf" target="_blank" rel="noopener">
+  <a class="card" href="deliverables/bilingual_lecture_notes.pdf" target="_blank" rel="noopener" onclick="return go(event, this.href)">
     <span class="tag red">📝 PDF 讲义</span>
     <div class="t">Bilingual Lecture Notes (5 pages) — incl. TARA framework</div>
     <div class="d">EN-first + 中文 · formulas · Q1–Q3 worked answers · Week 9 TARA note · exam cheat sheet</div>
     <div class="path">/deliverables/bilingual_lecture_notes.pdf</div>
   </a>
 
-  <a class="card" href="deliverables/quiz.html" target="_blank" rel="noopener">
+  <a class="card" href="deliverables/quiz.html" target="_blank" rel="noopener" onclick="return go(event, this.href)">
     <span class="tag green">✅ QUIZ 测验</span>
     <div class="t">Interactive Quiz — 3 accounting + 6 TARA MCQs</div>
     <div class="d">Instant answers with bilingual explanations · score &amp; streak · retry</div>
     <div class="path">/deliverables/quiz.html</div>
   </a>
 
-  <div class="note">If Chrome still blocks a page, copy its <b>path</b> above and open it from the file cards in the chat instead. 若仍被拦截，请改用聊天中的文件卡片打开。</div>
+  <div class="note">If a card does nothing, right-click it → “Open link in new tab”, or paste the URL shown in the address bar after opening this page. 若点击无反应，请右键 → 在新标签页打开。 <br>Offline option: <b>github.com/Chee888/bilingual-whiteboard-revision</b> → revision_project/player.html → Download → open the file. 离线方案：从 GitHub 下载 player.html 后双击打开。</div>
 </div>
+<script>
+function go(e, url) {
+  e.preventDefault();
+  try { var w = window.open(url, "_blank"); if (w) { w.focus && w.focus(); return false; } } catch (err) {}
+  setTimeout(function () { location.href = url; }, 250);
+  return false;
+}
+</script>
 </body>
 </html>
