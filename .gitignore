@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+tools/node_modules/
+tools/*.tgz
+deliverables/fonts/
+revision_project/audio/
+revision_project/shots/
+revision_project/shots_final/
+revision_project/qa_layout.html
+revision_project/player.html
+revision_project/boards.html
+revision_project/qa_final.log
+revision_project/qa_report.json
+revision_project/qa_err.txt
+revision_project/block_heights.json
+tools/

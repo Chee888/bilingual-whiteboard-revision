@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s21", "chip": "TARA", "pill": "21 · What is TARA", "group": "TARA",
+    "head_en": "What is the TARA Framework?", "head_zh": "什么是 TARA 框架", "head_anchor": "TARA 是一张结构化的风险矩阵",
+    "tts": "Week 9，进入 TARA 框架。TARA 是一张结构化的风险矩阵，按照 likelihood 可能性和 severity 严重性给威胁分类，指导管理层行动。它有两个含义：在公司治理里，TARA 定义四种风险处理；在工程领域，ISO 21434 里它是 Threat Analysis and Risk Assessment 威胁分析与风险评估。四种处理分别是：Transfer 转移，把负担交给第三方；Avoid 规避，停止高暴露活动；Reduce 降低，减少概率或影响；Accept 接受，保留低级别的风险。它的价值在于消除分析瘫痪，让每个威胁都对应到明确的行动计划。",
+    "parts": ["Week 9，进入 TARA 框架。TARA 是一张结构化的风险矩阵，按照 likelihood 可能性和 severity 严重性给威胁分类，指导管理层行动。它有两个含义：在公司治理里，TARA 定义四种风险处理；在工程领域，ISO 21434 里它是 Threat Analysis and Risk Assessment 威胁分析与风险评估。四种处理分别是：Transfer 转移，把负担交给第三方；Avoid 规避，停止高暴露活动；Reduce 降低，减少概率或影响；Accept 接受，保留低级别的风险。它的价值在于消除分析瘫痪，让每个威胁都对应到明确的行动计划。"],
+    "cues": [
+      ["TARA 是一张结构化的风险矩阵", "TARA: risk matrix by likelihood × severity", "TARA：按可能性 × 严重性的风险矩阵"],
+      ["它有两个含义", "Governance: 4 responses · ISO 21434: threat analysis", "治理：四种处理 · ISO 21434：威胁分析"],
+      ["四种处理分别是", "Transfer / Avoid / Reduce / Accept", "转移 / 规避 / 降低 / 接受"],
+      ["消除分析瘫痪", "Every threat maps to a clear action", "每个威胁都有明确行动"]
+    ]
+  },
+  {
+    "id": "s22", "chip": "Mat", "pill": "22 · TARA Decision Matrix", "group": "TARA",
+    "head_en": "The TARA Decision Matrix", "head_zh": "TARA 决策矩阵", "head_anchor": "TARA 决策矩阵",
+    "tts": "把可能性和严重性交叉，就得到 TARA 决策矩阵。第一行，高可能性：影响低，用 Reduce 降低，装预防性控制；影响高，必须 Avoid 规避，直接停掉高风险活动。第二行，低可能性：影响低，Accept 接受，监控就好，不用主动干预；影响高，用 Transfer 转移，买保险或者外包给专业伙伴。记忆口诀：高可能就别硬扛，重影响就规避或转移，低而轻就接受。",
+    "parts": ["把可能性和严重性交叉，就得到 TARA 决策矩阵。第一行，高可能性：影响低，用 Reduce 降低，装预防性控制；影响高，必须 Avoid 规避，直接停掉高风险活动。第二行，低可能性：影响低，Accept 接受，监控就好，不用主动干预；影响高，用 Transfer 转移，买保险或者外包给专业伙伴。记忆口诀：高可能就别硬扛，重影响就规避或转移，低而轻就接受。"],
+    "cues": [
+      ["用 Reduce 降低", "High likelihood · low impact → REDUCE", "高可能 · 低影响 → 降低"],
+      ["必须 Avoid 规避", "High likelihood · high impact → AVOID", "高可能 · 高影响 → 规避"],
+      ["Accept 接受", "Low likelihood · low impact → ACCEPT", "低可能 · 低影响 → 接受"],
+      ["用 Transfer 转移", "Low likelihood · high impact → TRANSFER", "低可能 · 高影响 → 转移"]
+    ]
+  },
+  {
+    "id": "s23", "chip": "Flow", "pill": "23 · Four-Step Workflow", "group": "TARA",
+    "head_en": "The Four-Step TARA Workflow", "head_zh": "TARA 四步流程", "head_anchor": "TARA 分四步走",
+    "tts": "TARA 分四步走。第一步，Identify Assets 识别资产：梳理关键的运营和系统。第二步，Analyze Threats 分析威胁：找出漏洞和失效场景。第三步，Rate Risk 评级：把可能性和严重性打分。第四步，Select Treatment 选择处理：指定用 Transfer、Avoid、Reduce 还是 Accept。四步形成闭环，基础设施一变就要重新评级，风险评分不是一次性表格。",
+    "parts": ["TARA 分四步走。第一步，Identify Assets 识别资产：梳理关键的运营和系统。第二步，Analyze Threats 分析威胁：找出漏洞和失效场景。第三步，Rate Risk 评级：把可能性和严重性打分。第四步，Select Treatment 选择处理：指定用 Transfer、Avoid、Reduce 还是 Accept。四步形成闭环，基础设施一变就要重新评级，风险评分不是一次性表格。"],
+    "cues": [
+      ["Identify Assets", "1 · Identify assets: critical operations & systems", "1 · 识别资产：关键运营与系统"],
+      ["Analyze Threats", "2 · Analyze threats: vulnerabilities & failures", "2 · 分析威胁：漏洞与失效场景"],
+      ["Rate Risk", "3 · Rate risk: score likelihood vs severity", "3 · 评级：可能性对严重性打分"],
+      ["四步形成闭环", "4 · Select treatment, then re-rate on any change", "4 · 选择处理，变更即重新评级"]
+    ]
+  },
+  {
+    "id": "s24", "chip": "T/A", "pill": "24 · Transfer & Avoid", "group": "TARA",
+    "head_en": "Mitigation: Transfer vs Avoid", "head_zh": "缓解：转移与规避", "head_anchor": "先看 Transfer 转移",
+    "tts": "四种处理里，先看 Transfer 转移和 Avoid 规避。Transfer 适用于低可能性、高影响的灾难性风险：买网络保险或责任险，把高风险操作外包给专业团队，合同里写清楚赔偿条款，风险和财务负担就转给了第三方。Avoid 适用于高可能性、高影响的风险：停掉脆弱的产品线，删掉不必要的数据收集，禁止未经验证的第三方工具，直接消除暴露面。一句话：转移是让别人扛，规避是让风险消失。",
+    "parts": ["四种处理里，先看 Transfer 转移和 Avoid 规避。Transfer 适用于低可能性、高影响的灾难性风险：买网络保险或责任险，把高风险操作外包给专业团队，合同里写清楚赔偿条款，风险和财务负担就转给了第三方。Avoid 适用于高可能性、高影响的风险：停掉脆弱的产品线，删掉不必要的数据收集，禁止未经验证的第三方工具，直接消除暴露面。一句话：转移是让别人扛，规避是让风险消失。"],
+    "cues": [
+      ["Transfer 适用于", "Transfer: low likelihood · high impact", "转移：低可能 · 高影响"],
+      ["买网络保险", "Insurance · outsourcing · indemnity clauses", "保险 · 外包 · 赔偿条款"],
+      ["Avoid 适用于", "Avoid: high likelihood · high impact", "规避：高可能 · 高影响"],
+      ["转移是让别人扛", "Transfer = someone else carries it; Avoid = gone", "转移 = 别人扛；规避 = 风险消失"]
+    ]
+  },
+  {
+    "id": "s25", "chip": "R/A", "pill": "25 · Reduce & Accept", "group": "TARA",
+    "head_en": "Mitigation: Reduce & Accept", "head_zh": "缓解：降低与接受", "head_anchor": "再看 Reduce 降低",
+    "tts": "再看 Reduce 降低和 Accept 接受。Reduce 分两块：技术控制，比如加密、防火墙、多因素认证；流程与培训，比如定期审计和员工安全演练，用来降低事件发生的概率或影响。Accept 只用于低级别的残余风险：准备应急准备金吸收小额损失，并持续复查，一旦威胁升高就要重新处理。注意：接受不等于忽略，接受也要有记录、有预算、有复查，否则就是隐患。",
+    "parts": ["再看 Reduce 降低和 Accept 接受。Reduce 分两块：技术控制，比如加密、防火墙、多因素认证；流程与培训，比如定期审计和员工安全演练，用来降低事件发生的概率或影响。Accept 只用于低级别的残余风险：准备应急准备金吸收小额损失，并持续复查，一旦威胁升高就要重新处理。注意：接受不等于忽略，接受也要有记录、有预算、有复查，否则就是隐患。"],
+    "cues": [
+      ["技术控制", "Reduce (technical): encryption, firewall, MFA", "降低（技术）：加密、防火墙、多因素认证"],
+      ["流程与培训", "Reduce (process): audits & security drills", "降低（流程）：审计与安全演练"],
+      ["Accept 只用于", "Accept: low-level residual risk only", "接受：仅限低级别残余风险"],
+      ["接受不等于忽略", "Accept = documented, budgeted, reviewed", "接受 = 有记录、有预算、有复查"]
+    ]
+  },
+  {
+    "id": "s26", "chip": "Tips", "pill": "26 · Best Practices", "group": "TARA",
+    "head_en": "Best Practices for TARA", "head_zh": "TARA 落地最佳实践", "head_anchor": "落地 TARA 有四条最佳实践",
+    "tts": "落地 TARA 有四条最佳实践。Start Early 尽早开始：在系统或项目设计阶段就纳入评估。Collaborate Across Teams 跨团队协作：工程、法务、运营的负责人都要参加。Maintain Living Records 维护活文档：基础设施一变就更新风险评分。Assign Clear Ownership 明确责任归属：每个被接受的风险都要有负责人。四条一起做，TARA 才不会变成一次性表格。",
+    "parts": ["落地 TARA 有四条最佳实践。Start Early 尽早开始：在系统或项目设计阶段就纳入评估。Collaborate Across Teams 跨团队协作：工程、法务、运营的负责人都要参加。Maintain Living Records 维护活文档：基础设施一变就更新风险评分。Assign Clear Ownership 明确责任归属：每个被接受的风险都要有负责人。四条一起做，TARA 才不会变成一次性表格。"],
+    "cues": [
+      ["Start Early", "Start early: assess during design phase", "尽早开始：设计阶段就评估"],
+      ["Collaborate Across Teams", "Cross-team: engineering, legal, operations", "跨团队：工程、法务、运营"],
+      ["Maintain Living Records", "Living records: update scores on change", "活文档：一变就更新评分"],
+      ["四条一起做", "Every accepted risk needs a clear owner", "每个被接受的风险要有负责人"]
+    ]
+  },
+  {
+    "id": "s27", "chip": "MAcc", "pill": "27 · TARA × Management Accounting", "group": "TARA",
+    "head_en": "TARA × Management Accounting", "head_zh": "TARA 与管理会计的结合", "head_anchor": "一一对应",
+    "tts": "TARA 和管理会计可以一一对应。Transfer 转移，用成本效益与套期分析，比较保险费和预期损失，比如用远期汇率锁定出口利润。Avoid 规避，用资本预算，风险调整后净现值为负的高风险项目直接拒绝，比如零基预算剔除高超支风险的旧开支。Reduce 降低，用差异与质量成本，拨预算给预防控制，再用作业成本法找出流程瓶颈。Accept 接受，用或有预算，留一小笔运营准备金应对小额差异。把风险处理和会计工具配对，答题就能拿双倍分。",
+    "parts": ["TARA 和管理会计可以一一对应。Transfer 转移，用成本效益与套期分析，比较保险费和预期损失，比如用远期汇率锁定出口利润。Avoid 规避，用资本预算，风险调整后净现值为负的高风险项目直接拒绝，比如零基预算剔除高超支风险的旧开支。Reduce 降低，用差异与质量成本，拨预算给预防控制，再用作业成本法找出流程瓶颈。Accept 接受，用或有预算，留一小笔运营准备金应对小额差异。把风险处理和会计工具配对，答题就能拿双倍分。"],
+    "cues": [
+      ["Transfer 转移", "Transfer → cost-benefit & hedging analysis", "转移 → 成本效益与套期分析"],
+      ["Avoid 规避", "Avoid → capital budgeting (risk-adjusted NPV)", "规避 → 资本预算（风险调整净现值）"],
+      ["Reduce 降低", "Reduce → variance & quality costing", "降低 → 差异与质量成本"],
+      ["Accept 接受", "Accept → contingency budgeting", "接受 → 或有预算"]
+    ]
+  },
+  {
+    "id": "s28", "chip": "Case", "pill": "28 · TARA in Action", "group": "TARA",
+    "head_en": "TARA in Action: Real Cases", "head_zh": "TARA 实战案例", "head_anchor": "最后看实战",
+    "tts": "最后看实战。电商平台：支付数据泄露风险，Transfer 转移，外包给符合 PCI DSS 的支付网关；未经审核的 AI 插件，Avoid 规避，禁止未验证代码进生产环境；流量激增导致宕机，Reduce 降低，配置自动扩缩容；轻微界面显示错误，Accept 接受，记录工单按常规迭代处理。再看两个案例：自动驾驶远程固件更新，用硬件加密签名降低风险，封锁未签名的第三方诊断访问来规避，供应商固件买产品责任险转移；半导体供应中断，双源供应商规避，三十天安全库存降低，远期合约转移原材料涨价，包装小瑕疵在报废率容差内接受。每个场景都能对上四种处理之一。",
+    "parts": ["最后看实战。电商平台：支付数据泄露风险，Transfer 转移，外包给符合 PCI DSS 的支付网关；未经审核的 AI 插件，Avoid 规避，禁止未验证代码进生产环境；流量激增导致宕机，Reduce 降低，配置自动扩缩容；轻微界面显示错误，Accept 接受，记录工单按常规迭代处理。再看两个案例：自动驾驶远程固件更新，用硬件加密签名降低风险，封锁未签名的第三方诊断访问来规避，供应商固件买产品责任险转移；半导体供应中断，双源供应商规避，三十天安全库存降低，远期合约转移原材料涨价，包装小瑕疵在报废率容差内接受。每个场景都能对上四种处理之一。"],
+    "cues": [
+      ["支付数据泄露风险", "Payment breach → TRANSFER (PCI-compliant gateway)", "支付泄露 → 转移（合规支付网关）"],
+      ["未经审核的 AI 插件", "Unvetted plugins → AVOID (ban in production)", "未审核插件 → 规避（禁入生产）"],
+      ["流量激增导致宕机", "Traffic surge → REDUCE (auto-scaling)", "流量激增 → 降低（自动扩缩容）"],
+      ["每个场景都能对上四种处理之一", "Every scenario maps to one of the four", "每个场景对应四种处理之一"]
+    ]
+  }
+]

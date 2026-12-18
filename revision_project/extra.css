@@ -1,0 +1,3 @@
+/* Landscape density tuning (loaded after player template styles). */
+.calc-table .td { padding-top: 4px; padding-bottom: 4px; }
+.bi-tr { padding: 5px 11px; }

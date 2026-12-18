@@ -1,0 +1,123 @@
+[
+  {
+    "id": "s01", "chip": "Risk", "pill": "1 · Risk vs Uncertainty", "group": "CH11",
+    "head_en": "Risk vs Uncertainty", "head_zh": "风险与不确定性", "head_anchor": "Risk 风险",
+    "tts": "Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。第一组概念，Risk 风险：存在多种可能的结果，并且有过去的经验和统计资料，可以用来预测每种结果出现的概率。第二组，Uncertainty 不确定性：同样有多种可能结果，但几乎没有历史证据可以预测。Probability 概率，取值从零到一；Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。比如用历史销量预测需求，属于风险；全新产品线没有任何数据，就是不确定性。记住分界线：有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty。",
+    "parts": ["Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。第一组概念，Risk 风险：存在多种可能的结果，并且有过去的经验和统计资料，可以用来预测每种结果出现的概率。第二组，Uncertainty 不确定性：同样有多种可能结果，但几乎没有历史证据可以预测。Probability 概率，取值从零到一；Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。比如用历史销量预测需求，属于风险；全新产品线没有任何数据，就是不确定性。记住分界线：有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty。"],
+    "cues": [
+      ["Risk 风险", "Risk: several outcomes + past data to estimate probabilities", "风险：有多种结果，且有历史数据可估概率"],
+      ["Uncertainty 不确定性", "Uncertainty: several outcomes, little evidence to predict", "不确定性：有多种结果，但几乎没有证据可预测"],
+      ["Probability Distribution", "Probability distribution lists outcomes 0 to 1", "概率分布列出所有结果与概率，取值 0 到 1"],
+      ["记住分界线", "Exam line: data → Risk, no data → Uncertainty", "答题分界：有数据是风险，没数据是不确定性"]
+    ]
+  },
+  {
+    "id": "s02", "chip": "EV", "pill": "2 · Expected Value", "group": "CH11",
+    "head_en": "Expected Value (EV)", "head_zh": "期望值：长期平均结果", "head_anchor": "Expected Value 期望值",
+    "tts": "Expected Value 期望值，也叫 expected payoff 期望收益。计算方法很简单：把每一个可能的结果，乘以它对应的 probability 概率，然后加总。公式是：EV 等于把 outcome 乘 probability 全部加起来。举例说明：一个方案有百分之五十的概率赚十万英镑，百分之五十的概率赚四万英镑，期望值就是五万加两万，等于七万英镑。Expected Value 代表长期重复很多次之后的平均结果，单次结果可能不同。所以在风险决策里，我们总是选期望值最高的方案。",
+    "parts": ["Expected Value 期望值，也叫 expected payoff 期望收益。计算方法很简单：把每一个可能的结果，乘以它对应的 probability 概率，然后加总。公式是：EV 等于把 outcome 乘 probability 全部加起来。举例说明：一个方案有百分之五十的概率赚十万英镑，百分之五十的概率赚四万英镑，期望值就是五万加两万，等于七万英镑。Expected Value 代表长期重复很多次之后的平均结果，单次结果可能不同。所以在风险决策里，我们总是选期望值最高的方案。"],
+    "cues": [
+      ["Expected Value 期望值", "EV = long-run average payoff of a decision", "期望值 = 长期重复下的平均收益"],
+      ["计算方法很简单", "EV = Σ (outcome × probability)", "期望值 = Σ（结果 × 概率）"],
+      ["举例说明", "50% × 100,000 + 50% × 40,000 = 70,000", "0.5×10万 + 0.5×4万 = 7万"],
+      ["总是选期望值最高的方案", "Choose the highest EV alternative", "选期望值最高的方案"]
+    ]
+  },
+  {
+    "id": "s03", "chip": "SD", "pill": "3 · Std Dev & CV", "group": "CH11",
+    "head_en": "Standard Deviation & Coefficient of Variation", "head_zh": "风险度量：标准差与变异系数", "head_anchor": "Standard Deviation 标准差",
+    "tts": "有了期望值，还要衡量风险的大小。Standard Deviation 标准差，衡量概率分布的离散程度：标准差越大，结果越分散，风险越高。Coefficient of Variation 变异系数，等于标准差除以期望值，衡量相对风险，方便比较规模不同的方案。例如产品 B 和产品 D 的变异系数都是百分之二十四点一，但两者的标准差并不相同。使用时注意局限：两者都依赖人为估计的概率，概率估错，风险度量就跟着错，而且它们只描述过去的分布，不保证未来重演。所以风险度量只是辅助，不能代替判断。",
+    "parts": ["有了期望值，还要衡量风险的大小。Standard Deviation 标准差，衡量概率分布的离散程度：标准差越大，结果越分散，风险越高。Coefficient of Variation 变异系数，等于标准差除以期望值，衡量相对风险，方便比较规模不同的方案。例如产品 B 和产品 D 的变异系数都是百分之二十四点一，但两者的标准差并不相同。使用时注意局限：两者都依赖人为估计的概率，概率估错，风险度量就跟着错，而且它们只描述过去的分布，不保证未来重演。所以风险度量只是辅助，不能代替判断。"],
+    "cues": [
+      ["Standard Deviation 标准差", "Std deviation measures dispersion of outcomes", "标准差衡量结果的离散程度"],
+      ["Coefficient of Variation 变异系数", "CV = Std deviation ÷ Expected value", "变异系数 = 标准差 ÷ 期望值"],
+      ["百分之二十四点一", "B and D: same CV 24.1%, different σ", "B 与 D：变异系数同为 24.1%，标准差不同"],
+      ["使用时注意局限", "Limitation: relies on estimated probabilities", "局限：依赖人为估计的概率"]
+    ]
+  },
+  {
+    "id": "s04", "chip": "Att", "pill": "4 · Attitudes to Risk", "group": "CH11",
+    "head_en": "Attitudes to Risk", "head_zh": "对风险的态度", "head_anchor": "期望值都是十万英镑",
+    "tts": "再看决策者本人的态度。有两个方案 A 和 B，期望值都是十万英镑：方案 A 结果稳定，方案 B 波动很大。Risk seeker 风险追求者，会选择波动大的方案 B；Risk averter 风险厌恶者，会选择稳定的方案 A；Risk neutral 风险中立者，对风险无所谓，直接选期望值最高的方案。考试要点：期望值相同时，态度决定选择；期望值不同时，要在期望值和风险之间权衡。",
+    "parts": ["再看决策者本人的态度。有两个方案 A 和 B，期望值都是十万英镑：方案 A 结果稳定，方案 B 波动很大。Risk seeker 风险追求者，会选择波动大的方案 B；Risk averter 风险厌恶者，会选择稳定的方案 A；Risk neutral 风险中立者，对风险无所谓，直接选期望值最高的方案。考试要点：期望值相同时，态度决定选择；期望值不同时，要在期望值和风险之间权衡。"],
+    "cues": [
+      ["期望值都是十万英镑", "Alternatives A & B: same EV £100,000", "方案 A 与 B：期望值同为 10 万英镑"],
+      ["Risk seeker", "Risk seeker picks the volatile option B", "风险追求者选波动大的 B"],
+      ["Risk averter", "Risk averter picks the stable option A", "风险厌恶者选稳定的 A"],
+      ["考试要点", "Same EV → attitude decides the choice", "期望值相同 → 态度决定选择"]
+    ]
+  },
+  {
+    "id": "s05", "chip": "Tree", "pill": "5 · Decision Trees", "group": "CH11",
+    "head_en": "Decision Tree Analysis", "head_zh": "决策树分析", "head_anchor": "Decision Tree 决策树",
+    "tts": "Decision Tree 决策树，用图形整理多个备选方案和多种可能结果。方框是 decision node 决策节点，代表管理者要做的选择；圆圈是 chance node 概率节点，每条分支是一种结果，标上概率和收益。画法从左往右展开：先列方案，再列每种结果。算的时候从右往左回推，比较每个方案的期望值，选最高的。决策树的价值在于把所有可能性都摆出来，让管理者看清整个局面，而不是只盯着最可能的结果。",
+    "parts": ["Decision Tree 决策树，用图形整理多个备选方案和多种可能结果。方框是 decision node 决策节点，代表管理者要做的选择；圆圈是 chance node 概率节点，每条分支是一种结果，标上概率和收益。画法从左往右展开：先列方案，再列每种结果。算的时候从右往左回推，比较每个方案的期望值，选最高的。决策树的价值在于把所有可能性都摆出来，让管理者看清整个局面，而不是只盯着最可能的结果。"],
+    "cues": [
+      ["Decision Tree 决策树", "Decision tree: alternatives + possible outcomes", "决策树：备选方案 + 可能结果"],
+      ["方框是 decision node", "□ decision node · ○ chance node with probabilities", "方框=决策节点 · 圆圈=概率节点"],
+      ["画法从左往右展开", "Draw left → right: actions, then events", "从左往右画：先方案后结果"],
+      ["算的时候从右往左回推", "Evaluate right → left with EV, pick the highest", "从右往左回推算 EV，选最高"]
+    ]
+  },
+  {
+    "id": "s06", "chip": "VOI", "pill": "6 · Value of Information", "group": "CH11",
+    "head_en": "Value of Perfect Information", "head_zh": "完全信息的价值", "head_anchor": "还可以考虑买信息",
+    "tts": "结果不确定时，还可以考虑买信息。做法：比较拿到信息前后的期望值，差额就是最多愿意支付的价钱，也就是 value of perfect information 完全信息的价值。Example 11.3：没有额外信息时选机器 A，期望值六十五万英镑；拿到信息后，需求低选 A，需求高选 B，期望值升到七十五万英镑。所以完全信息的价值，就是七十五万减六十五万，等于十万英镑。",
+    "parts": ["结果不确定时，还可以考虑买信息。做法：比较拿到信息前后的期望值，差额就是最多愿意支付的价钱，也就是 value of perfect information 完全信息的价值。Example 11.3：没有额外信息时选机器 A，期望值六十五万英镑；拿到信息后，需求低选 A，需求高选 B，期望值升到七十五万英镑。所以完全信息的价值，就是七十五万减六十五万，等于十万英镑。"],
+    "cues": [
+      ["还可以考虑买信息", "Compare EV with vs without information", "比较有无信息的期望值"],
+      ["value of perfect information", "Difference = max worth paying for information", "差额 = 最多愿意支付的信息费"],
+      ["没有额外信息时", "Without info: machine A, EV £650,000", "无信息：选机器 A，期望值 65 万"],
+      ["等于十万英镑", "VOI = 750,000 − 650,000 = £100,000", "信息价值 = 75万 − 65万 = 10 万"]
+    ]
+  },
+  {
+    "id": "s07", "chip": "Max", "pill": "7 · Maximin / Maximax / Regret", "group": "CH11",
+    "head_en": "Maximin, Maximax & Regret", "head_zh": "不确定性决策三准则", "head_anchor": "没有可靠的概率",
+    "tts": "在不确定性下，没有可靠的概率，就用三个决策准则。Maximin 最大最小准则，假设最坏结果总会发生，选最坏情况里最好的那个，Example 11.3 里是机器 A，这是保守派的做法。Maximax 最大最大准则，假设最好结果总会发生，直接选最好的，例子里是机器 B，这是乐观派的做法。Regret 后悔值准则，衡量没选到更优方案的后悔程度，汇总后选后悔值最低的，例子里也是机器 A。答题分界：题目给概率就算期望值，不给概率就用这三个准则。",
+    "parts": ["在不确定性下，没有可靠的概率，就用三个决策准则。Maximin 最大最小准则，假设最坏结果总会发生，选最坏情况里最好的那个，Example 11.3 里是机器 A，这是保守派的做法。Maximax 最大最大准则，假设最好结果总会发生，直接选最好的，例子里是机器 B，这是乐观派的做法。Regret 后悔值准则，衡量没选到更优方案的后悔程度，汇总后选后悔值最低的，例子里也是机器 A。答题分界：题目给概率就算期望值，不给概率就用这三个准则。"],
+    "cues": [
+      ["没有可靠的概率", "Uncertainty: no reliable probabilities → criteria", "不确定性：没有可靠概率 → 用准则"],
+      ["Maximin", "Maximin: best of the worst outcomes (conservative)", "最大最小：最坏情况里选最好（保守）"],
+      ["Maximax", "Maximax: best of the best outcomes (optimistic)", "最大最大：最好情况里选最好（乐观）"],
+      ["答题分界", "Probabilities given → EV; not given → three criteria", "给概率算期望值，不给用三准则"]
+    ]
+  },
+  {
+    "s08_marker": true,
+    "id": "s08", "chip": "Div", "pill": "8 · Diversification", "group": "CH11",
+    "head_en": "Risk Reduction & Diversification", "head_zh": "风险降低与多元化", "head_anchor": "Risk Reduction and Diversification",
+    "tts": "最后是 Risk Reduction and Diversification 风险降低与多元化。原则很简单：不要把所有资金压在一个项目上，同时投资多个项目，某个项目出问题时，冲击就是有限的。Example 11.4 说明，单个项目的风险和现有业务的风险会共同变动，也就是 co-vary 相互关联。当两者完全负相关，相关系数是负一的时候，风险可以完全消除。所以多元化是管理风险的重要手段。",
+    "parts": ["最后是 Risk Reduction and Diversification 风险降低与多元化。原则很简单：不要把所有资金压在一个项目上，同时投资多个项目，某个项目出问题时，冲击就是有限的。Example 11.4 说明，单个项目的风险和现有业务的风险会共同变动，也就是 co-vary 相互关联。当两者完全负相关，相关系数是负一的时候，风险可以完全消除。所以多元化是管理风险的重要手段。"],
+    "cues": [
+      ["Risk Reduction and Diversification", "Don't put all funds into a single project", "不要把所有资金压在一个项目上"],
+      ["Example 11.4 说明", "Project risk co-varies with existing activities", "项目风险与现有业务共同变动"],
+      ["完全负相关", "Perfect negative correlation (−1) removes risk", "完全负相关（−1）可消除风险"],
+      ["多元化是管理风险的重要手段", "Diversification limits the impact of one failure", "多元化限制单一失败的冲击"]
+    ]
+  },
+  {
+    "id": "s09", "chip": "Q1", "pill": "9 · Q1 Setup", "group": "Q1",
+    "head_en": "Q1 Seeprint: Contract & Cost Structure", "head_zh": "Q1 塞普林特：合同与成本结构", "head_anchor": "Seeprint Limited",
+    "tts": "现在进入第一道大题，Seeprint Limited。公司签一年合同，供应专业彩色目录，每册售价十六英镑，正常产能每年五万册。成本先分类：变动成本包括直接材料四点五英镑、直接工资三英镑、直接费用一点三英镑，合计每册八点八英镑，只有材料价格不确定。半变动成本有间接材料、间接工资、间接费用，随产量分段变动，下一页细算。固定成本有折旧八千、监管人员薪水两万、其他分摊三万二，合计六万英镑。最重要的是机会成本：小账户业务每月贡献一万一千英镑利润，接了合同就全部放弃，一年就是十三万二千英镑。",
+    "parts": ["现在进入第一道大题，Seeprint Limited。公司签一年合同，供应专业彩色目录，每册售价十六英镑，正常产能每年五万册。成本先分类：变动成本包括直接材料四点五英镑、直接工资三英镑、直接费用一点三英镑，合计每册八点八英镑，只有材料价格不确定。半变动成本有间接材料、间接工资、间接费用，随产量分段变动，下一页细算。固定成本有折旧八千、监管人员薪水两万、其他分摊三万二，合计六万英镑。最重要的是机会成本：小账户业务每月贡献一万一千英镑利润，接了合同就全部放弃，一年就是十三万二千英镑。"],
+    "cues": [
+      ["Seeprint Limited", "1-year contract: £16 per catalogue, capacity 50,000", "一年合同：每册 16 英镑，产能 5 万册"],
+      ["变动成本包括直接材料", "Variable: 4.50 + 3.00 + 1.30 = £8.80 per unit", "变动成本：4.5+3+1.3 = 每册 8.8 英镑"],
+      ["固定成本有折旧八千", "Fixed costs total £60,000 per year", "固定成本合计每年 6 万英镑"],
+      ["最重要的是机会成本", "Opportunity cost: £11,000 × 12 = £132,000", "机会成本：1.1万 × 12 = 13.2 万英镑"]
+    ]
+  },
+  {
+    "id": "s10", "chip": "Q1a", "pill": "10 · Q1(a) Costs 1/2", "group": "Q1",
+    "head_en": "Q1(a): Costs at 40k / 50k / 60k (1/2)", "head_zh": "Q1(a) 成本表（上）", "head_anchor": "Sales 销售额",
+    "tts": "Part a，把成本按产能列表。Sales 销售额每册十六英镑：四万册六十四万，五万册八十万，六万册九十六万。Direct materials 直接材料每册四点五：四万册十八万，五万册二十二万五，六万册二十七万。Direct wages 直接工资每册三：四万册十二万，五万册十五万，六万册十八万。Direct expenses 直接费用每册一点三：四万册五万二，五万册六万五，六万册七万八。Total variable 变动成本合计每册都是八点八：四万册三十五万二，五万册四十四万，六万册五十二万八。Indirect materials 间接材料：四万册四万六千八，五万册四万七，六万册七万四千四。Indirect wages 间接工资：四万册五万一千二，五万册五万五，六万册七万二。Indirect expenses 间接费用：四万册六千，五万册八千，六万册九千六。成本项目先算到这里，固定成本和利润在下一页。",
+    "parts": ["Part a，把成本按产能列表。Sales 销售额每册十六英镑：四万册六十四万，五万册八十万，六万册九十六万。Direct materials 直接材料每册四点五：四万册十八万，五万册二十二万五，六万册二十七万。Direct wages 直接工资每册三：四万册十二万，五万册十五万，六万册十八万。Direct expenses 直接费用每册一点三：四万册五万二，五万册六万五，六万册七万八。Total variable 变动成本合计每册都是八点八：四万册三十五万二，五万册四十四万，六万册五十二万八。Indirect materials 间接材料：四万册四万六千八，五万册四万七，六万册七万四千四。Indirect wages 间接工资：四万册五万一千二，五万册五万五，六万册七万二。Indirect expenses 间接费用：四万册六千，五万册八千，六万册九千六。成本项目先算到这里，固定成本和利润在下一页。"],
+    "cues": [
+      ["Sales 销售额", "Sales = £16 × volume: 640,000 / 800,000 / 960,000", "销售额 = 16 × 产量：64万 / 80万 / 96万"],
+      ["Total variable 变动成本合计", "Total variable cost = £8.80 per unit", "变动成本合计 = 每册 8.8 英镑"],
+      ["Indirect materials 间接材料", "Semi-variable: step with volume (80/100/120%)", "半变动：随产量分段（80/100/120%）"],
+      ["固定成本和利润在下一页", "Fixed costs & profit continue on next board", "固定成本与利润在下一页"]
+    ]
+  }
+]

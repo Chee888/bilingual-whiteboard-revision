@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11 Quiz · Risk, Uncertainty &amp; TARA · 双语测验</title>
+<style>
+  :root{
+    --blue:#1D5BD6; --red:#D6353B; --green:#0F7B4F; --ink:#1F2937;
+    --paper:#F7F9FC; --line:#E5E7EB; --gold:#E8B931;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5; padding:32px 16px 64px;
+  }
+  .wrap{max-width:860px; margin:0 auto;}
+  header.top{
+    background:linear-gradient(135deg,#1D5BD6,#1746A8); color:#fff; border-radius:14px;
+    padding:26px 28px; margin-bottom:22px; box-shadow:0 6px 24px rgba(29,91,214,.25);
+  }
+  header.top h1{font-size:24px; letter-spacing:.2px;}
+  header.top p{opacity:.92; margin-top:6px; font-size:14.5px;}
+  .scorebar{
+    display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; font-size:14px;
+  }
+  .pill{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+    padding:6px 14px; border-radius:999px; font-weight:600;
+  }
+  .pill b{font-size:16px;}
+  .parttitle{
+    display:flex; align-items:center; gap:10px; margin:28px 0 14px;
+  }
+  .parttitle .bar{height:4px; flex:1; background:var(--line); border-radius:2px;}
+  .parttitle h2{font-size:17px; color:var(--blue);}
+  .parttitle h2 span{color:#6B7280; font-weight:500; font-size:14px; margin-left:6px;}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:20px 22px; margin-bottom:16px; box-shadow:0 2px 10px rgba(31,41,55,.05);
+    transition:border-color .2s;
+  }
+  .card.answered-ok{border-color:#B7E4CD;}
+  .card.answered-no{border-color:#F5C2C1;}
+  .qnum{
+    display:inline-block; background:var(--blue); color:#fff; font-size:12px; font-weight:700;
+    padding:3px 10px; border-radius:999px; margin-bottom:8px;
+  }
+  .qnum.tara{background:var(--red);}
+  .q-en{font-size:16.5px; font-weight:650;}
+  .q-zh{font-size:14px; color:#4B5563; margin-top:3px; margin-bottom:14px;}
+  .opts{display:grid; gap:9px;}
+  .opt{
+    text-align:left; border:1.6px solid var(--line); background:#FBFCFE; border-radius:10px;
+    padding:10px 14px; font-size:14.5px; cursor:pointer; transition:.15s; color:var(--ink);
+    font-family:inherit;
+  }
+  .opt:hover:not(:disabled){border-color:var(--blue); background:#EEF3FF; transform:translateX(3px);}
+  .opt:disabled{cursor:default; opacity:.85;}
+  .opt .ol{font-weight:700; color:var(--blue); margin-right:8px;}
+  .opt .oz{display:block; font-size:12.5px; color:#6B7280; margin-top:2px; margin-left:24px;}
+  .opt.correct{border-color:var(--green); background:#E9F7EF;}
+  .opt.correct .ol{color:var(--green);}
+  .opt.wrong{border-color:var(--red); background:#FDECEC;}
+  .opt.wrong .ol{color:var(--red);}
+  .exp{
+    display:none; margin-top:12px; padding:12px 14px; border-radius:10px;
+    background:#FFF8E7; border:1px solid #F2D98C; font-size:13.8px;
+  }
+  .exp.show{display:block; animation:pop .25s ease;}
+  .exp .tag{font-weight:800; color:var(--green);}
+  .exp .tag.no{color:var(--red);}
+  .exp .ez{display:block; color:#4B5563; margin-top:5px; font-size:13.2px;}
+  @keyframes pop{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;}}
+  .final{
+    display:none; background:#111827; color:#fff; border-radius:14px; padding:24px 26px;
+    text-align:center; margin-top:8px;
+  }
+  .final.show{display:block; animation:pop .3s ease;}
+  .final .big{font-size:40px; font-weight:800; color:var(--gold);}
+  .final p{margin-top:6px; opacity:.9;}
+  .btn{
+    margin-top:14px; background:var(--blue); color:#fff; border:none; border-radius:10px;
+    padding:11px 26px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit;
+  }
+  .btn:hover{background:#1746A8;}
+  footer{margin-top:30px; text-align:center; color:#9CA3AF; font-size:12.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Chapter 11 Quiz — Risk, Uncertainty &amp; the TARA Framework</h1>
+  <p>第十一章在线测验 — 风险、不确定性与 TARA 框架 · 3 accounting questions + 6 TARA MCQs · click an option for an instant answer &amp; explanation（点选项立刻出答案与解析）</p>
+  <div class="scorebar">
+    <span class="pill">Score 得分：<b id="score">0</b> / <b id="total">9</b></span>
+    <span class="pill">Answered 已答：<b id="done">0</b></span>
+    <span class="pill">Streak 连对：<b id="streak">0</b></span>
+  </div>
+</header>
+
+<div class="parttitle"><h2>Part A · Accounting 计算题<span>expected value · relevant cost · EVPI</span></h2><div class="bar"></div></div>
+<div id="partA"></div>
+
+<div class="parttitle"><h2>Part B · TARA Framework<span>matrix · responses · accounting links</span></h2><div class="bar"></div></div>
+<div id="partB"></div>
+
+<div class="final" id="final">
+  <div class="big" id="finalScore">0 / 9</div>
+  <p id="finalMsg"></p>
+  <button class="btn" onclick="resetQuiz()">Retry 重新开始</button>
+</div>
+
+<footer>Bilingual Whiteboard Revision · Chapter 11 companion quiz · answers match the video lecture &amp; lecture-note PDF</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+// ---------- Part A: accounting ----------
+{part:"A", en:"A project has a 30% chance of winning a £20,000 contract and a 70% chance of winning nothing. What is the expected value (EV)?",
+ zh:"某项目 30% 概率中 2 万英镑合同，70% 一无所获。期望值是多少？",
+ opts:[["A","£6,000","6,000 英镑"],["B","£20,000","2 万英镑"],["C","£14,000","1.4 万英镑"],["D","£0","0"]],
+ ans:0,
+ exp:"EV = 0.30 × 20,000 + 0.70 × 0 = 6,000. EV is the probability-weighted average — not the best case.",
+ zhexp:"期望值 = 0.30×20,000 + 0.70×0 = 6,000。EV 是概率加权平均，不是最好情况。"},
+
+{part:"A", en:"Warren Ltd's new toy line: variable cost is £6/unit for the first 8,000 units and £9/unit beyond, with a £4/unit stock credit. What is the relevant cost per unit within the first 8,000 units?",
+ zh:"Warren 新玩具线：前 8,000 件变动成本 6 英镑/件，超出部分 9 英镑/件，另有 4 英镑/件库存抵扣。前 8,000 件的相关成本每件是多少？",
+ opts:[["A","£11","11 英镑"],["B","£15","15 英镑"],["C","£23","23 英镑"],["D","£6","6 英镑"]],
+ ans:0,
+ exp:"Relevant cost = 6 + 9 − 4 = £11/unit up to 8,000 units (capacity splits there), then £23/unit beyond. Ignore sunk costs — only future incremental cash flows count.",
+ zhexp:"相关成本 = 6 + 9 − 4 = 每件 11 英镑（产能在 8,000 件处分界），超出后每件 23 英镑。沉没成本不算，只看未来增量现金流。"},
+
+{part:"A", en:"Ticket Agent: buying the company gives EV = £261,600; with perfect information the EV = £367,500. Sales volume is 60,000 tickets/year. What is the maximum yearly fee worth paying for market research?",
+ zh:"票务代理：买公司期望利润 261,600 英镑；有完全信息时期望 367,500 英镑。年销量 6 万张。市场调查每年最高值得付多少费用？",
+ opts:[["A","£6,354 / year","每年 6,354 英镑"],["B","£105,900 / year","每年 105,900 英镑"],["C","£367,500 / year","每年 367,500 英镑"],["D","£261,600 / year","每年 261,600 英镑"]],
+ ans:0,
+ exp:"EVPI = 367,500 − 261,600 = 105,900 per 'batch'. Per year: 105,900 × 60,000 ÷ 1,000 = £6,354. Pay anything below that; above it, don't buy the research.",
+ zhexp:"完全信息价值 = 367,500 − 261,600 = 105,900（每批）。按年折算：105,900×60,000÷1,000 = 每年 6,354 英镑。低于这个数就买调查，高于就不买。"},
+
+// ---------- Part B: TARA ----------
+{part:"B", en:"In corporate governance, what do the four letters of TARA stand for?",
+ zh:"在公司治理中，TARA 四个字母代表哪四种风险处理？",
+ opts:[["A","Transfer · Avoid · Reduce · Accept","转移 · 规避 · 降低 · 接受"],["B","Track · Analyze · Report · Approve","追踪 · 分析 · 汇报 · 批准"],["C","Threat · Asset · Response · Action","威胁 · 资产 · 响应 · 行动"],["D","Test · Audit · Review · Adjust","测试 · 审计 · 复查 · 调整"]],
+ ans:0,
+ exp:"TARA = Transfer, Avoid, Reduce, Accept — the four responses of the risk matrix. (In ISO 21434 engineering it separately means Threat Analysis and Risk Assessment.)",
+ zhexp:"TARA = 转移、规避、降低、接受 — 风险矩阵的四种处理。（在 ISO 21434 工程语境另指威胁分析与风险评估。）"},
+
+{part:"B", en:"Using the TARA matrix: a risk has HIGH likelihood and HIGH impact. Which response fits?",
+ zh:"按 TARA 矩阵：某风险可能性高、影响也高。应选哪种处理？",
+ opts:[["A","Avoid — halt or exit the activity","规避 — 停止或退出该活动"],["B","Accept — monitor only","接受 — 只监控"],["C","Transfer — buy insurance","转移 — 买保险"],["D","Reduce — nothing needed","降低 — 不需要处理"]],
+ ans:0,
+ exp:"High × High → AVOID: eliminate the exposure. Reserve ACCEPT for low-level residuals, TRANSFER for rare-but-severe risks, REDUCE for the middle band.",
+ zhexp:"高×高 → 规避：直接消除暴露面。接受只留给低级别残余风险；转移用于低可能高影响；降低用于中间地带。"},
+
+{part:"B", en:"A risk is LOW likelihood but HIGH impact (e.g., a data breach). Which TARA response is most appropriate?",
+ zh:"某风险可能性低但影响高（如数据泄露）。TARA 中最合适的处理是？",
+ opts:[["A","Transfer — insurance, outsourcing, indemnity clauses","转移 — 保险、外包、赔偿条款"],["B","Avoid — shut the business down","规避 — 关门不做"],["C","Accept — do nothing","接受 — 什么都不做"],["D","Reduce — remove the product","降低 — 砍掉产品"]],
+ ans:0,
+ exp:"Low × High → TRANSFER: move the financial burden to a third party (insurance / partners / contracts). Avoid would be overkill; Accept ignores the severity.",
+ zhexp:"低×高 → 转移：把财务负担交给第三方（保险、伙伴、合同）。用规避过头了；接受则忽视了严重性。"},
+
+{part:"B", en:"Which of these is a REDUCE action, not a Transfer or Accept?",
+ zh:"以下哪一项属于“降低（Reduce）”，而不是转移或接受？",
+ opts:[["A","Deploy multi-factor authentication &amp; firewalls","部署多因素认证与防火墙"],["B","Purchase cyber-insurance cover","购买网络安全保险"],["C","Keep a contingency reserve for small losses","留应急准备金吸收小额损失"],["D","Discontinue a vulnerable product line","停掉有缺陷的产品线"]],
+ ans:0,
+ exp:"Reduce = lower probability or impact (technical controls: encryption, firewalls, MFA; process: audits & drills). Insurance = Transfer · reserves = Accept · discontinuing = Avoid.",
+ zhexp:"降低 = 压低概率或影响（技术控制：加密、防火墙、多因素认证；流程：审计与演练）。保险 = 转移；准备金 = 接受；停产 = 规避。"},
+
+{part:"B", en:"In engineering (ISO 21434), what does TARA stand for?",
+ zh:"工程领域（ISO 21434）中，TARA 是指什么？",
+ opts:[["A","Threat Analysis and Risk Assessment","威胁分析与风险评估"],["B","Transfer And Recovery Actions","转移与恢复行动"],["C","Total Annual Risk Audit","年度风险总审计"],["D","Technical Recovery And Response","技术恢复与响应"]],
+ ans:0,
+ exp:"Dual meaning: governance TARA = the four responses; engineering TARA (ISO 21434) = Threat Analysis and Risk Assessment — the method used e.g. for connected-vehicle cybersecurity.",
+ zhexp:"双重含义：治理中的 TARA = 四种风险处理；工程（ISO 21434）中的 TARA = 威胁分析与风险评估，例如用于联网汽车网络安全。"},
+
+{part:"B", en:"Match TARA with the right management-accounting tool: ACCEPT ↔ ?",
+ zh:"把 TARA 与管理会计工具配对：接受（Accept）对应哪个工具？",
+ opts:[["A","Contingency budgeting (small operating reserves)","或有预算（小额运营准备金）"],["B","Capital budgeting with risk-adjusted NPV","风险调整 NPV 的资本预算"],["C","Variance &amp; quality costing","差异与质量成本法"],["D","Cost-benefit &amp; hedging analysis","成本效益与套期分析"]],
+ ans:0,
+ exp:"ACCEPT ↔ contingency budgeting. Also remember: TRANSFER ↔ hedging · AVOID ↔ capital budgeting (reject negative risk-adjusted NPV) · REDUCE ↔ variance & quality costing.",
+ zhexp:"接受 ↔ 或有预算。另记：转移 ↔ 套期分析；规避 ↔ 资本预算（拒绝风险调整 NPV 为负的项目）；降低 ↔ 差异与质量成本法。"}
+];
+
+let answered = 0, score = 0, streak = 0, bestStreak = 0;
+
+function render(){
+  const A = document.getElementById("partA");
+  const B = document.getElementById("partB");
+  A.innerHTML = ""; B.innerHTML = "";
+  QUESTIONS.forEach((q, qi) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "q" + qi;
+    const tag = q.part === "A" ? "Question" : "TARA";
+    let html = `<span class="qnum ${q.part==='B'?'tara':''}">${q.part}${qi+1} · ${tag}</span>`;
+    html += `<div class="q-en">${q.en}</div><div class="q-zh">${q.zh}</div><div class="opts">`;
+    q.opts.forEach((o, oi) => {
+      html += `<button class="opt" data-q="${qi}" data-o="${oi}">
+        <span class="ol">${o[0]}.</span>${o[1]}<span class="oz">${o[2]}</span></button>`;
+    });
+    html += `</div><div class="exp" id="e${qi}"></div>`;
+    card.innerHTML = html;
+    (q.part === "A" ? A : B).appendChild(card);
+  });
+  document.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", pick));
+}
+
+function pick(ev){
+  const btn = ev.currentTarget;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const q = QUESTIONS[qi];
+  const card = document.getElementById("q" + qi);
+  if (card.classList.contains("answered-ok") || card.classList.contains("answered-no")) return;
+
+  const right = oi === q.ans;
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b => {
+    b.disabled = true;
+    if (+b.dataset.o === q.ans) b.classList.add("correct");
+  });
+  if (!right) btn.classList.add("wrong");
+
+  card.classList.add(right ? "answered-ok" : "answered-no");
+  const exp = document.getElementById("e" + qi);
+  exp.innerHTML = `<span class="tag ${right?'':'no'}">${right ? '✓ Correct 答对了！' : '✗ Not quite 再想想 — the answer is ' + q.opts[q.ans][0] + '.'}</span>
+    ${q.exp}<span class="ez">${q.zhexp}</span>`;
+  exp.classList.add("show");
+
+  answered++;
+  if (right){ score++; streak++; bestStreak = Math.max(bestStreak, streak); }
+  else streak = 0;
+  update();
+
+  if (answered === QUESTIONS.length) finish();
+}
+
+function update(){
+  document.getElementById("score").textContent = score;
+  document.getElementById("done").textContent = answered;
+  document.getElementById("streak").textContent = streak;
+}
+
+function finish(){
+  const f = document.getElementById("final");
+  document.getElementById("finalScore").textContent = `${score} / ${QUESTIONS.length}`;
+  const msg = score === 9 ? "Perfect! 你全对了 — exam ready."
+    : score >= 7 ? "Well done! 不错 — review the missed explanations once more."
+    : score >= 5 ? "Good start — 把错题解析再看一遍，视频对应章节再听一次。"
+    : "Keep going — 建议重看视频与讲义 PDF 的对应部分后再来一次。";
+  document.getElementById("finalMsg").textContent = msg + ` (best streak 连对最高: ${bestStreak})`;
+  f.classList.add("show");
+  f.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function resetQuiz(){
+  answered = 0; score = 0; streak = 0; bestStreak = 0;
+  update();
+  document.getElementById("final").classList.remove("show");
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+render();
+update();
+</script>
+</body>
+</html>

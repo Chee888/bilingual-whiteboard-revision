@@ -1,0 +1,30 @@
+{
+  "title": "Chapter 11 · Risk & Uncertainty + TARA — Full Walkthrough",
+  "course_code": "Mgmt Accounting · Ch11",
+  "course_sub": "Beginner Revision (EN + 中文)",
+  "voice_tag": "Voice 1",
+  "mode": "full",
+  "groups": [
+    { "id": "CH11", "hot": false },
+    { "id": "Q1", "hot": false },
+    { "id": "Q2", "hot": false },
+    { "id": "Q3", "hot": false },
+    { "id": "TARA", "hot": false }
+  ],
+  "overlay": {
+    "tag": "LANDSCAPE 16:9 · PPT FULLSCREEN",
+    "title": "Decisions Under Risk &amp; Uncertainty<br>+ TARA Framework",
+    "features": [
+      "✓ 横版 16:9 PPT 全屏（按 F）· 1.0x 原声逐步讲解",
+      "✓ 概念 → 三道大题计算 → TARA 风险处理 · 一页一主题",
+      "✓ 红笔圈关键数字 · 荧光笔刷重点 · 弹出顺序 = 朗读顺序"
+    ],
+    "hint": "点击开始（新手完整讲解：Concept + Calculation）"
+  },
+  "end_card": {
+    "tag": "REVISION DONE",
+    "title": "合上讲义，复述 3 个英文关键词",
+    "sub": "Expected Value · EVPI · TARA (Transfer / Avoid / Reduce / Accept)"
+  },
+  "orientation": "landscape"
+}
