@@ -7,9 +7,9 @@
   "head_en": "Risk vs Uncertainty",
   "head_zh": "风险与不确定性",
   "head_anchor": "Chapter 11",
-  "tts": "Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。第一组概念，Risk 风险：存在多种可能的结果，并且有过去的经验和统计资料，可以用来预测每种结果出现的概率。第二组，Uncertainty 不确定性：同样有多种可能结果，但几乎没有历史证据可以预测。",
+  "tts": "Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。Risk 风险：有多种可能的结果，而且有过去的经验和统计数据，可以估算每种结果的概率。Uncertainty 不确定性：同样有多种可能的结果，但几乎没有历史证据可以估算概率。Certainty 确定性：只有一种结果。三者分界只看一件事：能不能估出概率。",
   "parts": [
-   "Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。第一组概念，Risk 风险：存在多种可能的结果，并且有过去的经验和统计资料，可以用来预测每种结果出现的概率。第二组，Uncertainty 不确定性：同样有多种可能结果，但几乎没有历史证据可以预测。"
+   "Chapter 11, Decision Making under Risk and Uncertainty 第十一章：风险与不确定性下的决策。Risk 风险：有多种可能的结果，而且有过去的经验和统计数据，可以估算每种结果的概率。Uncertainty 不确定性：同样有多种可能的结果，但几乎没有历史证据可以估算概率。Certainty 确定性：只有一种结果。三者分界只看一件事：能不能估出概率。"
   ],
   "cues": [
    [
@@ -19,35 +19,49 @@
    ],
    [
     "Risk 风险",
-    "Risk: several outcomes + past data to estimate probabilities",
+    "Risk: many outcomes + past data to estimate probabilities",
     "风险：有多种结果，且有历史数据可估概率"
    ],
    [
     "Uncertainty 不确定性",
-    "Uncertainty: several outcomes, little evidence to predict",
-    "不确定性：有多种结果，但几乎没有证据可预测"
+    "Uncertainty: many outcomes, almost no evidence to estimate",
+    "不确定性：有多种结果，但几乎没有历史证据"
+   ],
+   [
+    "Certainty 确定性",
+    "Certainty: only one outcome is possible",
+    "确定性：只有一种结果"
+   ],
+   [
+    "能不能估出概率",
+    "The only line: can probabilities be estimated?",
+    "分界只看一件事：能否估出概率"
    ]
   ],
   "align": [
    [
     0,
-    0.41
+    0.28
    ],
    [
     72,
-    10.03
+    8.49
    ],
    [
-    78,
-    11.61
+    115,
+    16.89
    ],
    [
-    126,
-    28.25
+    159,
+    25.35
    ],
    [
-    171,
-    40.873
+    180,
+    27.11
+   ],
+   [
+    198,
+    32.04
    ]
   ]
  },
@@ -56,93 +70,100 @@
   "chip": "Prob",
   "pill": "1 · Risk vs Uncertainty (2/2)",
   "group": "CH11",
-  "head_en": "Probability & the Risk Line",
-  "head_zh": "概率与分界线",
+  "head_en": "Probability: Objective vs Subjective",
+  "head_zh": "概率：客观与主观",
   "head_anchor": "Probability 概率",
-  "tts": "Probability 概率，取值从零到一；Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。比如用历史销量预测需求，属于风险；全新产品线没有任何数据，就是不确定性。记住分界线：有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty。",
+  "tts": "Probability 概率，取值从零到一。Objective probability 客观概率来自经验或统计，比如历史数据算出来的零点四；Subjective probability 主观概率是个人的判断。Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。用历史销量预测需求属于风险，全新产品线没有任何数据，就是不确定性。",
   "parts": [
-   "Probability 概率，取值从零到一；Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。比如用历史销量预测需求，属于风险；全新产品线没有任何数据，就是不确定性。记住分界线：有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty。"
+   "Probability 概率，取值从零到一。Objective probability 客观概率来自经验或统计，比如历史数据算出来的零点四；Subjective probability 主观概率是个人的判断。Probability Distribution 概率分布，列出所有可能的结果和各自概率，比只说最可能的结果有用得多。用历史销量预测需求属于风险，全新产品线没有任何数据，就是不确定性。"
   ],
   "cues": [
    [
     "Probability 概率",
-    "Probability: 0 to 1 · distribution lists every outcome + its probability",
-    "概率取 0 到 1；概率分布列出所有结果与各自概率"
+    "Probability runs0 to 1",
+    "概率取值0到1"
    ],
    [
-    "比如用历史销量预测需求",
-    "Historical sales data → risk · brand-new line, no data → uncertainty",
-    "历史销量预测需求 = 风险；全新产品线没数据 = 不确定性"
+    "Objective probability 客观概率",
+    "Objective = from experience / statistics (e.g.0.4)",
+    "客观概率来自经验或统计（如0.4）"
    ],
    [
-    "记住分界线",
-    "Exam line: data → Risk, no data → Uncertainty",
-    "答题分界：有数据是风险，没数据是不确定性"
+    "Subjective probability 主观概率",
+    "Subjective = personal judgement",
+    "主观概率是个人判断"
+   ],
+   [
+    "Probability Distribution 概率分布",
+    "Distribution: every outcome + its probability — more useful than “most likely” only",
+    "概率分布列出所有结果与各自概率 — 比只说最可能的有用"
+   ],
+   [
+    "用历史销量预测需求",
+    "Historical sales forecast = RISK · brand-new line, no data = UNCERTAINTY",
+    "历史销量预测 = 风险；全新产品线无数据 = 不确定性"
    ]
   ],
   "align": [
    [
     0,
-    0.72
+    0.29
    ],
    [
     22,
-    6.72
+    3.71
    ],
    [
-    81,
-    18.71
+    104,
+    15.63
    ],
    [
-    117,
-    28.87
+    163,
+    26.25
    ],
    [
-    123,
-    31.35
-   ],
-   [
-    147,
-    36.32
-   ],
-   [
-    159,
-    37.62
+    196,
+    33.4
    ]
   ]
  },
  {
   "id": "s02",
-  "chip": "EV",
-  "pill": "2 · Expected Value",
+  "chip": "Att",
+  "pill": "2 · Premium & Attitudes",
   "group": "CH11",
-  "head_en": "Expected Value (EV)",
-  "head_zh": "期望值：长期平均结果",
-  "head_anchor": "Expected Value 期望值",
-  "tts": "Expected Value 期望值，也叫 expected payoff 期望收益。计算方法很简单：把每一个可能的结果，乘以它对应的 probability 概率，然后加总。公式是：EV 等于把 outcome 乘 probability 全部加起来。举例说明：一个方案有百分之五十的概率赚十万英镑，百分之五十的概率赚四万英镑，期望值就是五万加两万，等于七万英镑。Expected Value 代表长期重复很多次之后的平均结果，单次结果可能不同。考试里先列所有结果和概率，再做乘法和加法，两步就能拿到分。方法就是这么简单。所以在风险决策里，我们总是选期望值最高的方案。",
+  "head_en": "Risk Premium & Attitudes",
+  "head_zh": "风险溢价与风险态度",
+  "head_anchor": "Risk premium 风险溢价",
+  "tts": "Risk premium 风险溢价：投资者承担风险所要求的额外报酬。接着看对风险的态度。Risk Averse 风险厌恶：同样期望值，选确定的收益，要五千确定的，不要一半机会拿一万，典型是买保险。Risk Neutral 风险中立：只看期望值，五千和期望五千无差异，典型是分散组合。Risk Seeking 风险偏好：同样期望值选高波动，典型是赌博和高风险创业。口诀：厌恶要保险，中立比期望，偏好赌一把。",
   "parts": [
-   "Expected Value 期望值，也叫 expected payoff 期望收益。计算方法很简单：把每一个可能的结果，乘以它对应的 probability 概率，然后加总。公式是：EV 等于把 outcome 乘 probability 全部加起来。举例说明：一个方案有百分之五十的概率赚十万英镑，百分之五十的概率赚四万英镑，期望值就是五万加两万，等于七万英镑。Expected Value 代表长期重复很多次之后的平均结果，单次结果可能不同。考试里先列所有结果和概率，再做乘法和加法，两步就能拿到分。方法就是这么简单。所以在风险决策里，我们总是选期望值最高的方案。"
+   "Risk premium 风险溢价：投资者承担风险所要求的额外报酬。接着看对风险的态度。Risk Averse 风险厌恶：同样期望值，选确定的收益，要五千确定的，不要一半机会拿一万，典型是买保险。Risk Neutral 风险中立：只看期望值，五千和期望五千无差异，典型是分散组合。Risk Seeking 风险偏好：同样期望值选高波动，典型是赌博和高风险创业。口诀：厌恶要保险，中立比期望，偏好赌一把。"
   ],
   "cues": [
    [
-    "Expected Value 期望值",
-    "EV = long-run average payoff of a decision",
-    "期望值 = 长期重复下的平均收益"
+    "Risk premium 风险溢价",
+    "Risk premium = extra return investors demand for taking risk",
+    "风险溢价 = 承担风险要求的额外报酬"
    ],
    [
-    "计算方法很简单",
-    "EV = Σ (outcome × probability)",
-    "期望值 = Σ（结果 × 概率）"
+    "Risk Averse 风险厌恶",
+    "Averse: same EV → prefer the certain · buy insurance",
+    "厌恶：同样期望选确定收益 · 买保险"
    ],
    [
-    "举例说明",
-    "50% × 100,000 + 50% × 40,000 = 70,000",
-    "0.5×10万 + 0.5×4万 = 7万"
+    "Risk Neutral 风险中立",
+    "Neutral: only EV matters · diversified portfolios",
+    "中立：只看期望值 · 分散组合"
    ],
    [
-    "总是选期望值最高的方案",
-    "Choose the highest EV alternative",
-    "选期望值最高的方案"
+    "Risk Seeking 风险偏好",
+    "Seeking: same EV → choose the gamble · gambling / high-risk startups",
+    "偏好：同样期望选高波动 · 赌博/高风险创业"
+   ],
+   [
+    "口诀",
+    "Memory aid: averse wants insurance · neutral compares EV · seeker gambles",
+    "口诀：厌恶要保险，中立比期望，偏好赌一把"
    ]
   ],
   "align": [
@@ -151,136 +172,68 @@
     0.28
    ],
    [
-    43,
-    5.8
+    34,
+    5.76
    ],
    [
-    88,
-    14.14
+    44,
+    9.77
    ],
    [
-    127,
-    19.9
+    98,
+    20.35
    ],
    [
-    183,
-    32.63
+    141,
+    27.27
    ],
    [
-    224,
-    39.71
+    181,
+    35.81
    ],
    [
-    253,
-    46.32
-   ],
-   [
-    262,
-    48.25
-   ],
-   [
-    285,
-    52.905
+    202,
+    40.13
    ]
   ]
  },
  {
   "id": "s03",
-  "chip": "SD",
-  "pill": "3 · Std Dev & CV",
+  "chip": "EV",
+  "pill": "3 · Expected Value",
   "group": "CH11",
-  "head_en": "Standard Deviation & Coefficient of Variation",
-  "head_zh": "风险度量：标准差与变异系数",
-  "head_anchor": "Standard Deviation 标准差",
-  "tts": "有了期望值，还要衡量风险的大小。Standard Deviation 标准差，衡量概率分布的离散程度：标准差越大，结果越分散，风险越高。Coefficient of Variation 变异系数，等于标准差除以期望值，衡量相对风险，方便比较规模不同的方案。例如产品 B 和产品 D 的变异系数都是百分之二十四点一，但两者的标准差并不相同。使用时注意局限：两者都依赖人为估计的概率，概率估错，风险度量就跟着错，而且它们只描述过去的分布，不保证未来重演。所以风险度量只是辅助，不能代替判断。",
+  "head_en": "Expected Value (EV)",
+  "head_zh": "期望值：公式与小例",
+  "head_anchor": "Expected Value 期望值",
+  "tts": "Expected Value 期望值，公式：EV 等于每个结果乘以对应的概率，再全部加总，也就是概率加权平均回报，是风险中立者最大化的目标。小例子：百分之三十的概率中两万英镑的合同，百分之七十一无所获，EV 等于零点三乘两万加零点七乘零，等于六千英镑。考试里先列所有结果和概率，再做乘法和加法，两步就能拿分。",
   "parts": [
-   "有了期望值，还要衡量风险的大小。Standard Deviation 标准差，衡量概率分布的离散程度：标准差越大，结果越分散，风险越高。Coefficient of Variation 变异系数，等于标准差除以期望值，衡量相对风险，方便比较规模不同的方案。例如产品 B 和产品 D 的变异系数都是百分之二十四点一，但两者的标准差并不相同。使用时注意局限：两者都依赖人为估计的概率，概率估错，风险度量就跟着错，而且它们只描述过去的分布，不保证未来重演。所以风险度量只是辅助，不能代替判断。"
+   "Expected Value 期望值，公式：EV 等于每个结果乘以对应的概率，再全部加总，也就是概率加权平均回报，是风险中立者最大化的目标。小例子：百分之三十的概率中两万英镑的合同，百分之七十一无所获，EV 等于零点三乘两万加零点七乘零，等于六千英镑。考试里先列所有结果和概率，再做乘法和加法，两步就能拿分。"
   ],
   "cues": [
    [
-    "Standard Deviation 标准差",
-    "Std deviation measures dispersion of outcomes",
-    "标准差衡量结果的离散程度"
+    "Expected Value 期望值",
+    "EV = Σ (outcome × probability)",
+    "期望值 = Σ（结果 × 概率）"
    ],
    [
-    "Coefficient of Variation 变异系数",
-    "CV = Std deviation ÷ Expected value",
-    "变异系数 = 标准差 ÷ 期望值"
+    "概率加权平均回报",
+    "Probability-weighted average return",
+    "概率加权平均回报"
    ],
    [
-    "百分之二十四点一",
-    "B and D: same CV 24.1%, different σ",
-    "B 与 D：变异系数同为 24.1%，标准差不同"
+    "小例子",
+    "30% → £20,000 contract ·70% → nothing",
+    "30%中2万英镑合同，70%一无所获"
    ],
    [
-    "使用时注意局限",
-    "Limitation: relies on estimated probabilities",
-    "局限：依赖人为估计的概率"
-   ]
-  ],
-  "align": [
-   [
-    0,
-    0.25
+    "等于六千英镑",
+    "EV =0.3×20,000 +0.7×0 = £6,000",
+    "EV =0.3×2万 =6,000英镑"
    ],
    [
-    16,
-    3.0
-   ],
-   [
-    68,
-    10.78
-   ],
-   [
-    128,
-    22.06
-   ],
-   [
-    169,
-    30.68
-   ],
-   [
-    225,
-    43.24
-   ],
-   [
-    243,
-    47.426
-   ]
-  ]
- },
- {
-  "id": "s04",
-  "chip": "Att",
-  "pill": "4 · Attitudes to Risk",
-  "group": "CH11",
-  "head_en": "Attitudes to Risk",
-  "head_zh": "对风险的态度",
-  "head_anchor": "期望值都是十万英镑",
-  "tts": "再看决策者本人的态度。有两个方案 A 和 B，期望值都是十万英镑：方案 A 结果稳定，方案 B 波动很大。Risk seeker 风险追求者，会选择波动大的方案 B；Risk averter 风险厌恶者，会选择稳定的方案 A；Risk neutral 风险中立者，对风险无所谓，直接选期望值最高的方案。再举个例子：同样期望值十万，方案 A 每年稳定在九万到十一万，方案 B 要么零要么二十万。风险厌恶者会睡不着觉，风险追求者却跃跃欲试。管理层做决定前，也要先了解老板是哪一派。考试要点：期望值相同时，态度决定选择；期望值不同时，要在期望值和风险之间权衡。",
-  "parts": [
-   "再看决策者本人的态度。有两个方案 A 和 B，期望值都是十万英镑：方案 A 结果稳定，方案 B 波动很大。Risk seeker 风险追求者，会选择波动大的方案 B；Risk averter 风险厌恶者，会选择稳定的方案 A；Risk neutral 风险中立者，对风险无所谓，直接选期望值最高的方案。再举个例子：同样期望值十万，方案 A 每年稳定在九万到十一万，方案 B 要么零要么二十万。风险厌恶者会睡不着觉，风险追求者却跃跃欲试。管理层做决定前，也要先了解老板是哪一派。考试要点：期望值相同时，态度决定选择；期望值不同时，要在期望值和风险之间权衡。"
-  ],
-  "cues": [
-   [
-    "期望值都是十万英镑",
-    "Alternatives A & B: same EV £100,000",
-    "方案 A 与 B：期望值同为 10 万英镑"
-   ],
-   [
-    "Risk seeker",
-    "Risk seeker picks the volatile option B",
-    "风险追求者选波动大的 B"
-   ],
-   [
-    "Risk averter",
-    "Risk averter picks the stable option A",
-    "风险厌恶者选稳定的 A"
-   ],
-   [
-    "考试要点",
-    "Same EV → attitude decides the choice",
-    "期望值相同 → 态度决定选择"
+    "先列所有结果和概率",
+    "Exam: list outcomes & probs → multiply → add",
+    "考试：列结果与概率 → 相乘 → 相加"
    ]
   ],
   "align": [
@@ -289,32 +242,77 @@
     0.28
    ],
    [
-    11,
-    2.29
+    70,
+    13.24
    ],
    [
-    53,
-    11.32
+    126,
+    25.45
    ],
    [
-    151,
-    27.33
+    154,
+    31.25
+   ]
+  ]
+ },
+ {
+  "id": "s04",
+  "chip": "EV",
+  "pill": "4 · EV Caveats",
+  "group": "CH11",
+  "head_en": "Using EV: Three Caveats",
+  "head_zh": "用期望值的三点注意",
+  "head_anchor": "用期望值要注意三点",
+  "tts": "用期望值要注意三点。第一，EV 是长期平均，不是单次保证，单次结果可能更好也可能更差。第二，概率必须是可靠估计，输入错了，结果就跟着错。第三，EV 不看波动，风险要另比，可以用标准差或者情景分析单独比较。所以期望值是主心骨，但不能一个说了算。",
+  "parts": [
+   "用期望值要注意三点。第一，EV 是长期平均，不是单次保证，单次结果可能更好也可能更差。第二，概率必须是可靠估计，输入错了，结果就跟着错。第三，EV 不看波动，风险要另比，可以用标准差或者情景分析单独比较。所以期望值是主心骨，但不能一个说了算。"
+  ],
+  "cues": [
+   [
+    "用期望值要注意三点",
+    "Three caveats when using EV",
+    "用期望值的三点注意"
    ],
    [
-    196,
-    36.68
+    "长期平均",
+    "(1) EV is a long-run average — not a guaranteed single result",
+    "(1) EV是长期平均 — 不是单次保证"
    ],
    [
-    218,
-    41.52
+    "可靠估计",
+    "(2) probabilities must be reliable estimates",
+    "(2) 概率必须是可靠估计"
    ],
    [
-    238,
-    45.79
+    "不看波动",
+    "(3) EV ignores dispersion — compare risk separately (σ or scenarios)",
+    "(3) EV不看波动 — 用σ或情景单独比风险"
+   ]
+  ],
+  "align": [
+   [
+    0,
+    0.3
    ],
    [
-    277,
-    54.328
+    10,
+    3.28
+   ],
+   [
+    43,
+    10.11
+   ],
+   [
+    68,
+    16.12
+   ],
+   [
+    102,
+    24.56
+   ],
+   [
+    121,
+    29.14
    ]
   ]
  },
@@ -324,32 +322,37 @@
   "pill": "5 · Decision Trees",
   "group": "CH11",
   "head_en": "Decision Tree Analysis",
-  "head_zh": "决策树分析",
+  "head_zh": "决策树：画法与回推",
   "head_anchor": "Decision Tree 决策树",
-  "tts": "Decision Tree 决策树，用图形整理多个备选方案和多种可能结果。方框是 decision node 决策节点，代表管理者要做的选择；圆圈是 chance node 概率节点，每条分支是一种结果，标上概率和收益。画法从左往右展开：先列方案，再列每种结果。算的时候从右往左回推，比较每个方案的期望值，选最高的。考题常给一张填空的树，记得每个分支都标上概率，而且每个节点的概率加起来要等于一。决策树的价值在于把所有可能性都摆出来，让管理者看清整个局面，而不是只盯着最可能的结果。",
+  "tts": "Decision Tree 决策树：画法从左往右，方框是决策节点，自己选；圆圈是概率节点，结果不定；每条分支标上结果和概率。计算从右往左回推：先算每个圆圈的期望值，再在方框处选最高的分支。考题常给填空树，每条分支标概率与收益，每个节点概率之和等于一。决策树逼你列全所有结果，减少个人偏见。",
   "parts": [
-   "Decision Tree 决策树，用图形整理多个备选方案和多种可能结果。方框是 decision node 决策节点，代表管理者要做的选择；圆圈是 chance node 概率节点，每条分支是一种结果，标上概率和收益。画法从左往右展开：先列方案，再列每种结果。算的时候从右往左回推，比较每个方案的期望值，选最高的。考题常给一张填空的树，记得每个分支都标上概率，而且每个节点的概率加起来要等于一。决策树的价值在于把所有可能性都摆出来，让管理者看清整个局面，而不是只盯着最可能的结果。"
+   "Decision Tree 决策树：画法从左往右，方框是决策节点，自己选；圆圈是概率节点，结果不定；每条分支标上结果和概率。计算从右往左回推：先算每个圆圈的期望值，再在方框处选最高的分支。考题常给填空树，每条分支标概率与收益，每个节点概率之和等于一。决策树逼你列全所有结果，减少个人偏见。"
   ],
   "cues": [
    [
     "Decision Tree 决策树",
-    "Decision tree: alternatives + possible outcomes",
-    "决策树：备选方案 + 可能结果"
+    "□ decision node (you choose) · ○ chance node — branch = outcome + probability",
+    "□决策节点（自己选）· ○概率节点 — 分支标结果与概率"
    ],
    [
-    "方框是 decision node",
-    "□ decision node · ○ chance node with probabilities",
-    "方框=决策节点 · 圆圈=概率节点"
+    "画法从左往右",
+    "Build left → right: actions first, then events + probabilities",
+    "画法从左往右：先列方案，再列结果与概率"
    ],
    [
-    "画法从左往右展开",
-    "Draw left → right: actions, then events",
-    "从左往右画：先方案后结果"
+    "计算从右往左回推",
+    "Evaluate right → left: roll back EV, pick the highest branch",
+    "计算从右往左回推：回推期望值，选最高分支"
    ],
    [
-    "算的时候从右往左回推",
-    "Evaluate right → left with EV, pick the highest",
-    "从右往左回推算 EV，选最高"
+    "每个节点概率之和等于一",
+    "Fill-in tree: p + payoff per branch · Σp = 1 per node",
+    "填空树：分支标概率与收益 · 每节点Σp=1"
+   ],
+   [
+    "减少个人偏见",
+    "Trees force you to list all outcomes & remove bias",
+    "决策树列全结果、减少偏见"
    ]
   ],
   "align": [
@@ -358,63 +361,121 @@
     0.27
    ],
    [
-    37,
-    6.33
+    62,
+    13.35
    ],
    [
-    110,
-    18.62
+    94,
+    20.92
    ],
    [
-    131,
-    22.13
+    125,
+    28.44
    ],
    [
-    158,
-    26.12
-   ],
-   [
-    198,
-    36.88
-   ],
-   [
-    241,
-    44.824
+    144,
+    32.92
    ]
   ]
  },
  {
   "id": "s06",
+  "chip": "Tree",
+  "pill": "5 · Decision Trees (2/2)",
+  "group": "CH11",
+  "head_en": "Decision Tree Mini-Example",
+  "head_zh": "决策树小例：回推选 B",
+  "head_anchor": "看小例子",
+  "tts": "看小例子。项目 A：百分之四十收益五万，百分之六十收益一万，期望值等于零点四乘五万加零点六乘一万，等于两万六。项目 B：百分之三十收益十万，百分之七十为零，期望值三万。回推比较，选 B。这就是决策树的算法：先算每个机会点的期望值，再在决策点选最高的分支。",
+  "parts": [
+   "看小例子。项目 A：百分之四十收益五万，百分之六十收益一万，期望值等于零点四乘五万加零点六乘一万，等于两万六。项目 B：百分之三十收益十万，百分之七十为零，期望值三万。回推比较，选 B。这就是决策树的算法：先算每个机会点的期望值，再在决策点选最高的分支。"
+  ],
+  "cues": [
+   [
+    "看小例子",
+    "Mini-example: roll back two projects",
+    "小例子：回推两个项目"
+   ],
+   [
+    "项目 A",
+    "Project A:40% → £50,000 ·60% → £10,000 ⇒ EV =26,000",
+    "项目A：40%→5万，60%→1万 ⇒ EV=2.6万"
+   ],
+   [
+    "项目 B",
+    "Project B:30% → £100,000 ·70% → £0 ⇒ EV =30,000",
+    "项目B：30%→10万，70%→0 ⇒ EV=3万"
+   ],
+   [
+    "回推比较",
+    "Compare EVs → choose B",
+    "回推比较 → 选B"
+   ],
+   [
+    "机会点",
+    "EV at each chance node → highest branch at each decision node",
+    "先算机会点期望值 → 决策点选最高"
+   ]
+  ],
+  "align": [
+   [
+    0,
+    0.27
+   ],
+   [
+    5,
+    1.1
+   ],
+   [
+    55,
+    12.33
+   ],
+   [
+    84,
+    19.04
+   ],
+   [
+    93,
+    20.39
+   ],
+   [
+    127,
+    28.48
+   ]
+  ]
+ },
+ {
+  "id": "s07",
   "chip": "VOI",
   "pill": "6 · Value of Information",
   "group": "CH11",
   "head_en": "Value of Perfect Information",
   "head_zh": "完全信息的价值",
-  "head_anchor": "还可以考虑买信息",
-  "tts": "结果不确定时，还可以考虑买信息。做法：比较拿到信息前后的期望值，差额就是最多愿意支付的价钱，也就是 value of perfect information 完全信息的价值。Example 11.3：没有额外信息时选机器 A，期望值六十五万英镑；拿到信息后，需求低选 A，需求高选 B，期望值升到七十五万英镑。注意，这个差额就是信息费的上限，超过它就不值得买。现实中完全信息很少，多半是不完全信息，价值会低一些，但算法完全一样：有信息的期望值减去没信息的期望值。所以完全信息的价值，就是七十五万减六十五万，等于十万英镑。",
+  "head_anchor": "Value of Perfect Information",
+  "tts": "Value of Perfect Information 完全信息的价值：EVPI 等于有完全信息时的期望值，减去没有信息时的期望值。判断规则：信息费低于这份信息的价值就值得买，而且比较之前先扣掉信息费，再和无信息方案比。记住先扣费。后面票务代理那道题会直接用：每场差额一百零五点九，乘六十场，每年最多付六千三百五十四英镑。",
   "parts": [
-   "结果不确定时，还可以考虑买信息。做法：比较拿到信息前后的期望值，差额就是最多愿意支付的价钱，也就是 value of perfect information 完全信息的价值。Example 11.3：没有额外信息时选机器 A，期望值六十五万英镑；拿到信息后，需求低选 A，需求高选 B，期望值升到七十五万英镑。注意，这个差额就是信息费的上限，超过它就不值得买。现实中完全信息很少，多半是不完全信息，价值会低一些，但算法完全一样：有信息的期望值减去没信息的期望值。所以完全信息的价值，就是七十五万减六十五万，等于十万英镑。"
+   "Value of Perfect Information 完全信息的价值：EVPI 等于有完全信息时的期望值，减去没有信息时的期望值。判断规则：信息费低于这份信息的价值就值得买，而且比较之前先扣掉信息费，再和无信息方案比。记住先扣费。后面票务代理那道题会直接用：每场差额一百零五点九，乘六十场，每年最多付六千三百五十四英镑。"
   ],
   "cues": [
    [
-    "还可以考虑买信息",
-    "Compare EV with vs without information",
-    "比较有无信息的期望值"
+    "Value of Perfect Information",
+    "EVPI = EV with perfect information − EV without",
+    "EVPI = 有信息期望 − 无信息期望"
    ],
    [
-    "value of perfect information",
-    "Difference = max worth paying for information",
-    "差额 = 最多愿意支付的信息费"
+    "信息费低于",
+    "Fee < value of information → buy it",
+    "信息费低于价值 → 值得买"
    ],
    [
-    "没有额外信息时",
-    "Without info: machine A, EV £650,000",
-    "无信息：选机器 A，期望值 65 万"
+    "先扣掉信息费",
+    "Always subtract the fee before comparing",
+    "比较前先扣掉信息费"
    ],
    [
-    "等于十万英镑",
-    "VOI = 750,000 − 650,000 = £100,000",
-    "信息价值 = 75万 − 65万 = 10 万"
+    "后面票务代理那道题",
+    "Q2 preview:105.9 ×60 = £6,354 / year",
+    "Q2预告：105.9×60 = 每年6,354英镑"
    ]
   ],
   "align": [
@@ -423,162 +484,82 @@
     0.26
    ],
    [
-    16,
-    3.35
+    67,
+    11.56
    ],
    [
-    87,
-    14.29
+    111,
+    21.38
    ],
    [
-    155,
-    24.4
+    117,
+    22.96
    ],
    [
-    180,
-    29.78
-   ],
-   [
-    231,
-    41.07
-   ],
-   [
-    260,
-    46.063
-   ]
-  ]
- },
- {
-  "id": "s07",
-  "chip": "Max",
-  "pill": "7 · Maximin / Maximax / Regret",
-  "group": "CH11",
-  "head_en": "Maximin, Maximax & Regret",
-  "head_zh": "不确定性决策三准则",
-  "head_anchor": "没有可靠的概率",
-  "tts": "在不确定性下，没有可靠的概率，就用三个决策准则。Maximin 最大最小准则，假设最坏结果总会发生，选最坏情况里最好的那个，Example 11.3 里是机器 A，这是保守派的做法。Maximax 最大最大准则，假设最好结果总会发生，直接选最好的，例子里是机器 B，这是乐观派的做法。Regret 后悔值准则，衡量没选到更优方案的后悔程度，汇总后选后悔值最低的，例子里也是机器 A。这三个准则都不用概率，所以只在不确定性题目里出现，别和期望值混用。答题分界：题目给概率就算期望值，不给概率就用这三个准则。",
-  "parts": [
-   "在不确定性下，没有可靠的概率，就用三个决策准则。Maximin 最大最小准则，假设最坏结果总会发生，选最坏情况里最好的那个，Example 11.3 里是机器 A，这是保守派的做法。Maximax 最大最大准则，假设最好结果总会发生，直接选最好的，例子里是机器 B，这是乐观派的做法。Regret 后悔值准则，衡量没选到更优方案的后悔程度，汇总后选后悔值最低的，例子里也是机器 A。这三个准则都不用概率，所以只在不确定性题目里出现，别和期望值混用。答题分界：题目给概率就算期望值，不给概率就用这三个准则。"
-  ],
-  "cues": [
-   [
-    "没有可靠的概率",
-    "Uncertainty: no reliable probabilities → criteria",
-    "不确定性：没有可靠概率 → 用准则"
-   ],
-   [
-    "Maximin",
-    "Maximin: best of the worst outcomes (conservative)",
-    "最大最小：最坏情况里选最好（保守）"
-   ],
-   [
-    "Maximax",
-    "Maximax: best of the best outcomes (optimistic)",
-    "最大最大：最好情况里选最好（乐观）"
-   ],
-   [
-    "答题分界",
-    "Probabilities given → EV; not given → three criteria",
-    "给概率算期望值，不给用三准则"
-   ]
-  ],
-  "align": [
-   [
-    0,
-    0.27
-   ],
-   [
-    24,
-    4.83
-   ],
-   [
-    91,
-    16.71
-   ],
-   [
-    142,
-    26.79
-   ],
-   [
-    191,
-    34.75
-   ],
-   [
-    224,
-    42.51
-   ],
-   [
-    252,
-    48.172
+    162,
+    32.85
    ]
   ]
  },
  {
   "id": "s08",
-  "chip": "Div",
-  "pill": "8 · Diversification",
+  "chip": "Recap",
+  "pill": "7 · Part1 Recap",
   "group": "CH11",
-  "head_en": "Risk Reduction & Diversification",
-  "head_zh": "风险降低与多元化",
-  "head_anchor": "Risk Reduction and Diversification",
-  "tts": "最后是 Risk Reduction and Diversification 风险降低与多元化。原则很简单：不要把所有资金压在一个项目上，同时投资多个项目，某个项目出问题时，冲击就是有限的。Example 11.4 说明，单个项目的风险和现有业务的风险会共同变动，也就是 co-vary 相互关联。当两者完全负相关，相关系数是负一的时候，风险可以完全消除。举个数字：如果新项目和老业务一个赚一个亏，正好完全抵消，公司整体利润就稳定了；相关系数在负一到一之间，越接近负一，分散效果越好。这就是分散投资的原理。所以多元化是管理风险的重要手段。",
+  "head_en": "Part1 Exam Recap",
+  "head_zh": "第一部分：考试速记",
+  "head_anchor": "第一部分小结",
+  "tts": "第一部分小结，考试速记。公式两个：期望值 EV 等于结果乘概率加总；完全信息价值 EVPI 等于有信息期望减无信息期望，费用先扣再比。判型三句：有数据能估概率是风险，没数据是不确定性；态度题，厌恶要保险，中立比期望，偏好赌一把；决策树从左往右画，从右往左算。看到题目先判型，再套公式。",
   "parts": [
-   "最后是 Risk Reduction and Diversification 风险降低与多元化。原则很简单：不要把所有资金压在一个项目上，同时投资多个项目，某个项目出问题时，冲击就是有限的。Example 11.4 说明，单个项目的风险和现有业务的风险会共同变动，也就是 co-vary 相互关联。当两者完全负相关，相关系数是负一的时候，风险可以完全消除。举个数字：如果新项目和老业务一个赚一个亏，正好完全抵消，公司整体利润就稳定了；相关系数在负一到一之间，越接近负一，分散效果越好。这就是分散投资的原理。所以多元化是管理风险的重要手段。"
+   "第一部分小结，考试速记。公式两个：期望值 EV 等于结果乘概率加总；完全信息价值 EVPI 等于有信息期望减无信息期望，费用先扣再比。判型三句：有数据能估概率是风险，没数据是不确定性；态度题，厌恶要保险，中立比期望，偏好赌一把；决策树从左往右画，从右往左算。看到题目先判型，再套公式。"
   ],
   "cues": [
    [
-    "Risk Reduction and Diversification",
-    "Don't put all funds into a single project",
-    "不要把所有资金压在一个项目上"
+    "公式两个",
+    "Formulas: EV = Σ(outcome×prob) · EVPI = with − without",
+    "公式：EV=Σ(结果×概率) · EVPI=有信息−无信息"
    ],
    [
-    "Example 11.4 说明",
-    "Project risk co-varies with existing activities",
-    "项目风险与现有业务共同变动"
+    "判型三句",
+    "Three triage lines for the exam",
+    "判型三句"
    ],
    [
-    "完全负相关",
-    "Perfect negative correlation (−1) removes risk",
-    "完全负相关（−1）可消除风险"
+    "厌恶要保险",
+    "Line2: averse insurance · neutral EV · seeker gambles",
+    "厌恶要保险，中立比期望，偏好赌一把"
    ],
    [
-    "多元化是管理风险的重要手段",
-    "Diversification limits the impact of one failure",
-    "多元化限制单一失败的冲击"
+    "从左往右画",
+    "Line3: tree draw L→R, evaluate R→L",
+    "树从左往右画，从右往左算"
+   ],
+   [
+    "看到题目先判型",
+    "Identify the question type first → then apply the formula",
+    "先判题型 → 再套公式"
    ]
   ],
   "align": [
    [
     0,
-    0.29
+    0.26
    ],
    [
-    48,
-    5.98
+    12,
+    2.5
    ],
    [
-    95,
-    15.28
+    67,
+    15.42
    ],
    [
-    149,
-    24.67
+    129,
+    30.05
    ],
    [
-    178,
-    30.67
-   ],
-   [
-    242,
-    43.91
-   ],
-   [
-    253,
-    45.95
-   ],
-   [
-    269,
-    49.383
+    142,
+    32.92
    ]
   ]
  },

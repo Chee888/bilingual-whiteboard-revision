@@ -180,7 +180,7 @@ def main():
     scenes = json.load(open(os.path.join(BASE, "scenes.json")))
     tl = {x["id"]: x for x in json.load(open(os.path.join(BASE, "timeline.json")))}
     report = []
-    HAND = {"s01", "s01b"}  # hand-verified against audio gaps; do not overwrite
+    HAND = set()  # s01/s01b hand anchors were tied to pre-redo audio — void after theory-block re-TTS
     for sc in scenes:
         sid = sc["id"]
         if sid in HAND:

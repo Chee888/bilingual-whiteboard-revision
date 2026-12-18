@@ -20,153 +20,162 @@ def build(bs):
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Chapter 11", "Chapter 11 · Decision Making under Risk and Uncertainty", off=-0.05)
         + "</b></div>"
-        '<div class="zh"><b>第十一章：</b>风险与不确定性下的决策 — 本章先分清 Risk 与 Uncertainty</div>',
+        '<div class="zh"><b>第十一章：</b>风险与不确定性下的决策 — 先分清 Risk / Uncertainty / Certainty</div>',
         sid, "Chapter 11", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b1 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Risk 风险", "<b>Risk 风险</b>", off=-0.05)
-        + "</b> : several possible outcomes, and past experience &amp; statistics exist to predict each outcome's probability</div>"
-        '<div class="zh"><b>风险：</b>有多种可能结果，且有历史经验与统计数据可预测概率</div>',
+        + "</b> : many possible outcomes, and past data / statistics exist to estimate each probability</div>"
+        '<div class="zh"><b>风险：</b>有多种可能结果，且有历史经验与统计数据可估算概率</div>',
         sid, "Risk 风险", cls="panel", track=True)
     b2 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Uncertainty 不确定性", "<b>Uncertainty 不确定性</b>", off=-0.05)
-        + "</b> : several possible outcomes, but little previous evidence to predict them</div>"
-        '<div class="zh"><b>不确定性：</b>有多种结果，但几乎没有历史证据可以预测</div>',
+        + "</b> : many possible outcomes, but almost no historical evidence to estimate probabilities</div>"
+        '<div class="zh"><b>不确定性：</b>有多种结果，但几乎没有历史证据可估算概率</div>',
         sid, "Uncertainty 不确定性", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        bi("<b>Both:</b> " + bs.hl(sid, "同样有多种可能结果", "several possible outcomes", off=-0.05)
-           + " — the only difference: can probabilities be estimated?",
-           "<b>相同点：</b>都可能有多种结果；<b>唯一差别：</b>能否估出概率"),
-        sid, "同样有多种可能结果", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b0 + b1 + b2 + b3))
+        '<div class="en"><b>' + bs.hl(sid, "Certainty 确定性", "<b>Certainty 确定性</b>", off=-0.05)
+        + "</b> : only one outcome is possible</div>"
+        '<div class="zh"><b>确定性：</b>只有一种结果</div>',
+        sid, "Certainty 确定性", cls="panel", track=True)
+    b4 = bs.el(
+        "div",
+        bi("<b>The only line:</b> " + bs.hl(sid, "能不能估出概率", "can probabilities be estimated?", off=-0.05),
+           "<b>分界只看一件事：</b>能不能估出概率"),
+        sid, "能不能估出概率", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b0 + '<div class="bsc2">' + b1 + b2 + "</div>" + b3 + b4))
 
-    # ---------------- s01b Probability & the Risk Line (page 2/2) ----------------
+    # ---------------- s01b Probability: Objective vs Subjective ----------------
     sid = "s01b"
     b1 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Probability 概率", "<b>Probability 概率</b>", off=-0.05)
-        + "</b> : 0 到 1 · <b>" + bs.hl(sid, "Probability Distribution 概率分布", "<b>Probability Distribution 概率分布</b>", off=-0.1)
-        + "</b> : lists every outcome + its probability — <b>more useful than “most likely only”</b></div>"
-        '<div class="zh">概率取 0 到 1；概率分布列出所有可能结果与各自概率 — <b>比只说最可能的结果有用得多</b></div>',
+        + "</b> :0 to 1 · <b>" + bs.hl(sid, "Objective probability 客观概率", "<b>Objective 客观概率</b>", off=-0.1)
+        + "</b> from experience / statistics (e.g.0.4) · <b>" + bs.hl(sid, "Subjective probability 主观概率", "<b>Subjective 主观概率</b>", off=-0.1)
+        + "</b> = personal judgement</div>"
+        '<div class="zh">概率取 0 到 1；客观概率来自经验或统计（如 0.4）；主观概率是个人判断</div>',
         sid, "Probability 概率", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "比如用历史销量预测需求", "Historical sales data → forecast demand", off=-0.05)
-        + "</b> = <b>RISK</b> (data exists) · <b>brand-new product line, no data</b> = <b>UNCERTAINTY</b></div>"
-        '<div class="zh">用历史销量预测需求 = <b>风险</b>（有数据）；全新产品线没有任何数据 = <b>不确定性</b></div>',
-        sid, "比如用历史销量预测需求", cls="panel", track=True)
+        '<div class="en"><b>' + bs.hl(sid, "Probability Distribution 概率分布", "<b>Probability Distribution 概率分布</b>", off=-0.05)
+        + "</b> : lists every outcome + its probability — <b>more useful than “most likely only”</b></div>"
+        '<div class="zh">概率分布列出所有可能结果与各自概率 — <b>比只说最可能的结果有用得多</b></div>',
+        sid, "Probability Distribution 概率分布", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        bi("<b>Exam line:</b> data → <b>" + bs.hl(sid, "记住分界线", "Risk", off=-0.05)
-           + "</b> · no data → <b>Uncertainty</b>",
+        '<div class="en"><b>' + bs.hl(sid, "用历史销量预测需求", "Historical sales data → forecast demand", off=-0.05)
+        + "</b> = <b>RISK</b> (data exists) · <b>brand-new product line, no data</b> = <b>UNCERTAINTY</b></div>"
+        '<div class="zh">用历史销量预测需求 = <b>风险</b>（有数据）；全新产品线没有任何数据 = <b>不确定性</b></div>',
+        sid, "用历史销量预测需求", cls="panel", track=True)
+    b4 = bs.el(
+        "div",
+        bi("<b>Exam line:</b> data → <b>Risk</b> · no data → <b>Uncertainty</b> — the "
+           + bs.hl(sid, "就是不确定性", "fast判 line", off=-0.05),
            "<b>快判：</b>有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty"),
-        sid, "记住分界线", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + b2 + b3))
+        sid, "就是不确定性", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4))
 
-    # ---------------- s02 Expected Value ----------------
+    # ---------------- s02 Risk Premium & Attitudes ----------------
     sid = "s02"
     b1 = bs.el(
         "div",
-        '<div class="en">' + bs.hl(sid, "Expected Value 期望值", "<b>Expected Value 期望值</b>", off=0.12)
-        + " (or <b>expected payoff 期望收益</b>): the long-run average payoff of a decision</div>"
-        '<div class="zh">期望值（期望收益）= 某个决策长期重复多次的平均结果</div>',
+        '<div class="en"><b>' + bs.hl(sid, "Risk premium 风险溢价", "<b>Risk premium 风险溢价</b>", off=-0.05)
+        + "</b> : the extra return investors demand for taking risk</div>"
+        '<div class="zh"><b>风险溢价：</b>投资者承担风险所要求的额外报酬</div>',
+        sid, "Risk premium 风险溢价", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+    b2 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "Risk Averse 风险厌恶", "<b>Risk Averse 风险厌恶</b>", off=-0.05)
+        + "</b> : same EV → prefer the certain — want <b>5,000 certain</b>, not <b>50% × 10,000</b></div>"
+        '<div class="zh">同样期望值选确定收益：要 5,000 确定，不要 50% 拿 10,000</div>'
+        '<div class="tag-row"><span class="tag">Buy insurance 买保险</span></div>',
+        sid, "Risk Averse 风险厌恶", cls="panel", track=True)
+    b3 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "Risk Neutral 风险中立", "<b>Risk Neutral 风险中立</b>", off=-0.05)
+        + "</b> : only EV matters — <b>5,000 sure = EV 5,000</b>, indifferent</div>"
+        '<div class="zh">只看期望值：5,000 与期望 5,000 无差异</div>'
+        '<div class="tag-row"><span class="tag">Diversified portfolios 分散组合</span></div>',
+        sid, "Risk Neutral 风险中立", cls="panel", track=True)
+    b4 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "Risk Seeking 风险偏好", "<b>Risk Seeking 风险偏好</b>", off=-0.05)
+        + "</b> : same EV → choose the gamble</div>"
+        '<div class="zh">同样期望值选高波动</div>'
+        '<div class="tag-row"><span class="tag red">Gambling / high-risk startups 赌博或高风险创业</span></div>',
+        sid, "Risk Seeking 风险偏好", cls="panel red-panel", track=True)
+    b5 = bs.el(
+        "div",
+        bi("<b>Memory aid:</b> " + bs.hl(sid, "口诀", "averse wants insurance · neutral compares EV · seeker gambles", off=-0.05),
+           "<b>口诀：</b>厌恶要保险，中立比期望，偏好赌一把"),
+        sid, "口诀", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4 + b5))
+
+    # ---------------- s03 Expected Value ----------------
+    sid = "s03"
+    b1 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "Expected Value 期望值", "<b>Expected Value 期望值</b>", off=0.12)
+        + "</b> : the <b>probability-weighted average return</b> — the number a risk-neutral decision maker maximises</div>"
+        '<div class="zh">期望值 = 概率加权平均回报，是风险中立者最大化的目标</div>',
         sid, "Expected Value 期望值", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",
         '<div class="en">EV = Σ ( <b>outcome × probability</b> )</div>'
         '<div class="zh">期望值 = Σ（每个结果 × 对应概率）</div>',
-        sid, "计算方法很简单", cls="formula-bar blue-f", track=True)
+        sid, "公式", cls="formula-bar blue-f", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>Worked example:</b> 50% → £100k, 50% → £40k</div>'
-        '<div class="en" style="margin-top:6px">EV = 0.5 × 100,000 + 0.5 × 40,000 = '
-        + bs.circle(sid, "等于七万英镑", "70,000", off=-0.2) + "</div>"
-        '<div class="zh">五万加两万 = 七万英镑</div>',
-        sid, "举例说明", cls="panel", track=True)
+        '<div class="en"><b>Worked example:</b> 30% → £20,000 contract · 70% → nothing</div>'
+        '<div class="en" style="margin-top:6px">EV = 0.3 × 20,000 + 0.7 × 0 = '
+        + bs.circle(sid, "等于六千英镑", "6,000", off=-0.2) + "</div>"
+        '<div class="zh">百分之三十中两万英镑合同，七十一无所获 → 六千英镑</div>',
+        sid, "小例子", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>Meaning:</b> an average over <b>many repetitions</b> — '
-        + bs.ul(sid, "单次结果可能不同", "one single outcome may differ", off=-0.05) + "</div>"
-        '<div class="zh"><b>含义：</b>大量重复后的平均数，单次结果可能更好也可能更差</div>',
-        sid, "长期重复很多次之后的平均结果", cls="panel", track=True)
+        '<div class="en"><b>Who maximises it:</b> the ' + bs.hl(sid, "风险中立者最大化的目标", "risk-neutral decision maker", off=-0.05) + "</div>"
+        '<div class="zh"><b>谁最大化：</b>风险中立者 — 以期望值为决策目标</div>',
+        sid, "风险中立者最大化的目标", cls="panel", track=True)
     b5 = bs.el(
         "div",
-        bi("<b>Decision rule:</b> always pick the <b>" + bs.hl(sid, "期望值最高", "highest-EV", off=-0.05)
-           + "</b> alternative",
-           "<b>决策规则：</b>总是选择期望值最高的方案"),
-        sid, "期望值最高", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5))
+        bi("<b>Exam steps:</b> " + bs.hl(sid, "先列所有结果和概率", "list outcomes & probs", off=-0.05)
+           + " → multiply → add — two steps, full marks",
+           "<b>考试两步：</b>先列所有结果和概率 → 相乘 → 相加"),
+        sid, "先列所有结果和概率", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b4 + b3 + "</div>" + b5))
 
-    # ---------------- s03 Standard Deviation & CV ----------------
-    sid = "s03"
-    b1 = bs.el(
-        "div",
-        '<div class="en">' + bs.hl(sid, "Standard Deviation 标准差", "<b>Standard Deviation 标准差</b>", off=-0.05)
-        + " (σ): the spread of possible outcomes around the mean</div>"
-        '<div class="zh"><b>标准差：</b>可能结果围绕均值的离散程度</div>',
-        sid, "Standard Deviation 标准差", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
-    b2 = bs.el(
-        "div",
-        '<div class="en"><b>Rule:</b> ' + bs.hl(sid, "标准差越大", "bigger σ = riskier", off=-0.05)
-        + " — outcomes spread further from the mean</div>"
-        '<div class="zh"><b>判断：</b>标准差越大，结果越分散，风险越高</div>',
-        sid, "标准差越大", cls="panel", track=True)
-    b3 = bs.el(
-        "div",
-        '<div class="en"><b>' + bs.hl(sid, "Coefficient of Variation 变异系数", "<b>Coefficient of Variation 变异系数</b>", off=-0.05)
-        + "</b> = σ ÷ mean · <b>B &amp; D: both CV 24.1%, different σ</b></div>"
-        '<div class="zh">变异系数 = 标准差 ÷ 均值；<b>B、D 产品都是 24.1%，标准差却不同</b></div>',
-        sid, "Coefficient of Variation 变异系数", cls="panel", track=True)
-    b4 = bs.el(
-        "div",
-        '<div class="en"><b>Limits:</b> ' + bs.ul(sid, "使用时注意局限", "probabilities are human estimates", off=-0.05)
-        + " — wrong input, wrong risk; they only describe the <b>past</b> distribution</div>"
-        '<div class="zh"><b>局限：</b>概率靠人为估计，估错就错；且只描述过去分布，不保证重演</div>',
-        sid, "使用时注意局限", cls="warn-bar", track=True)
-    b5 = bs.el(
-        "div",
-        bi("<b>Exam line:</b> σ and CV are " + bs.hl(sid, "只是辅助", "auxiliary", off=-0.05)
-           + " — never the decision rule on their own",
-           "<b>答题：</b>标准差与变异系数只是辅助，不能单独作为决策规则"),
-        sid, "只是辅助", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4 + b5))
-
-    # ---------------- s04 Attitudes to Risk ----------------
+    # ---------------- s04 Using EV: Three Caveats ----------------
     sid = "s04"
     b1 = bs.el(
         "div",
-        '<div class="en">Options A &amp; B, both with ' + bs.hl(sid, "期望值都是十万英镑", "EV £100,000", off=-0.05)
-        + " — A is stable, B is volatile; attitude decides</div>"
-        '<div class="zh">方案 A 与 B 期望值都是十万英镑 — A 稳、B 波动大，态度决定选择</div>',
-        sid, "期望值都是十万英镑", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+        '<div class="en"><b>' + bs.hl(sid, "用期望值要注意三点", "Three caveats when using EV", off=-0.05) + "</b></div>"
+        '<div class="zh"><b>用期望值的三点注意：</b>主心骨，但不能一个说了算</div>',
+        sid, "用期望值要注意三点", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Risk seeker 风险追求者", "<b>Risk seeker 风险追求者</b>", off=-0.05)
-        + "</b> picks the volatile <b>B</b> (0 or 200k, 50/50)</div>"
-        '<div class="zh">风险追求者：选波动大的 B（要么 0 要么 200,000）</div>'
-        '<div class="tag-row"><span class="tag red">Chase the upside</span></div>',
-        sid, "Risk seeker 风险追求者", cls="panel red-panel", track=True)
+        '<div class="en"><b>1.</b> ' + bs.hl(sid, "长期平均", "EV is a long-run average", off=-0.05)
+        + " — not a guaranteed single result; a single outcome may differ</div>"
+        '<div class="zh"><b>一：</b>EV 是长期平均，不是单次保证，单次结果可能更好也可能更差</div>',
+        sid, "长期平均", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Risk averter 风险厌恶者", "<b>Risk averter 风险厌恶者</b>", off=-0.05)
-        + "</b> picks the stable <b>A</b> (90k–110k, sure)</div>"
-        '<div class="zh">风险厌恶者：选稳定的 A（每年稳定 90,000–110,000）</div>'
-        '<div class="tag-row"><span class="tag">Lock the sure thing</span></div>',
-        sid, "Risk averter 风险厌恶者", cls="panel", track=True)
+        '<div class="en"><b>2.</b> ' + bs.hl(sid, "可靠估计", "probabilities must be reliable estimates", off=-0.05)
+        + " — wrong input, wrong result</div>"
+        '<div class="zh"><b>二：</b>概率必须是可靠估计，输入错了结果就跟着错</div>',
+        sid, "可靠估计", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Risk neutral 风险中立者", "<b>Risk neutral 风险中立者</b>", off=-0.05)
-        + "</b> is indifferent — just take the highest EV</div>"
-        '<div class="zh">风险中立者：无所谓，直接选期望值最高的方案</div>',
-        sid, "Risk neutral 风险中立者", cls="panel", track=True)
+        '<div class="en"><b>3.</b> ' + bs.hl(sid, "不看波动", "EV ignores dispersion", off=-0.05)
+        + " — compare risk separately (σ or scenarios)</div>"
+        '<div class="zh"><b>三：</b>EV 不看波动，风险要另比 — 用标准差或情景分析单独比较</div>',
+        sid, "不看波动", cls="warn-bar", track=True)
     b5 = bs.el(
         "div",
-        bi("<b>Exam:</b> " + bs.hl(sid, "考试要点", "attitude → which option", off=-0.05)
-           + " — first identify the attitude, then the choice follows",
-           "<b>答题：</b>先判断风险态度，再选对应方案"),
-        sid, "考试要点", cls="takeaway", track=True)
+        bi("<b>Takeaway:</b> EV is the " + bs.hl(sid, "主心骨", "backbone", off=-0.05) + " — but never the only voice",
+           "<b>要点：</b>期望值是主心骨，但不能一个说了算"),
+        sid, "主心骨", cls="takeaway", track=True)
     out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4 + b5))
 
     # ---------------- s05 Decision Trees ----------------
@@ -185,152 +194,154 @@ def build(bs):
         '<text x="60" y="30" font-size="13" fill="#334155">Decision</text>'
         '<text x="60" y="72" font-size="13" fill="#334155">Option A</text>'
         '<text x="60" y="126" font-size="13" fill="#334155">Option B</text>'
-        '<text x="216" y="14" font-size="13" fill="#334155">p=0.6 win</text>'
-        '<text x="216" y="36" font-size="13" fill="#334155">p=0.4 lose</text>'
-        '<text x="216" y="82" font-size="13" fill="#334155">p=0.5 win</text>'
-        '<text x="216" y="112" font-size="13" fill="#334155">p=0.5 lose</text>'
-        '<text x="332" y="8" font-size="13" fill="#334155">+£40k</text>'
-        '<text x="332" y="38" font-size="13" fill="#334155">−£10k</text>'
-        '<text x="332" y="82" font-size="13" fill="#334155">+£25k</text>'
-        '<text x="332" y="112" font-size="13" fill="#334155">−£5k</text>'
+        '<text x="216" y="14" font-size="13" fill="#334155">p + payoff</text>'
+        '<text x="216" y="36" font-size="13" fill="#334155">p + payoff</text>'
+        '<text x="216" y="82" font-size="13" fill="#334155">p + payoff</text>'
+        '<text x="216" y="112" font-size="13" fill="#334155">p + payoff</text>'
+        '<text x="332" y="8" font-size="13" fill="#334155">outcome</text>'
+        '<text x="332" y="38" font-size="13" fill="#334155">outcome</text>'
+        '<text x="332" y="82" font-size="13" fill="#334155">outcome</text>'
+        '<text x="332" y="112" font-size="13" fill="#334155">outcome</text>'
         "</svg>"
     )
     b1 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Decision Tree 决策树", "<b>Decision Tree 决策树</b>", off=-0.05)
-        + "</b> : use a diagram to lay out every alternative and every possible outcome</div>"
-        '<div class="zh"><b>决策树：</b>用图形整理备选方案与可能结果；<b>□ 决策节点</b>（自己选）· <b>○ 概率节点</b>（分支标 p + 收益）</div>',
+        + "</b> : build left → right, evaluate right → left — every branch carries outcome + probability</div>"
+        '<div class="zh"><b>决策树：</b>从左往右画、从右往左算；每条分支标结果与概率</div>',
         sid, "Decision Tree 决策树", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     bnodes = bs.el(
         "div",
         '<div class="en"><b>Node types:</b> □ <b>decision node</b> (you choose) · ○ <b>chance node</b> — branch = outcome, p + payoff</div>'
         + tree_svg,
-        sid, "方框是 decision node", cls="panel", track=True)
+        sid, "方框是决策节点", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>Build:</b> draw ' + bs.hl(sid, "画法从左往右展开", "left → right", off=-0.05)
+        '<div class="en"><b>Build:</b> draw ' + bs.hl(sid, "画法从左往右", "left → right", off=-0.05)
         + " — actions first, then events + probabilities</div>"
-        '<div class="zh"><b>画法：</b>从左往右展开，先列方案，再列每种结果并标概率</div>',
-        sid, "画法从左往右展开", cls="panel", track=True)
+        '<div class="zh"><b>画法：</b>从左往右，先列方案，再列每种结果并标概率</div>',
+        sid, "画法从左往右", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>Evaluate:</b> roll back ' + bs.hl(sid, "算的时候从右往左回推", "right → left", off=-0.05)
+        '<div class="en"><b>Evaluate:</b> roll back ' + bs.hl(sid, "计算从右往左回推", "right → left", off=-0.05)
         + " — EV at each node, pick the highest branch</div>"
-        '<div class="zh"><b>计算：</b>从右往左回推，算每个节点的期望值，选最高分支</div>',
-        sid, "算的时候从右往左回推", cls="panel", track=True)
+        '<div class="zh"><b>计算：</b>从右往左回推，先算每个圆圈的期望值，再在方框处选最高分支</div>',
+        sid, "计算从右往左回推", cls="panel", track=True)
     bex = bs.el(
         "div",
         '<div class="en"><b>Exam drill:</b> fill-in tree — every branch gets <b>p + payoff</b>; <b>Σp = 1</b> per node</div>'
         '<div class="zh"><b>考题：</b>填空树 — 每条分支标概率与收益；<b>每个节点概率之和 = 1</b></div>',
-        sid, "考题常给一张填空的树", cls="panel red-panel", track=True)
+        sid, "每个节点概率之和等于一", cls="panel red-panel", track=True)
     b5 = bs.el(
         "div",
-        bi("<b>Why use it:</b> " + bs.hl(sid, "把所有可能性都摆出来", "lay out EVERY possibility", off=-0.05)
+        bi("<b>Why:</b> " + bs.hl(sid, "减少个人偏见", "list ALL outcomes & remove bias", off=-0.05)
            + " — see the whole picture, not just the most likely outcome",
-           "<b>价值：</b>把所有可能性都摆出来，看清全局，而非只盯最可能的结果"),
-        sid, "决策树的价值在于", cls="takeaway", track=True)
+           "<b>价值：</b>逼你列全所有结果、减少个人偏见 — 看清全局"),
+        sid, "减少个人偏见", cls="takeaway", track=True)
     out.append(bs.scene(
-        sid, b1 + '<div class="bsc2" style="grid-template-columns:1.6fr 1fr 1fr">'
-        + bnodes + b3 + b4 + "</div>" + bex + b5))
+        sid, b1 + '<div class="bsc2" style="grid-template-columns:1fr 1.6fr 1fr">'
+        + b3 + bnodes + b4 + "</div>" + bex + b5))
 
-    # ---------------- s06 Value of Perfect Information ----------------
+    # ---------------- s06 Decision Tree Mini-Example ----------------
     sid = "s06"
     b1 = bs.el(
         "div",
-        '<div class="en">' + bs.hl(sid, "还可以考虑买信息", "EVPI — Value of Perfect Information", off=-0.05)
-        + ": what would perfect forecasting be worth?</div>"
-        '<div class="zh"><b>完全信息的价值：</b>如果能准确预测，值多少钱？</div>',
-        sid, "还可以考虑买信息", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
-    b2 = bs.el(
+        '<div class="en"><b>' + bs.hl(sid, "看小例子", "Mini-example: roll back two projects", off=-0.05) + "</b></div>"
+        '<div class="zh"><b>小例：</b>两个项目回推比较，选期望值高的</div>',
+        sid, "看小例子", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+    bA = bs.el(
         "div",
-        '<div class="en"><b>Compare two worlds:</b> ' + bs.ul(sid, "比较拿到信息前后", "with info vs without", off=-0.05)
-        + " — best EV in each</div>"
-        '<div class="zh"><b>对比两种情形：</b>有信息的最佳期望值 vs 无信息的最佳期望值</div>',
-        sid, "比较拿到信息前后", cls="panel", track=True)
+        '<div class="en"><b>' + bs.hl(sid, "项目 A", "<b>Project A 项目 A</b>", off=-0.05)
+        + "</b> :40% → £50,000 ·60% → £10,000</div>"
+        '<div class="en" style="margin-top:6px">EV =0.4 ×50,000 +0.6 ×10,000 = '
+        + bs.circle(sid, "等于两万六", "26,000", off=-0.2) + "</div>"
+        '<div class="zh">百分之四十收益五万，百分之六十收益一万 → 两万六</div>',
+        sid, "项目 A", cls="panel", track=True)
+    bB = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "项目 B", "<b>Project B 项目 B</b>", off=-0.05)
+        + "</b> :30% → £100,000 ·70% → £0</div>"
+        '<div class="en" style="margin-top:6px">EV =0.3 ×100,000 +0.7 ×0 = '
+        + bs.circle(sid, "期望值三万", "30,000", off=-0.2) + "</div>"
+        '<div class="zh">百分之三十收益十万，百分之七十为零 → 三万</div>',
+        sid, "项目 B", cls="panel", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>Without info (Ex 11.3):</b> ' + bs.hl(sid, "没有额外信息时", "choose machine A — EV £650,000", off=-0.05) + "</div>"
-        '<div class="zh">无额外信息：选机器 A，期望值 650,000 英镑</div>',
-        sid, "没有额外信息时", cls="panel", track=True)
-    b4 = bs.el(
-        "div",
-        '<div class="en"><b>With perfect info:</b> ' + bs.hl(sid, "拿到信息后", "low demand → A · high demand → B — EV £750,000", off=-0.05) + "</div>"
-        '<div class="zh">有完全信息：需求低选 A、需求高选 B，期望值升到 750,000 英镑</div>',
-        sid, "拿到信息后", cls="panel", track=True)
-    b5 = bs.el(
-        "div",
-        bi("<b>Formula:</b> " + bs.hl(sid, "所以完全信息的价值", "EVPI = 750,000 − 650,000 = £100,000", off=-0.05)
-           + " — the ceiling on the info fee · real life: imperfect info, same method, smaller value",
-           "<b>公式：</b>完全信息的价值 = 750,000 − 650,000 = 100,000 英镑，就是信息费上限"),
-        sid, "所以完全信息的价值", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5))
+        bi("<b>Roll back:</b> " + bs.hl(sid, "回推比较", "compare EVs", off=-0.05)
+           + " —26,000 vs30,000 → <b>choose B</b> · method: "
+           + bs.hl(sid, "机会点", "EV at each chance node", off=-0.05)
+           + " first, then the highest branch at each decision node",
+           "<b>回推比较：</b>两万六对三万 → <b>选 B</b>；算法：先算每个机会点的期望值，再在决策点选最高的分支"),
+        sid, "回推比较", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + bA + bB + "</div>" + b3))
 
-    # ---------------- s07 Maximin / Maximax / Regret ----------------
+    # ---------------- s07 Value of Perfect Information ----------------
     sid = "s07"
     b1 = bs.el(
         "div",
-        '<div class="en">' + bs.hl(sid, "没有可靠的概率", "Uncertainty decisions", off=-0.05)
-        + " — no probabilities → three non-probability rules (worked on <b>Ex 11.3</b> data)</div>"
-        '<div class="zh"><b>不确定性决策：</b>没有概率 → 三条非概率准则（用 <b>例 11.3</b> 数据）</div>',
-        sid, "没有可靠的概率", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+        '<div class="en"><b>' + bs.hl(sid, "Value of Perfect Information", "<b>Value of Perfect Information 完全信息的价值</b>", off=-0.05)
+        + "</b> — what would perfect forecasting be worth?</div>"
+        '<div class="zh"><b>完全信息的价值：</b>如果能准确预测，值多少钱？</div>',
+        sid, "Value of Perfect Information", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Maximin 最大最小准则", "<b>Maximin 最大最小准则</b>", off=-0.05)
-        + "</b> — pessimistic: best of the worst outcomes → <b>machine A</b></div>"
-        '<div class="zh">最大最小：最悲观 — 每个方案先看最坏结果再选最好 → 例中机器 A</div>',
-        sid, "Maximin 最大最小准则", cls="panel", track=True)
+        '<div class="en">EVPI = ' + bs.hl(sid, "EVPI 等于", "EV with perfect information − EV without", off=-0.05) + "</div>"
+        '<div class="zh">EVPI = 有完全信息时的期望值 − 没有信息时的期望值</div>',
+        sid, "EVPI 等于", cls="formula-bar blue-f", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Maximax 最大最大准则", "<b>Maximax 最大最大准则</b>", off=-0.05)
-        + "</b> — optimistic: best of the best outcomes → <b>machine B</b></div>"
-        '<div class="zh">最大最大：最乐观 — 直接选最好的 → 例中机器 B</div>',
-        sid, "Maximax 最大最大准则", cls="panel", track=True)
+        '<div class="en"><b>Buy rule:</b> ' + bs.hl(sid, "信息费低于", "fee &lt; value of that information → buy it", off=-0.05) + "</div>"
+        '<div class="zh"><b>购买规则：</b>信息费低于这份信息的价值就值得买</div>',
+        sid, "信息费低于", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>' + bs.hl(sid, "Regret 后悔值准则", "<b>Regret 后悔值准则</b>", off=-0.05)
-        + "</b> — minimise the biggest regret → <b>machine A</b></div>"
-        '<div class="zh">最小后悔：选后悔值最低的 → 例中机器 A</div>',
-        sid, "Regret 后悔值准则", cls="panel", track=True)
+        '<div class="en"><b>Watch the order:</b> ' + bs.hl(sid, "先扣掉信息费", "subtract the fee FIRST", off=-0.05)
+        + " — then compare with the no-information plan</div>"
+        '<div class="zh"><b>顺序：</b>比较之前先扣掉信息费，再和无信息方案比</div>',
+        sid, "先扣掉信息费", cls="warn-bar", track=True)
     b5 = bs.el(
         "div",
-        bi("<b>Exam line:</b> " + bs.hl(sid, "答题分界", "name the rule → best worst case", off=-0.05)
-           + " — name the rule, then find the best worst case",
-           "<b>答题：</b>先点名准则，再找「最坏中的最好」"),
-        sid, "答题分界", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4 + b5))
+        bi("<b>Q2 preview:</b> " + bs.hl(sid, "后面票务代理那道题", "105.9 ×60 = £6,354 / year", off=-0.05),
+           "<b>Q2 预告：</b>每场 105.9 ×60 场 = 每年最多 6,354 英镑"),
+        sid, "后面票务代理那道题", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5))
 
-    # ---------------- s08 Risk Reduction & Diversification ----------------
+    # ---------------- s08 Part1 Exam Recap ----------------
     sid = "s08"
     b1 = bs.el(
         "div",
-        '<div class="en">' + bs.hl(sid, "Risk Reduction and Diversification", "<b>Risk Reduction and Diversification</b>", off=-0.05)
-        + ": do not put all funds in one project</div>"
-        '<div class="zh"><b>风险降低与多元化：</b>不要把所有资金压在一个项目上</div>',
-        sid, "Risk Reduction and Diversification", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+        '<div class="en"><b>' + bs.hl(sid, "第一部分小结", "Part 1 Exam Recap — formulas + triage lines", off=-0.05) + "</b></div>"
+        '<div class="zh"><b>第一部分小结：</b>公式两个，判型三句</div>',
+        sid, "第一部分小结", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",
-        '<div class="en"><b>Principle:</b> ' + bs.ul(sid, "不要把所有资金压在一个项目上", "spread across projects", off=-0.05)
-        + " — if one fails, the damage is capped</div>"
-        '<div class="zh"><b>原则：</b>同时投资多个项目，单个项目出问题时冲击有限</div>',
-        sid, "不要把所有资金压在一个项目上", cls="panel", track=True)
+        '<div class="en"><b>' + bs.hl(sid, "公式两个", "Formulas", off=-0.05)
+        + "</b> : EV = Σ(outcome × probability) · EVPI = with − without <b>(fee first)</b></div>"
+        '<div class="zh"><b>公式两个：</b>EV = Σ（结果 × 概率）；EVPI = 有信息期望 − 无信息期望（费用先扣）</div>',
+        sid, "公式两个", cls="formula-bar blue-f", track=True)
     b3 = bs.el(
         "div",
-        '<div class="en"><b>Example 11.4:</b> ' + bs.hl(sid, "Example 11.4 说明", "projects co-vary with the existing business", off=-0.05) + "</div>"
-        '<div class="zh"><b>例 11.4：</b>新项目风险与现有业务风险共同变动（co-vary）</div>',
-        sid, "Example 11.4 说明", cls="panel", track=True)
+        '<div class="en"><b>Line 1:</b> data → <b>Risk</b> · no data → <b>Uncertainty</b></div>'
+        '<div class="zh"><b>判型一：</b>' + bs.hl(sid, "有数据能估概率是风险", "有数据是风险，没数据是不确定性", off=-0.05) + "</div>",
+        sid, "有数据能估概率是风险", cls="panel", track=True)
     b4 = bs.el(
         "div",
-        '<div class="en"><b>Perfect hedge:</b> ' + bs.hl(sid, "完全负相关", "correlation = −1", off=-0.05)
-        + " — losses cancel exactly; between −1 and 1, closer to −1 = better</div>"
-        '<div class="zh"><b>完全负相关：</b>相关系数 −1 时风险完全抵消；越接近 −1 分散效果越好</div>',
-        sid, "完全负相关", cls="panel", track=True)
+        '<div class="en"><b>Line 2:</b> ' + bs.hl(sid, "厌恶要保险", "averse insurance · neutral EV · seeker gambles", off=-0.05) + "</div>"
+        '<div class="zh"><b>判型二：</b>厌恶要保险，中立比期望，偏好赌一把</div>',
+        sid, "厌恶要保险", cls="panel", track=True)
     b5 = bs.el(
         "div",
-        bi("<b>Takeaway:</b> " + bs.hl(sid, "多元化是管理风险的重要手段", "diversification manages risk", off=-0.05)
-           + " — spread exposure, then tune the correlation",
-           "<b>要点：</b>多元化是管理风险的重要手段 — 先分散，再看相关性"),
-        sid, "多元化是管理风险的重要手段", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + '<div class="bsc2">' + b2 + b3 + "</div>" + b4 + b5))
+        '<div class="en"><b>Line 3:</b> tree — draw ' + bs.hl(sid, "从左往右画", "L→R", off=-0.05)
+        + ", evaluate R→L</div>"
+        '<div class="zh"><b>判型三：</b>决策树从左往右画，从右往左算</div>',
+        sid, "从左往右画", cls="panel", track=True)
+    b6 = bs.el(
+        "div",
+        bi("<b>Workflow:</b> " + bs.hl(sid, "看到题目先判型", "identify the type first", off=-0.05)
+           + " → then apply the formula",
+           "<b>做题顺序：</b>看到题目先判型，再套公式"),
+        sid, "看到题目先判型", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5 + b6))
 
     # ---------------- s09 Seeprint cost classification ----------------
     sid = "s09"
