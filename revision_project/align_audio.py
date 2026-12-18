@@ -148,7 +148,13 @@ def match_anchors(tts, onset, offset, gaps, dur):
     # strictly increasing char & time
     clean = []
     for c, t in anchors:
-        if clean and c <= clean[-1][0]:
+        if clean and c < clean[-1][0]:
+            continue
+        if clean and c == clean[-1][0]:
+            # same char (e.g. final punct matched a gap): prefer the later,
+            # offset-derived time so the scene end anchor is not stolen
+            if t > clean[-1][1]:
+                clean[-1][1] = t
             continue
         if clean and t <= clean[-1][1]:
             t = clean[-1][1] + 0.05
@@ -174,8 +180,12 @@ def main():
     scenes = json.load(open(os.path.join(BASE, "scenes.json")))
     tl = {x["id"]: x for x in json.load(open(os.path.join(BASE, "timeline.json")))}
     report = []
+    HAND = {"s01", "s01b"}  # hand-verified against audio gaps; do not overwrite
     for sc in scenes:
         sid = sc["id"]
+        if sid in HAND:
+            report.append(f"{sid}: kept hand-crafted anchors ({len(sc.get('align') or [])})")
+            continue
         wav = os.path.join(BASE, "audio", f"final_{sid}.wav")
         if not os.path.exists(wav):
             sc["align"] = None
