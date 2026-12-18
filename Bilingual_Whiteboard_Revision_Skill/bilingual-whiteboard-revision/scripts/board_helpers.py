@@ -27,8 +27,8 @@ def weight(ch: str) -> float:
     return 0.15
 
 
-# User requirement: every element must POP ~1s BEFORE its phrase is spoken.
-POP_LEAD = 0.75  # added to all authored offs (block -0.25 -> -1.00, etc.)
+# User requirement: every element must POP ~2s BEFORE its phrase is spoken.
+POP_LEAD = 1.75  # added to all authored offs (block -0.25 -> -2.00, etc.)
 
 
 def _lead(off: float) -> float:

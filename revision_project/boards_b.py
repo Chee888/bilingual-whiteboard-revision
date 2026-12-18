@@ -93,15 +93,11 @@ def build(bs):
 
     # ---------------- s13 Q1 accept or reject (Part c) ----------------
     sid = "s13"
-    b1 = bs.el(
-        "div",
-        '<div class="en">' + bs.hl(sid, "讨论接受还是拒绝", "Part c · accept or reject?", off=-0.05) + "</div>"
-        '<div class="zh">第 (c) 问：讨论接受还是拒绝这份合同</div>',
-        sid, "讨论接受还是拒绝", cls="sec-label", kind="write", track=True)
+    b1 = ""  # sec-label removed: duplicates the scene head
     b2 = bs.el(
         "div",
-        '<div class="en"><b>Reasons to ACCEPT:</b> EV 149,750 − 132,000 = net '
-        + bs.circle(sid, "一万七千七百五", "+17,750", off=-0.15) + " · absorbs fixed costs · uses idle capacity</div>"
+        '<div class="en"><b>ACCEPT:</b> EV 149,750 − 132,000 = '
+        + bs.circle(sid, "一万七千七百五", "+17,750", off=-0.15) + " · absorbs fixed costs · idle capacity</div>"
         '<div class="zh"><b>接单理由：</b>净赚 17,750，还能吸收固定成本、利用闲置产能</div>',
         sid, "接单的理由", cls="panel", track=True)
     b3 = bs.el(
@@ -292,9 +288,9 @@ def build(bs):
     b5 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Material Y", "<b>Material Y 材料 Y</b>", off=-0.05)
-        + "</b> obsolete stock (16,000 units) → scrap value −£2/unit (book £3.5 written off): first 8,000 units cost "
+        + "</b> obsolete stock (16,000 units): first 8,000 units cost "
         + bs.circle(sid, "省下两英镑的处理费", "−£4", off=-0.15) + " · beyond → £8 to buy</div>"
-        '<div class="zh"><b>材料 Y：</b>过时库存 16,000 单位，用一件省 2 英镑处理费：前 8,000 件 −4，超出 +8</div>',
+        '<div class="zh"><b>材料 Y：</b>过时库存 16,000 单位（账面 3.5 作废），用一件省 2 英镑处理费：前 8,000 件 −4，超出 +8</div>',
         sid, "Material Y", cls="panel red-panel", track=True)
     tk = bs.el(
         "div",
@@ -359,11 +355,7 @@ def build(bs):
 
     # ---------------- s19 Q3 why management may reject ----------------
     sid = "s19"
-    b1 = bs.el(
-        "div",
-        '<div class="en">' + bs.hl(sid, "为什么管理层可能拒绝", "Part b · why reject the £20 option?", off=-0.05) + "</div>"
-        '<div class="zh">第 (b) 问：为什么管理层可能拒绝期望值最高的二十英镑方案</div>',
-        sid, "为什么管理层可能拒绝", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+    b1 = ""  # def-bar removed: duplicates the scene head
     b2 = bs.el(
         "div",
         '<div class="en"><b>1 · Capacity:</b> 4k–8k units need 1,600–3,200 h of Grade 1 — but only '
@@ -430,7 +422,7 @@ def build(bs):
         "div",
         '<div class="en"><b>Value:</b> 51,300 − 31,800 = '
         + bs.circle(sid, "等于一万九千五", "£19,500", off=-0.15) + " ≫ £5,000 → <b>buy it</b></div>"
-        '<div class="zh"><b>信息价值：</b>51,300 − 31,800 = 19,500，远高于 5,000 → 值得买</div>',
+        '<div class="zh"><b>信息价值</b> = 51,300 − 31,800 = 19,500 ≫ 5,000 → 买</div>',
         sid, "所以信息的价值", cls="panel", track=True)
     b3 = bs.el(
         "div",

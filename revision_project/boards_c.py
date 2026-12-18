@@ -10,14 +10,10 @@ def build(bs):
     b1 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "TARA 是一张结构化的风险矩阵", "<b>TARA</b> = structured risk matrix", off=-0.05)
-        + "</b> — categorise threats by <b>likelihood 可能性</b> × <b>severity 严重性</b> to guide management action</div>"
-        '<div class="zh">TARA = 结构化风险矩阵：按可能性 × 严重性给威胁分类，指导管理层行动</div>',
+        + "</b> — threats by <b>likelihood 可能性</b> × <b>severity 严重性</b> → action · governance: <b>four risk responses</b> · ISO 21434: <b>Threat Analysis and Risk Assessment</b></div>"
+        '<div class="zh">TARA = 结构化风险矩阵（可能性 × 严重性 → 管理行动）；<b>治理 = 四种风险处理</b>，工程 ISO 21434 = 威胁分析与风险评估</div>',
         sid, "TARA 是一张结构化的风险矩阵", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
-    b2 = bs.el(
-        "div",
-        '<div class="en"><b>Dual meaning 双含义:</b> governance → <b>four risk responses</b> · engineering (ISO 21434) → <b>Threat Analysis and Risk Assessment</b></div>'
-        '<div class="zh"><b>双重含义：</b>公司治理 = 四种风险处理；工程 ISO 21434 = 威胁分析与风险评估</div>',
-        sid, "它有两个含义", cls="panel", track=True)
+    b2 = ""  # dual-meaning panel merged into b1 (height)
     cells = []
     for anchor, name, zh in [
         ("Transfer 转移", "Transfer 转移", "把负担交给第三方"),
@@ -177,7 +173,7 @@ def build(bs):
         sid, "Accept 只用于", cls="panel", track=True)
     b5 = bs.el(
         "div",
-        '<div class="en"><b>Trap &amp; rule:</b> high probability, low impact → <b>reduce with controls</b> · low &amp; low → <b>accept</b>. '
+        '<div class="en"><b>Trap:</b> high probability, low impact → <b>reduce with controls</b> · low &amp; low → <b>accept</b> — '
         + bs.ul(sid, "接受也要有记录、有预算、有复查", "recorded · budgeted · reviewed", off=-0.05) + "</div>"
         '<div class="zh"><b>陷阱与规则：</b>该降低的别写成接受；接受不等于忽略 — 必须有记录、预算与复查</div>',
         sid, "注意：接受不等于忽略", cls="warn-bar", track=True)

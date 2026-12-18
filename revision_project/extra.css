@@ -1,5 +1,5 @@
 /* Landscape density tuning (loaded after player template styles). */
-.calc-table .td { padding-top: 4px; padding-bottom: 4px; }
+.calc-table .td { padding-top: 2px; padding-bottom: 2px; }
 .bi-tr { padding: 5px 11px; }
 
 /* s05 (Decision Tree) tightened to fit the reworked 3-column layout */
