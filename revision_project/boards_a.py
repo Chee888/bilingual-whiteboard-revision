@@ -14,15 +14,20 @@ def td(v):
 def build(bs):
     out = []
 
-    # ---------------- s01 Risk vs Uncertainty ----------------
+    # ---------------- s01 Risk vs Uncertainty (page 1/2) ----------------
     sid = "s01"
+    b0 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "Chapter 11", "Chapter 11 · Decision Making under Risk and Uncertainty", off=-0.05)
+        + "</b></div>"
+        '<div class="zh"><b>第十一章：</b>风险与不确定性下的决策 — 本章先分清 Risk 与 Uncertainty</div>',
+        sid, "Chapter 11", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b1 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Risk 风险", "<b>Risk 风险</b>", off=-0.05)
         + "</b> : several possible outcomes, and past experience &amp; statistics exist to predict each outcome's probability</div>"
-        '<div class="zh"><b>风险：</b>有多种可能结果，且有历史经验与统计数据可预测概率</div>'
-        '<div class="en-sub">Example: historical sales data → forecast demand next season</div>',
-        sid, "Risk 风险", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+        '<div class="zh"><b>风险：</b>有多种可能结果，且有历史经验与统计数据可预测概率</div>',
+        sid, "Risk 风险", cls="panel", track=True)
     b2 = bs.el(
         "div",
         '<div class="en"><b>' + bs.hl(sid, "Uncertainty 不确定性", "<b>Uncertainty 不确定性</b>", off=-0.05)
@@ -31,18 +36,34 @@ def build(bs):
         sid, "Uncertainty 不确定性", cls="panel", track=True)
     b3 = bs.el(
         "div",
+        bi("<b>Both:</b> " + bs.hl(sid, "同样有多种可能结果", "several possible outcomes", off=-0.05)
+           + " — the only difference: can probabilities be estimated?",
+           "<b>相同点：</b>都可能有多种结果；<b>唯一差别：</b>能否估出概率"),
+        sid, "同样有多种可能结果", cls="takeaway", track=True)
+    out.append(bs.scene(sid, b0 + b1 + b2 + b3))
+
+    # ---------------- s01b Probability & the Risk Line (page 2/2) ----------------
+    sid = "s01b"
+    b1 = bs.el(
+        "div",
         '<div class="en"><b>' + bs.hl(sid, "Probability 概率", "<b>Probability 概率</b>", off=-0.05)
         + "</b> : 0 到 1 · <b>" + bs.hl(sid, "Probability Distribution 概率分布", "<b>Probability Distribution 概率分布</b>", off=-0.1)
-        + "</b> : lists every outcome + its probability</div>"
-        '<div class="zh">概率取 0 到 1；概率分布列出所有可能结果与各自概率</div>',
-        sid, "Probability 概率", cls="panel", track=True)
-    b4 = bs.el(
+        + "</b> : lists every outcome + its probability — <b>more useful than “most likely only”</b></div>"
+        '<div class="zh">概率取 0 到 1；概率分布列出所有可能结果与各自概率 — <b>比只说最可能的结果有用得多</b></div>',
+        sid, "Probability 概率", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
+    b2 = bs.el(
+        "div",
+        '<div class="en"><b>' + bs.hl(sid, "比如用历史销量预测需求", "Historical sales data → forecast demand", off=-0.05)
+        + "</b> = <b>RISK</b> (data exists) · <b>brand-new product line, no data</b> = <b>UNCERTAINTY</b></div>"
+        '<div class="zh">用历史销量预测需求 = <b>风险</b>（有数据）；全新产品线没有任何数据 = <b>不确定性</b></div>',
+        sid, "比如用历史销量预测需求", cls="panel", track=True)
+    b3 = bs.el(
         "div",
         bi("<b>Exam line:</b> data → <b>" + bs.hl(sid, "记住分界线", "Risk", off=-0.05)
            + "</b> · no data → <b>Uncertainty</b>",
-           "<b>快判：</b>用历史销量预测需求 = 风险；全新产品线没数据 = 不确定性"),
+           "<b>快判：</b>有数据能算概率的是 Risk，没数据只能猜的是 Uncertainty"),
         sid, "记住分界线", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + b2 + b3 + b4))
+    out.append(bs.scene(sid, b1 + b2 + b3))
 
     # ---------------- s02 Expected Value ----------------
     sid = "s02"
@@ -151,7 +172,7 @@ def build(bs):
     # ---------------- s05 Decision Trees ----------------
     sid = "s05"
     tree_svg = (
-        '<svg viewBox="0 0 640 150" style="width:100%;height:92px;margin-top:6px;display:block">'
+        '<svg viewBox="0 0 400 130" style="width:100%;height:84px;margin-top:6px;display:block">'
         '<line x1="52" y1="46" x2="176" y2="18" stroke="#1E2430" stroke-width="3"/>'
         '<line x1="52" y1="46" x2="176" y2="92" stroke="#1E2430" stroke-width="3"/>'
         '<line x1="196" y1="18" x2="320" y2="4" stroke="#1E2430" stroke-width="2.4"/>'
@@ -176,20 +197,20 @@ def build(bs):
     )
     b1 = bs.el(
         "div",
-        '<div class="en">' + bs.hl(sid, "Decision Tree 决策树", "<b>Decision Tree 决策树</b>", off=-0.05)
-        + ": draw actions, then chance events with probabilities</div>"
-        '<div class="zh"><b>决策树：</b>先画方案，再画概率事件</div>',
+        '<div class="en"><b>' + bs.hl(sid, "Decision Tree 决策树", "<b>Decision Tree 决策树</b>", off=-0.05)
+        + "</b> : use a diagram to lay out every alternative and every possible outcome</div>"
+        '<div class="zh"><b>决策树：</b>用图形整理备选方案与可能结果；<b>□ 决策节点</b>（自己选）· <b>○ 概率节点</b>（分支标 p + 收益）</div>',
         sid, "Decision Tree 决策树", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
-    b2 = bs.el(
+    bnodes = bs.el(
         "div",
-        '<div class="zh"><b>两类节点：</b>方框 = 决策节点（自己选）；圆圈 = 概率节点，分支标概率与收益</div>'
+        '<div class="en"><b>Node types:</b> □ <b>decision node</b> (you choose) · ○ <b>chance node</b> — branch = outcome, p + payoff</div>'
         + tree_svg,
         sid, "方框是 decision node", cls="panel", track=True)
     b3 = bs.el(
         "div",
         '<div class="en"><b>Build:</b> draw ' + bs.hl(sid, "画法从左往右展开", "left → right", off=-0.05)
-        + " — actions first, then events + probabilities (Σp = 1)</div>"
-        '<div class="zh"><b>画法：</b>从左往右展开，先列方案，再列每种结果并标概率；<b>每节点概率和 = 1</b></div>',
+        + " — actions first, then events + probabilities</div>"
+        '<div class="zh"><b>画法：</b>从左往右展开，先列方案，再列每种结果并标概率</div>',
         sid, "画法从左往右展开", cls="panel", track=True)
     b4 = bs.el(
         "div",
@@ -197,13 +218,20 @@ def build(bs):
         + " — EV at each node, pick the highest branch</div>"
         '<div class="zh"><b>计算：</b>从右往左回推，算每个节点的期望值，选最高分支</div>',
         sid, "算的时候从右往左回推", cls="panel", track=True)
+    bex = bs.el(
+        "div",
+        '<div class="en"><b>Exam drill:</b> fill-in tree — every branch gets <b>p + payoff</b>; <b>Σp = 1</b> per node</div>'
+        '<div class="zh"><b>考题：</b>填空树 — 每条分支标概率与收益；<b>每个节点概率之和 = 1</b></div>',
+        sid, "考题常给一张填空的树", cls="panel red-panel", track=True)
     b5 = bs.el(
         "div",
         bi("<b>Why use it:</b> " + bs.hl(sid, "把所有可能性都摆出来", "lay out EVERY possibility", off=-0.05)
            + " — see the whole picture, not just the most likely outcome",
            "<b>价值：</b>把所有可能性都摆出来，看清全局，而非只盯最可能的结果"),
         sid, "决策树的价值在于", cls="takeaway", track=True)
-    out.append(bs.scene(sid, b1 + b2 + '<div class="bsc2">' + b3 + b4 + "</div>" + b5))
+    out.append(bs.scene(
+        sid, b1 + '<div class="bsc2" style="grid-template-columns:1.6fr 1fr 1fr">'
+        + bnodes + b3 + b4 + "</div>" + bex + b5))
 
     # ---------------- s06 Value of Perfect Information ----------------
     sid = "s06"
@@ -242,8 +270,8 @@ def build(bs):
     b1 = bs.el(
         "div",
         '<div class="en">' + bs.hl(sid, "没有可靠的概率", "Uncertainty decisions", off=-0.05)
-        + " — no probabilities → three non-probability rules</div>"
-        '<div class="zh"><b>不确定性决策：</b>没有概率 → 三条非概率准则</div>',
+        + " — no probabilities → three non-probability rules (worked on <b>Ex 11.3</b> data)</div>"
+        '<div class="zh"><b>不确定性决策：</b>没有概率 → 三条非概率准则（用 <b>例 11.3</b> 数据）</div>',
         sid, "没有可靠的概率", cls="def-bar blue-bar", kind="write", dur=0.4, track=True)
     b2 = bs.el(
         "div",

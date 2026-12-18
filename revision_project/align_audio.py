@@ -79,32 +79,94 @@ def speech_gaps(samples, sr):
     return onset, offset, gaps
 
 
+def text_weight(s):
+    """Same weighting as board_helpers (CJK heavy, latin light) for rate prediction."""
+    w = 0.0
+    for c in s:
+        o = ord(c)
+        if 0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF or 0x3040 <= o <= 0x30FF:
+            w += 1.0
+        elif c.isascii() and (c.isalpha() or c.isdigit()):
+            w += 0.45
+        elif c in "，。；：、！？·—…（）()\t\n ":
+            w += 0.15
+        else:
+            w += 0.3
+    return max(0.01, w)
+
+
 def match_anchors(tts, onset, offset, gaps, dur):
-    puncts = [i + 1 for i, c in enumerate(tts) if c in PUNCT]  # char AFTER the mark
+    """Align sentence-end punctuation to real speech pauses.
+
+    Predict each punctuation's time with the text-weight rate model, then run a
+    monotone DP over (puncts x gaps): matching costs |pred - gap|, skipping a
+    punct costs SKIP_P (only used when no gap sits near the prediction),
+    skipping a gap is cheap. This avoids the old longest-gap heuristic, which
+    mis-paired when pause lengths varied (caused up to 20s of desync).
+    """
+    puncts = [i + 1 for i, c in enumerate(tts) if c in PUNCT]
     anchors = [[0, round(onset, 3)]]
     if puncts and gaps:
-        np_ = len(puncts)
-        # sentence-end pauses are the LONGEST gaps; commas make shorter ones.
-        # take the np_ longest gaps, keep them in time order, pair 1:1 with the
-        # sentence marks in text order (both sequences are monotone).
-        ranked = sorted(range(len(gaps)), key=lambda i: -(gaps[i][1] - gaps[i][0]))[:np_]
-        chosen = sorted(ranked)
-        # if we had to drop some gaps, also drop the unmatched puncts evenly
-        if len(chosen) < np_:
-            keep = {int(round(k * (len(chosen) - 1) / (np_ - 1))) for k in range(len(chosen))} if len(chosen) > 1 else {0}
-            puncts = [p for k, p in enumerate(puncts) if k in keep][: len(chosen)]
-        for j, gi in enumerate(chosen):
-            if j < len(puncts):
-                anchors.append([puncts[j], round(gaps[gi][0], 3)])
+        span = max(0.5, offset - onset)
+        W = text_weight(tts)
+        pred = []
+        for pi in puncts:
+            pred.append(onset + (text_weight(tts[:pi]) / W) * span)
+        gtimes = [g[0] for g in gaps]
+        n, m = len(puncts), len(gaps)
+        SKIP_P, SKIP_G = 3.0, 0.30
+        from functools import lru_cache
+
+        @lru_cache(maxsize=None)
+        def f(i, j):
+            if i == n:
+                return 0.0
+            if j == m:
+                return SKIP_P * (n - i)
+            match = abs(pred[i] - gtimes[j]) + f(i + 1, j + 1)
+            skip_p = SKIP_P + f(i + 1, j)
+            skip_g = SKIP_G + f(i, j + 1)
+            return min(match, skip_p, skip_g)
+
+        # backtrack
+        i = j = 0
+        pairs = []
+        while i < n and j < m:
+            match = abs(pred[i] - gtimes[j]) + f(i + 1, j + 1)
+            skip_p = SKIP_P + f(i + 1, j)
+            skip_g = SKIP_G + f(i, j + 1)
+            best = min(match, skip_p, skip_g)
+            if best == match:
+                pairs.append((i, j)); i += 1; j += 1
+            elif best == skip_p:
+                i += 1
+            else:
+                j += 1
+        for i, j in pairs:
+            anchors.append([puncts[i], round(gtimes[j], 3)])
     anchors.append([len(tts), round(min(offset, dur), 3)])
-    # enforce strictly increasing char & time
+    # strictly increasing char & time
     clean = []
     for c, t in anchors:
-        if clean and (c <= clean[-1][0] or t <= clean[-1][1]):
-            if c <= clean[-1][0]:
-                continue
-            t = max(t, clean[-1][1] + 0.01)
+        if clean and c <= clean[-1][0]:
+            continue
+        if clean and t <= clean[-1][1]:
+            t = clean[-1][1] + 0.05
         clean.append([c, t])
+    # rate sanity: drop anchors that make any segment absurdly fast/slow
+    def seg_rate(a, b):
+        return (b[0] - a[0]) / max(0.05, b[1] - a[1])  # weight-less chars/s approx
+    changed = True
+    while changed and len(clean) > 2:
+        changed = False
+        for k in range(1, len(clean) - 1):
+            r_prev = seg_rate(clean[k - 1], clean[k])
+            r_next = seg_rate(clean[k], clean[k + 1])
+            # per-second char rate bounds (mixed EN/ZH speech: ~1.8 .. 11 chars/s)
+            if r_prev > 14 or r_next > 14 or (r_prev < 1.2 and k > 1):
+                clean.pop(k)
+                changed = True
+                break
     return clean if len(clean) >= 2 else None
 
 
